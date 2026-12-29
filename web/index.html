@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>TikTof × CutOut AI Studio — v12</title>
+  <meta name="description" content="Short-video feed, alpha-matting cutout sticker studio, multi-track FX timeline, beat synth, rhythm arcade, and Google AI Studio Gemini Co-Pilot." />
+  <meta name="theme-color" content="#0b0d10" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Web-only Download Header (automatically hidden inside Android APK) -->
+  <header class="web-download-bar" id="webDownloadBar">
+    <div class="banner-brand">
+      <div class="brand-mark">TC</div>
+      <span class="banner-title">TikTof × CutOut AI Studio</span>
+      <span class="banner-ver">v12.0 · 12 Skills</span>
+    </div>
+    <div class="banner-actions">
+      <a class="dl-link dl-link-zip" href="/download/google-ai-studio-bundle.zip" download="google-ai-studio-bundle.zip">
+        <span>⬇</span><span class="dl-label-long">AI Studio</span><span>.ZIP</span>
+      </a>
+      <a class="dl-link dl-link-apk" href="/download/TikTof-CutOut-Studio.apk" download="TikTof-CutOut-Studio.apk">
+        <span>⬇</span><span class="dl-label-long">Android</span><span>.APK</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="app-workspace">
+    <!-- Wide-desktop side guide -->
+    <aside class="desktop-side-info" aria-label="12 GitHub Skills Quick Launcher">
+      <div>
+        <div class="side-kicker">12 GitHub-Inspired Iterations</div>
+        <h1>TikTof × CutOut<br />AI Studio</h1>
+      </div>
+      <p>
+        Built offline-first with vanilla HTML5 Canvas, WebAudio synthesis, pixel-level alpha matting, multi-track FX, a Beat-Cut rhythm mini-game, and optional Gemini 2.5 Flash integration.
+      </p>
+      <div class="side-stats">
+        <div class="side-stat"><strong>12</strong><span>Skills</span></div>
+        <div class="side-stat"><strong>60fps</strong><span>Canvas</span></div>
+        <div class="side-stat"><strong>APK</strong><span>Signed</span></div>
+      </div>
+      <div class="side-skill-quicklist" id="desktopSkillList"></div>
+      <button type="button" class="btn-block btn-surface" id="btnOpenSkillsDesktop">Inspect All 12 GitHub Sources</button>
+    </aside>
+
+    <!-- Mobile 9:16 Phone Shell -->
+    <section class="phone-shell" id="phoneShell" aria-label="TikTof CutOut AI Studio App">
+      <input type="file" id="globalMediaInput" class="sr-only" accept="image/*,video/*" />
+
+      <div class="view-stack">
+        <!-- VIEW 1: TIKTOF FEED -->
+        <section class="view-panel active" id="view-feed" aria-label="TikTof Short Video Feed">
+          <div class="feed-stage" id="feedStage">
+            <canvas id="feedCanvas"></canvas>
+            <div class="feed-progress-rail"><div class="feed-progress-fill" id="feedProgressFill"></div></div>
+
+            <div class="feed-overlay-top">
+              <div class="feed-tabs">
+                <button type="button" class="feed-tab-item active" data-feed-filter="foryou">For You</button>
+                <button type="button" class="feed-tab-item" data-feed-filter="remixes">Remixes</button>
+              </div>
+              <div class="topbar-actions">
+                <button type="button" class="chip-btn" id="btnFeedDanmaku" title="Toggle Floating Comments">DM ON</button>
+                <button type="button" class="chip-btn" id="btnFeedMute" title="Toggle Audio">🔊</button>
+                <button type="button" class="chip-btn" id="btnOpenSkillsTop" title="12 GitHub Skills">12★</button>
+              </div>
+            </div>
+
+            <div class="feed-nav-arrows">
+              <button type="button" class="feed-arrow-btn" id="btnFeedPrev" aria-label="Previous clip">▲</button>
+              <button type="button" class="feed-arrow-btn" id="btnFeedNext" aria-label="Next clip">▼</button>
+              <button type="button" class="feed-arrow-btn" id="btnFeedUpload" title="Import Photo/Video to Feed & CutOut" aria-label="Upload media">+</button>
+            </div>
+
+            <div class="danmaku-layer" id="danmakuLayer"></div>
+            <div class="heart-burst-layer" id="heartBurstLayer"></div>
+
+            <div class="feed-pause-indicator" id="feedPauseIndicator">
+              <div class="feed-pause-circle">▶</div>
+            </div>
+
+            <div class="feed-rail">
+              <div class="rail-avatar-wrap">
+                <div class="rail-avatar" id="feedAvatar">N</div>
+                <button type="button" class="rail-follow-plus" id="btnFeedFollow" aria-label="Follow creator">+</button>
+              </div>
+              <button type="button" class="rail-action" id="btnFeedLike" aria-label="Like video">
+                <span class="rail-icon">♥</span>
+                <span id="feedLikeCount">0</span>
+              </button>
+              <button type="button" class="rail-action" id="btnFeedComments" aria-label="Comments">
+                <span class="rail-icon">💬</span>
+                <span id="feedCommentCount">0</span>
+              </button>
+              <button type="button" class="rail-action remix" id="btnFeedRemix" aria-label="Remix in CutOut Studio">
+                <span class="rail-icon">✂</span>
+                <span>Remix</span>
+              </button>
+              <button type="button" class="rail-action" id="btnFeedShare" aria-label="Save frame PNG">
+                <span class="rail-icon">⬇</span>
+                <span>Snap</span>
+              </button>
+            </div>
+
+            <div class="feed-meta">
+              <div class="feed-author">
+                <span id="feedAuthor">@creator</span>
+                <span class="feed-badge" id="feedBadge">LIVE 60</span>
+              </div>
+              <div class="feed-caption" id="feedCaption"></div>
+              <div class="feed-audio-line" id="feedAudioLine">♪ Beat Synth Ready</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: CUTOUT STUDIO -->
+        <section class="view-panel" id="view-cutout" aria-label="CutOut Matting and Sticker Studio">
+          <div class="studio-stage-wrap">
+            <div class="stage-canvas-frame" id="cutoutFrame">
+              <canvas id="cutoutCanvas"></canvas>
+              <div class="stage-hint-pill" id="cutoutHint">Drag layer · Tap Wand to remove BG</div>
+            </div>
+          </div>
+
+          <div class="cutout-dock">
+            <div class="dock-tabs" id="cutoutDockTabs">
+              <button type="button" class="dock-tab active" data-ctab="matte">Matte</button>
+              <button type="button" class="dock-tab" data-ctab="sticker">Sticker & BG</button>
+              <button type="button" class="dock-tab" data-ctab="layers">Layers</button>
+              <button type="button" class="dock-tab" data-ctab="stickers">Packs</button>
+              <button type="button" class="dock-tab" data-ctab="export">Publish</button>
+            </div>
+
+            <div class="dock-body" id="cutoutDockBody"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: TIMELINE, FX, CAPTIONS & BEAT -->
+        <section class="view-panel" id="view-timeline" aria-label="Multi-Track Timeline, FX, Captions and Audio Beat">
+          <div class="tl-preview-wrap">
+            <div class="tl-canvas-frame">
+              <canvas id="timelineCanvas"></canvas>
+            </div>
+          </div>
+
+          <div class="tl-dock">
+            <div class="tl-transport">
+              <div class="topbar-actions">
+                <button type="button" class="chip-btn primary" id="btnTlPlay">▶ Play</button>
+                <button type="button" class="chip-btn" id="btnTlSpeed">1.0x</button>
+              </div>
+              <div class="tl-timecode" id="tlTimecode">00.0 / 10.0s</div>
+              <button type="button" class="chip-btn teal primary-teal" id="btnTlRecord">● WebM</button>
+            </div>
+
+            <div class="tl-tracks" id="tlTracks">
+              <div class="track-row">
+                <span class="track-label">SCENE</span>
+                <div class="track-lane" data-scrub="1"><div class="track-clip scene">Backdrop + Stage</div><div class="track-playhead" id="ph1"></div></div>
+              </div>
+              <div class="track-row">
+                <span class="track-label">CUTOUT</span>
+                <div class="track-lane" data-scrub="1"><div class="track-clip layer" id="tlLayerClip">CutOut Layers</div><div class="track-playhead" id="ph2"></div></div>
+              </div>
+              <div class="track-row">
+                <span class="track-label">TEXT</span>
+                <div class="track-lane" data-scrub="1" id="tlCaptionTrack"><div class="track-playhead" id="ph3"></div></div>
+              </div>
+              <div class="track-row">
+                <span class="track-label">BEAT</span>
+                <div class="track-lane" data-scrub="1" id="tlBeatTrack"><div class="track-playhead" id="ph4"></div></div>
+              </div>
+            </div>
+
+            <div class="dock-tabs" id="tlDockTabs">
+              <button type="button" class="dock-tab active" data-tltab="fx">FX Shaders</button>
+              <button type="button" class="dock-tab" data-tltab="motion">Motion</button>
+              <button type="button" class="dock-tab" data-tltab="captions">Karaoke</button>
+              <button type="button" class="dock-tab" data-tltab="audio">Beat & SFX</button>
+            </div>
+
+            <div class="dock-body" id="tlDockBody"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: ARCADE (BEAT-CUT SLICER) -->
+        <section class="view-panel" id="view-arcade" aria-label="Beat-Cut Slicer Rhythm Mini-Game">
+          <div class="arcade-wrap">
+            <canvas id="arcadeCanvas"></canvas>
+            <div class="arcade-hud">
+              <span class="hud-pill" id="arcadeScore">SCORE 0</span>
+              <span class="hud-pill" id="arcadeCombo">x1</span>
+              <span class="hud-pill" id="arcadeTimer">30s</span>
+            </div>
+            <div class="arcade-overlay" id="arcadeOverlay">
+              <div class="side-kicker">Skill #12 · Rhythm Cutout Arcade</div>
+              <h2>Beat-Cut Slicer</h2>
+              <p id="arcadeOverlayDesc">Swipe or tap flying neon targets on the beat to slice them in half, build combos, and mint a custom CutOut trophy sticker!</p>
+              <button type="button" class="btn-block btn-coral" id="btnArcadeStart" style="max-width:210px;">Start 30s Slice Run</button>
+              <button type="button" class="btn-block btn-teal" id="btnArcadeMint" style="max-width:210px;display:none;">Mint Trophy Sticker → CutOut</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: GOOGLE AI STUDIO CO-PILOT -->
+        <section class="view-panel" id="view-ai" aria-label="Google AI Studio Gemini Co-Pilot">
+          <div class="studio-topbar">
+            <div class="topbar-title">
+              <span>✦</span>
+              <span>Google AI Studio</span>
+            </div>
+            <span class="ai-status-tag" id="aiModeBadge">Offline Creative Engine</span>
+          </div>
+
+          <div class="ai-scroll">
+            <div class="studio-card">
+              <div class="studio-card-head">
+                <h3>Gemini 2.5 Flash Connection</h3>
+                <button type="button" class="chip-btn" id="btnAiClearKey">Clear</button>
+              </div>
+              <p class="desc">Optional API key stored locally on your device. Works 100% offline with our smart local generator when empty.</p>
+              <div class="row-gap">
+                <input type="password" class="text-input" id="aiApiKeyInput" placeholder="AIza... (optional Gemini API key)" />
+                <button type="button" class="chip-btn primary" id="btnAiSaveKey" style="flex:0 0 auto;height:36px;">Save</button>
+              </div>
+            </div>
+
+            <div class="studio-card">
+              <div class="studio-card-head">
+                <h3>Skill A · Viral Hook & Caption Director</h3>
+              </div>
+              <p class="desc">Generate 3 timed karaoke scenes + hashtags, then push straight into your multi-track Timeline.</p>
+              <input type="text" class="text-input" id="aiTopicInput" value="neon street skating cutout edit" placeholder="Enter your video topic..." />
+              <div class="row-gap">
+                <button type="button" class="btn-block btn-coral" id="btnAiGenScript">Generate 3-Scene Script</button>
+                <button type="button" class="btn-block btn-surface" id="btnAiSpeakScript" style="flex:0 0 88px;">🔊 Read</button>
+              </div>
+              <div class="ai-output-box" id="aiScriptOutput">Tap "Generate 3-Scene Script" to build a punchy viral hook and beat-timed captions.</div>
+              <button type="button" class="btn-block btn-teal" id="btnAiApplyCaptions" disabled>Apply Captions to Timeline</button>
+            </div>
+
+            <div class="studio-card">
+              <div class="studio-card-head">
+                <h3>Skill B · Prompt-to-CutOut Sticker</h3>
+              </div>
+              <p class="desc">Create a crisp transparent vector sticker from any idea and drop it straight onto your CutOut stage.</p>
+              <input type="text" class="text-input" id="aiStickerPrompt" value="cyber samurai cat" placeholder="e.g., flaming skateboard, golden crown..." />
+              <div class="ai-sticker-preview" id="aiStickerPreview"><span class="mini-note">Preview</span></div>
+              <div class="row-gap">
+                <button type="button" class="btn-block btn-coral" id="btnAiGenSticker">Generate Sticker</button>
+                <button type="button" class="btn-block btn-teal" id="btnAiDropSticker" disabled>Drop on CutOut</button>
+              </div>
+            </div>
+
+            <div class="studio-card">
+              <div class="studio-card-head">
+                <h3>Skill Explorer & APK Info</h3>
+                <button type="button" class="chip-btn" id="btnAiSkillsModal">Open 12 Skills</button>
+              </div>
+              <p class="desc" id="aiDeviceInfo">Runtime check pending...</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav" aria-label="Studio navigation">
+        <button type="button" class="nav-btn active" data-view="feed">
+          <span class="nav-ico">▶</span>
+          <span>Feed</span>
+        </button>
+        <button type="button" class="nav-btn nav-btn-cutout" data-view="cutout">
+          <span class="nav-ico-badge">✂</span>
+          <span>CutOut</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="timeline">
+          <span class="nav-ico">▤</span>
+          <span>Timeline</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="arcade">
+          <span class="nav-ico">⚡</span>
+          <span>Arcade</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="ai">
+          <span class="nav-ico">✦</span>
+          <span>AI Studio</span>
+        </button>
+      </nav>
+
+      <!-- Comment Drawer Sheet -->
+      <div class="sheet-backdrop" id="commentsSheet" role="dialog" aria-label="Comments">
+        <div class="sheet-panel">
+          <div class="sheet-head">
+            <span id="commentsSheetTitle">Comments</span>
+            <button type="button" class="chip-btn" data-close-sheet="commentsSheet">Close</button>
+          </div>
+          <div class="sheet-body" id="commentsSheetList"></div>
+          <form class="sheet-footer" id="commentForm">
+            <input type="text" class="text-input" id="commentInput" placeholder="Drop a live bullet comment..." maxlength="80" />
+            <button type="submit" class="chip-btn primary" style="height:36px;">Send</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 12 GitHub Skills Modal Sheet -->
+      <div class="sheet-backdrop" id="skillsSheet" role="dialog" aria-label="12 GitHub-Inspired Working Skills">
+        <div class="sheet-panel">
+          <div class="sheet-head">
+            <span>12 GitHub-Inspired Skills (v12.0)</span>
+            <button type="button" class="chip-btn" data-close-sheet="skillsSheet">Close</button>
+          </div>
+          <div class="sheet-body" id="skillsSheetBody"></div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="js/state.js"></script>
+  <script src="js/audio_beat.js"></script>
+  <script src="js/cutout.js"></script>
+  <script src="js/timeline_fx.js"></script>
+  <script src="js/feed.js"></script>
+  <script src="js/ai_studio.js"></script>
+  <script src="js/arcade_export.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
