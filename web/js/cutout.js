@@ -901,11 +901,23 @@
         duetRow.innerHTML = `
           <button type="button" class="chip-btn ${S.cutoutDuetMode === "split" ? "active" : ""}" id="btnDuetSplit">Split Duet</button>
           <button type="button" class="chip-btn ${S.cutoutDuetMode === "pip" ? "active" : ""}" id="btnDuetPip">PiP Bg</button>
-          <button type="button" class="chip-btn" id="btnDuetClear">Clear Duet</button>
+          <button type="button" class="chip-btn" id="btnDuetFG">Fg Sticker</button>
+          <button type="button" class="chip-btn" id="btnDuetClear">Clear</button>
         `;
         body.appendChild(duetRow);
         body.querySelector("#btnDuetSplit").addEventListener("click", () => { S.cutoutDuetMode = "split"; renderStage(); renderDock(); });
         body.querySelector("#btnDuetPip").addEventListener("click", () => { S.cutoutDuetMode = "pip"; renderStage(); renderDock(); });
+        body.querySelector("#btnDuetFG").addEventListener("click", () => {
+          const small = makeCanvas(210, 320);
+          small.getContext("2d").drawImage(S.cutoutDuetBgCanvas, 0, 0, small.width, small.height);
+          addLayerFromCanvas(small, "Feed CutOut", { x: STAGE_W * 0.52, y: STAGE_H * 0.45, scale: 0.72, rotation: -4 });
+          S.cutoutDuetBgCanvas = null;
+          S.cutoutDuetMode = "none";
+          activeDockTab = "matte";
+          renderStage();
+          renderDock();
+          S.toast("Added Feed frame as foreground cutout layer!");
+        });
         body.querySelector("#btnDuetClear").addEventListener("click", () => { S.cutoutDuetBgCanvas = null; S.cutoutDuetMode = "none"; renderStage(); renderDock(); });
       }
 
