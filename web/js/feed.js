@@ -387,15 +387,77 @@
     return out;
   }
 
+  function spawnHeartBurst(x, y, count) {
+    const layer = document.getElementById("heartBurstLayer");
+    if (!layer) return;
+    const colors = ["#ff5a36", "#ff8a5b", "#14d9b5", "#f5b942", "#f3f4f6"];
+    for (let i = 0; i < (count || 8); i++) {
+      const h = document.createElement("span");
+      h.className = "heart-pop";
+      h.textContent = i % 3 === 0 ? "✦" : "♥";
+      h.style.left = x + "px";
+      h.style.top = y + "px";
+      h.style.color = colors[i % colors.length];
+      h.style.fontSize = (20 + Math.random() * 20) + "px";
+      h.style.setProperty("--dx", ((Math.random() - 0.5) * 140).toFixed(0) + "px");
+      h.style.setProperty("--dy", (-70 - Math.random() * 110).toFixed(0) + "px");
+      h.style.setProperty("--rot", ((Math.random() - 0.5) * 32).toFixed(0) + "deg");
+      h.style.setProperty("--rot2", ((Math.random() - 0.5) * 50).toFixed(0) + "deg");
+      layer.appendChild(h);
+      setTimeout(() => h.remove(), 950);
+    }
+  }
+
+  function launchDanmaku(text, accent) {
+    if (!S.feedDanmakuOn || S.activeView !== "feed") return;
+    const layer = document.getElementById("danmakuLayer");
+    if (!layer) return;
+    const item = document.createElement("div");
+    item.className = "danmaku-item";
+    item.textContent = text;
+    if (accent) {
+      item.style.borderColor = "#14d9b5";
+      item.style.color = "#14d9b5";
+    }
+    const lane = Math.floor(Math.random() * 5);
+    item.style.top = (8 + lane * 34) + "px";
+    item.style.animationDuration = (5.5 + Math.random() * 2.8).toFixed(2) + "s";
+    layer.appendChild(item);
+    item.addEventListener("animationend", () => item.remove());
+  }
+
+  function openCommentsSheet() {
+    const clip = getCurrentClip();
+    const list = document.getElementById("commentsSheetList");
+    document.getElementById("commentsSheetTitle").textContent = "Comments (" + clip.comments.length + ")";
+    list.innerHTML = "";
+    clip.comments.forEach(c => {
+      const div = document.createElement("div");
+      div.className = "comment-item";
+      const st = document.createElement("strong");
+      st.textContent = c.user;
+      const p = document.createElement("span");
+      p.textContent = c.text;
+      div.appendChild(st);
+      div.appendChild(p);
+      list.appendChild(div);
+    });
+    document.getElementById("commentsSheet").classList.add("open");
+  }
+
   function bindFeedEvents() {
     document.getElementById("btnFeedPrev").addEventListener("click", () => switchClip(-1));
     document.getElementById("btnFeedNext").addEventListener("click", () => switchClip(1));
-    document.getElementById("btnFeedLike").addEventListener("click", () => {
+    document.getElementById("btnFeedLike").addEventListener("click", e => {
       const clip = getCurrentClip();
       clip.liked = !clip.liked;
       clip.likes += clip.liked ? 1 : -1;
       renderMeta();
-      S.haptic(20);
+      if (clip.liked) {
+        const rect = document.getElementById("feedStage").getBoundingClientRect();
+        spawnHeartBurst(rect.width - 42, rect.height - 230, 7);
+      }
+      S.haptic(22);
     });
     document.getElementById("btnFeedFollow").addEventListener("click", () => {
       const clip = getCurrentClip();
@@ -408,6 +470,29 @@
       document.getElementById("btnFeedMute").textContent = S.muted ? "🔇" : "🔊";
       if (window.BeatAudio) window.BeatAudio.setMuted(S.muted);
     });
+    document.getElementById("btnFeedDanmaku").addEventListener("click", () => {
+      S.feedDanmakuOn = !S.feedDanmakuOn;
+      const btn = document.getElementById("btnFeedDanmaku");
+      btn.textContent = S.feedDanmakuOn ? "DM ON" : "DM OFF";
+      btn.classList.toggle("active", S.feedDanmakuOn);
+      if (!S.feedDanmakuOn) document.getElementById("danmakuLayer").innerHTML = "";
+    });
+    document.getElementById("btnFeedDanmaku").classList.add("active");
+    document.getElementById("btnFeedComments").addEventListener("click", openCommentsSheet);
+    document.getElementById("commentForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const input = document.getElementById("commentInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const clip = getCurrentClip();
+      clip.comments.unshift({ user: "@you", text });
+      input.value = "";
+      renderMeta();
+      openCommentsSheet();
+      launchDanmaku("@you: " + text, true);
+      S.haptic(15);
+    });
+
     document.getElementById("btnFeedUpload").addEventListener("click", () => {
       window.__uploadTarget = "feed";
       document.getElementById("globalMediaInput").click();
@@ -416,6 +501,15 @@
       const snap = snapshotFeedCanvas();
       window.StudioIO.downloadDataUrl(snap.toDataURL("image/png"), "tiktof-frame-" + Date.now() + ".png", "image/png");
       S.toast("Saved feed snapshot PNG");
+    });
+
+    // Iteration 10 hook (implemented alongside CutOut Studio)
+    document.getElementById("btnFeedRemix").addEventListener("click", () => {
+      const clip = getCurrentClip();
+      const snap = snapshotFeedCanvas();
+      if (window.CutoutStudio && typeof window.CutoutStudio.remixFromFeed === "function") {
+        window.CutoutStudio.remixFromFeed(clip, snap);
+      }
     });
 
     document.querySelectorAll(".feed-tab-item").forEach(btn => {
@@ -428,8 +522,10 @@
       });
     });
 
-    // Tap to pause / swipe vertically
+    // Tap to pause, double-tap heart burst, swipe vertically
     const stage = document.getElementById("feedStage");
+    let lastTapTime = 0;
+    let tapTimer = null;
     stage.addEventListener("pointerdown", e => {
       if (e.target.closest("button")) return;
       touchStartY = e.clientY;
@@ -441,8 +537,27 @@
         switchClip(dy < 0 ? 1 : -1);
         return;
       }
-      S.feedPaused = !S.feedPaused;
-      document.getElementById("feedPauseIndicator").classList.toggle("visible", S.feedPaused);
+      const now = Date.now();
+      const rect = stage.getBoundingClientRect();
+      if (now - lastTapTime < 280) {
+        clearTimeout(tapTimer);
+        lastTapTime = 0;
+        const clip = getCurrentClip();
+        if (!clip.liked) {
+          clip.liked = true;
+          clip.likes += 1;
+          renderMeta();
+        }
+        spawnHeartBurst(e.clientX - rect.left, e.clientY - rect.top, 11);
+        if (window.BeatAudio) window.BeatAudio.playSfx("pop");
+        S.haptic(28);
+      } else {
+        lastTapTime = now;
+        tapTimer = setTimeout(() => {
+          S.feedPaused = !S.feedPaused;
+          document.getElementById("feedPauseIndicator").classList.toggle("visible", S.feedPaused);
+        }, 250);
+      }
     });
     stage.addEventListener("wheel", e => {
       const now = Date.now();
@@ -450,6 +565,17 @@
       wheelLock = now;
       switchClip(e.deltaY > 0 ? 1 : -1);
     }, { passive: true });
+
+    // Ambient danmaku streamer
+    let dmCursor = 0;
+    setInterval(() => {
+      if (!S.feedDanmakuOn || S.activeView !== "feed" || S.feedPaused) return;
+      const clip = getCurrentClip();
+      if (!clip.comments.length) return;
+      const c = clip.comments[dmCursor % clip.comments.length];
+      dmCursor++;
+      launchDanmaku(c.text, false);
+    }, 2400);
   }
 
   function loop(now) {
@@ -474,7 +600,9 @@
     renderMeta,
     getCurrentClip,
     snapshotFeedCanvas,
-    switchClip
+    switchClip,
+    spawnHeartBurst,
+    launchDanmaku
   };
 
   window.addEventListener("resize", resizeCanvas);
