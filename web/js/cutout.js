@@ -390,102 +390,598 @@
     };
   }
 
-  function renderStage() {
-    ctx.clearRect(0, 0, STAGE_W, STAGE_H);
-    if (S.cutoutBackdrop !== "transparent") {
-      ctx.fillStyle = "#161c24";
-      ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+  function ensureOutlinedCanvas(layer) {
+    const pad = 20;
+    const sw = layer.workCanvas.width;
+    const sh = layer.workCanvas.height;
+    const ow = sw + pad * 2;
+    const oh = sh + pad * 2;
+    if (!layer.outlinedCanvas) {
+      layer.outlinedCanvas = makeCanvas(ow, oh);
     }
+    const strokeW = S.cutoutStrokeWidth;
+    const sig = `${strokeW}|${S.cutoutStrokeColor}|${S.cutoutShadow ? 1 : 0}`;
+    if (!layer.dirtyOutline && layer.outlineSig === sig) return layer.outlinedCanvas;
+
+    const oc = layer.outlinedCanvas;
+    const octx = oc.getContext("2d");
+    octx.clearRect(0, 0, ow, oh);
+
+    if (strokeW > 0) {
+      // Alpha-tinted silhouette stamp around radial directions = true crisp die-cut contour
+      const sil = makeCanvas(sw, sh);
+      const sctx = sil.getContext("2d");
+      sctx.drawImage(layer.workCanvas, 0, 0);
+      sctx.globalCompositeOperation = "source-in";
+      sctx.fillStyle = S.cutoutStrokeColor;
+      sctx.fillRect(0, 0, sw, sh);
+
+      octx.save();
+      if (S.cutoutShadow) {
+        octx.shadowColor = "rgba(0,0,0,0.52)";
+        octx.shadowBlur = 12;
+        octx.shadowOffsetY = 6;
+      }
+      const steps = 16;
+      for (let i = 0; i < steps; i++) {
+        const ang = (i / steps) * Math.PI * 2;
+        octx.drawImage(sil, pad + Math.cos(ang) * strokeW, pad + Math.sin(ang) * strokeW);
+      }
+      octx.restore();
+    } else if (S.cutoutShadow) {
+      octx.save();
+      octx.shadowColor = "rgba(0,0,0,0.52)";
+      octx.shadowBlur = 14;
+      octx.shadowOffsetY = 7;
+      octx.drawImage(layer.workCanvas, pad, pad);
+      octx.restore();
+      layer.outlineSig = sig;
+      layer.dirtyOutline = false;
+      return oc;
+    }
+
+    octx.drawImage(layer.workCanvas, pad, pad);
+    layer.outlineSig = sig;
+    layer.dirtyOutline = false;
+    return oc;
+  }
+
+  function drawBackdrop(targetCtx, w, h, t) {
+    const mode = S.cutoutBackdrop;
+    if (mode === "transparent") return;
+    if (mode === "sunset") {
+      const g = targetCtx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, "#1c1917");
+      g.addColorStop(0.55, "#b3472d");
+      g.addColorStop(1, "#f5b942");
+      targetCtx.fillStyle = g;
+      targetCtx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 6; i++) {
+        const bx = ((i * 77 + Math.sin(t + i) * 24) % w);
+        const by = ((i * 119 + Math.cos(t * 0.7 + i) * 18) % h);
+        targetCtx.fillStyle = "rgba(255, 232, 180, 0.14)";
+        targetCtx.beginPath();
+        targetCtx.arc(bx, by, 34 + (i % 3) * 18, 0, Math.PI * 2);
+        targetCtx.fill();
+      }
+    } else if (mode === "tokyo") {
+      const g = targetCtx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, "#091017");
+      g.addColorStop(0.5, "#0d2b32");
+      g.addColorStop(1, "#1c1412");
+      targetCtx.fillStyle = g;
+      targetCtx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 10; i++) {
+        const x = ((i * 49) % w);
+        const y = ((i * 71 + t * 28) % h);
+        targetCtx.fillStyle = i % 2 === 0 ? "rgba(20, 217, 181, 0.22)" : "rgba(255, 90, 54, 0.2)";
+        targetCtx.beginPath();
+        targetCtx.arc(x, y, 22 + (i % 3) * 16, 0, Math.PI * 2);
+        targetCtx.fill();
+      }
+    } else if (mode === "paper") {
+      targetCtx.fillStyle = "#efeae0";
+      targetCtx.fillRect(0, 0, w, h);
+      targetCtx.fillStyle = "rgba(20,24,31,0.05)";
+      for (let i = 0; i < 24; i++) {
+        targetCtx.fillRect((i * 53) % w, (i * 89) % h, 26, 2);
+      }
+      targetCtx.strokeStyle = "rgba(255, 90, 54, 0.35)";
+      targetCtx.lineWidth = 4;
+      targetCtx.strokeRect(14, 14, w - 28, h - 28);
+    } else if (mode === "coral") {
+      targetCtx.fillStyle = "#ff5a36";
+      targetCtx.fillRect(0, 0, w, h);
+      targetCtx.fillStyle = "rgba(11,13,16,0.14)";
+      targetCtx.beginPath();
+      targetCtx.arc(w * 0.5, h * 0.48, w * 0.42, 0, Math.PI * 2);
+      targetCtx.fill();
+    } else {
+      targetCtx.fillStyle = "#0e1217";
+      targetCtx.fillRect(0, 0, w, h);
+    }
+  }
+
+  function composeStageTo(targetCtx, w, h, t, opts) {
+    const o = opts || {};
+    targetCtx.save();
+    targetCtx.clearRect(0, 0, w, h);
+    const sx = w / STAGE_W;
+    const sy = h / STAGE_H;
+    targetCtx.scale(sx, sy);
+
+    if (!o.transparentOnly) {
+      drawBackdrop(targetCtx, STAGE_W, STAGE_H, t || bgTime);
+    }
+
+    if (S.cutoutDuetBgCanvas && S.cutoutDuetMode === "split" && !o.transparentOnly) {
+      targetCtx.drawImage(S.cutoutDuetBgCanvas, 0, 0, STAGE_W / 2, STAGE_H);
+      targetCtx.strokeStyle = "#14d9b5";
+      targetCtx.lineWidth = 3;
+      targetCtx.beginPath();
+      targetCtx.moveTo(STAGE_W / 2, 0);
+      targetCtx.lineTo(STAGE_W / 2, STAGE_H);
+      targetCtx.stroke();
+    } else if (S.cutoutDuetBgCanvas && S.cutoutDuetMode === "pip" && !o.transparentOnly) {
+      targetCtx.drawImage(S.cutoutDuetBgCanvas, 0, 0, STAGE_W, STAGE_H);
+    }
+
+    const pulse = o.pulse || 0;
     for (const layer of S.cutoutLayers) {
       if (!layer.visible) continue;
-      ctx.save();
-      ctx.globalAlpha = layer.opacity;
-      ctx.translate(layer.x, layer.y);
-      ctx.rotate((layer.rotation * Math.PI) / 180);
-      ctx.scale(layer.scale, layer.scale);
-      ctx.drawImage(layer.workCanvas, -layer.workCanvas.width / 2, -layer.workCanvas.height / 2);
-      ctx.restore();
+      const drawSrc = ensureOutlinedCanvas(layer);
+      targetCtx.save();
+      targetCtx.globalAlpha = layer.opacity;
+      targetCtx.globalCompositeOperation = layer.blendMode || "source-over";
+      targetCtx.translate(layer.x + (o.offsetX || 0), layer.y + (o.offsetY || 0));
+      targetCtx.rotate(((layer.rotation + (o.rotDelta || 0)) * Math.PI) / 180);
+      const effScale = layer.scale * (o.scaleMul || 1) * (1 + pulse * 0.08);
+      targetCtx.scale(effScale, effScale);
+      targetCtx.drawImage(drawSrc, -drawSrc.width / 2, -drawSrc.height / 2);
+      targetCtx.restore();
     }
+
+    if (o.showSelectionBox) {
+      const sel = getSelectedLayer();
+      if (sel && sel.visible) {
+        targetCtx.save();
+        targetCtx.translate(sel.x, sel.y);
+        targetCtx.rotate((sel.rotation * Math.PI) / 180);
+        const bw = sel.workCanvas.width * sel.scale;
+        const bh = sel.workCanvas.height * sel.scale;
+        targetCtx.strokeStyle = "#14d9b5";
+        targetCtx.lineWidth = 1.5;
+        targetCtx.setLineDash([5, 4]);
+        targetCtx.strokeRect(-bw / 2, -bh / 2, bw, bh);
+        targetCtx.restore();
+      }
+    }
+    targetCtx.restore();
+  }
+
+  function renderStage() {
+    composeStageTo(ctx, STAGE_W, STAGE_H, bgTime, { showSelectionBox: true, pulse: S.beatPulse });
+  }
+
+  function updateHint() {
+    const el = document.getElementById("cutoutHint");
+    if (!el) return;
+    if (S.cutoutTool === "move") el.textContent = "Drag layer to move · Switch tabs for Sticker & Layers";
+    else if (S.cutoutTool === "wand") el.textContent = "Tap any background region to flood-fill remove";
+    else if (S.cutoutTool === "erase") el.textContent = "Paint to erase pixels manually";
+    else el.textContent = "Paint to restore original pixels";
   }
 
   function renderDock() {
+    updateHint();
+    document.querySelectorAll("#cutoutDockTabs .dock-tab").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.ctab === activeDockTab);
+    });
     const body = document.getElementById("cutoutDockBody");
     body.innerHTML = "";
-    const tools = [
-      { id: "move", emo: "✋", label: "Move" },
-      { id: "wand", emo: "🪄", label: "Wand" },
-      { id: "erase", emo: "🧽", label: "Erase" },
-      { id: "restore", emo: "🖌", label: "Restore" }
-    ];
-    const grid = document.createElement("div");
-    grid.className = "tool-grid";
-    tools.forEach(t => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "tool-card" + (S.cutoutTool === t.id ? " active" : "");
-      b.innerHTML = `<span class="emo">${t.emo}</span><span>${t.label}</span>`;
-      b.addEventListener("click", () => {
-        S.cutoutTool = t.id;
-        renderDock();
+
+    if (activeDockTab === "matte") {
+      const tools = [
+        { id: "move", emo: "✋", label: "Move" },
+        { id: "wand", emo: "🪄", label: "Wand" },
+        { id: "erase", emo: "🧽", label: "Erase" },
+        { id: "restore", emo: "🖌", label: "Restore" }
+      ];
+      const grid = document.createElement("div");
+      grid.className = "tool-grid";
+      tools.forEach(t => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tool-card" + (S.cutoutTool === t.id ? " active" : "");
+        b.innerHTML = `<span class="emo">${t.emo}</span><span>${t.label}</span>`;
+        b.addEventListener("click", () => {
+          S.cutoutTool = t.id;
+          renderDock();
+        });
+        grid.appendChild(b);
       });
-      grid.appendChild(b);
-    });
-    body.appendChild(grid);
+      body.appendChild(grid);
 
-    const actionRow = document.createElement("div");
-    actionRow.className = "row-gap";
-    actionRow.innerHTML = `
-      <button type="button" class="chip-btn primary" id="btnAutoCut">⚡ Auto Cut</button>
-      <button type="button" class="chip-btn" id="btnChromaGreen">Key Green</button>
-      <button type="button" class="chip-btn" id="btnMatteUndo">Undo</button>
-      <button type="button" class="chip-btn" id="btnMatteReset">Reset</button>
-    `;
-    body.appendChild(actionRow);
+      const actionRow = document.createElement("div");
+      actionRow.className = "row-gap";
+      actionRow.innerHTML = `
+        <button type="button" class="chip-btn primary" id="btnAutoCut">⚡ Auto Cut</button>
+        <button type="button" class="chip-btn" id="btnChromaGreen">Key Green</button>
+        <button type="button" class="chip-btn" id="btnMatteUndo">Undo</button>
+        <button type="button" class="chip-btn" id="btnMatteReset">Reset</button>
+      `;
+      body.appendChild(actionRow);
 
-    const tolRow = document.createElement("div");
-    tolRow.className = "control-row";
-    tolRow.innerHTML = `<span class="control-label">Tolerance</span><input type="range" id="rngTol" min="5" max="95" value="${S.cutoutTolerance}"><span class="control-val" id="valTol">${S.cutoutTolerance}</span>`;
-    body.appendChild(tolRow);
+      const tolRow = document.createElement("div");
+      tolRow.className = "control-row";
+      tolRow.innerHTML = `<span class="control-label">Tolerance</span><input type="range" id="rngTol" min="5" max="95" value="${S.cutoutTolerance}"><span class="control-val" id="valTol">${S.cutoutTolerance}</span>`;
+      body.appendChild(tolRow);
 
-    const feaRow = document.createElement("div");
-    feaRow.className = "control-row";
-    feaRow.innerHTML = `<span class="control-label">Feather</span><input type="range" id="rngFea" min="0" max="4" value="${S.cutoutFeather}"><span class="control-val" id="valFea">${S.cutoutFeather}px</span>`;
-    body.appendChild(feaRow);
+      const feaRow = document.createElement("div");
+      feaRow.className = "control-row";
+      feaRow.innerHTML = `<span class="control-label">Feather</span><input type="range" id="rngFea" min="0" max="4" value="${S.cutoutFeather}"><span class="control-val" id="valFea">${S.cutoutFeather}px</span>`;
+      body.appendChild(feaRow);
 
-    const mediaRow = document.createElement("div");
-    mediaRow.className = "row-gap";
-    mediaRow.innerHTML = `
-      <button type="button" class="chip-btn" id="btnUploadCutout">📷 Import Photo</button>
-      <button type="button" class="chip-btn" id="btnLoadSampleBot">Sample Bot</button>
-      <button type="button" class="chip-btn" id="btnLoadSampleShoe">Sample Shoe</button>
-    `;
-    body.appendChild(mediaRow);
+      const brRow = document.createElement("div");
+      brRow.className = "control-row";
+      brRow.innerHTML = `<span class="control-label">Brush</span><input type="range" id="rngBrush" min="6" max="50" value="${S.cutoutBrushSize}"><span class="control-val" id="valBrush">${S.cutoutBrushSize}px</span>`;
+      body.appendChild(brRow);
 
-    body.querySelector("#btnAutoCut").addEventListener("click", runAutoCutout);
-    body.querySelector("#btnChromaGreen").addEventListener("click", () => runChromaKey([25, 212, 123]));
-    body.querySelector("#btnMatteUndo").addEventListener("click", undoMatte);
-    body.querySelector("#btnMatteReset").addEventListener("click", resetLayerMatte);
-    body.querySelector("#rngTol").addEventListener("input", e => {
-      S.cutoutTolerance = Number(e.target.value);
-      body.querySelector("#valTol").textContent = S.cutoutTolerance;
-    });
-    body.querySelector("#rngFea").addEventListener("input", e => {
-      S.cutoutFeather = Number(e.target.value);
-      body.querySelector("#valFea").textContent = S.cutoutFeather + "px";
-    });
-    body.querySelector("#btnUploadCutout").addEventListener("click", () => {
-      window.__uploadTarget = "cutout";
-      document.getElementById("globalMediaInput").click();
-    });
-    body.querySelector("#btnLoadSampleBot").addEventListener("click", () => {
-      addLayerFromCanvas(createSampleSubject("bot"), "Cyber Bot");
-      S.toast("Added sample Bot — tap Auto Cut!");
-    });
-    body.querySelector("#btnLoadSampleShoe").addEventListener("click", () => {
-      addLayerFromCanvas(createSampleSubject("sneaker"), "Pop Sneaker");
-      S.toast("Added sample Sneaker — tap Auto Cut!");
-    });
+      const mediaRow = document.createElement("div");
+      mediaRow.className = "row-gap";
+      mediaRow.innerHTML = `
+        <button type="button" class="chip-btn" id="btnUploadCutout">📷 Import Photo</button>
+        <button type="button" class="chip-btn" id="btnLoadSampleBot">Sample Bot</button>
+        <button type="button" class="chip-btn" id="btnLoadSampleShoe">Sample Shoe</button>
+      `;
+      body.appendChild(mediaRow);
+
+      body.querySelector("#btnAutoCut").addEventListener("click", runAutoCutout);
+      body.querySelector("#btnChromaGreen").addEventListener("click", () => runChromaKey([25, 212, 123]));
+      body.querySelector("#btnMatteUndo").addEventListener("click", undoMatte);
+      body.querySelector("#btnMatteReset").addEventListener("click", resetLayerMatte);
+      body.querySelector("#rngTol").addEventListener("input", e => {
+        S.cutoutTolerance = Number(e.target.value);
+        body.querySelector("#valTol").textContent = S.cutoutTolerance;
+      });
+      body.querySelector("#rngFea").addEventListener("input", e => {
+        S.cutoutFeather = Number(e.target.value);
+        body.querySelector("#valFea").textContent = S.cutoutFeather + "px";
+      });
+      body.querySelector("#rngBrush").addEventListener("input", e => {
+        S.cutoutBrushSize = Number(e.target.value);
+        body.querySelector("#valBrush").textContent = S.cutoutBrushSize + "px";
+      });
+      body.querySelector("#btnUploadCutout").addEventListener("click", () => {
+        window.__uploadTarget = "cutout";
+        document.getElementById("globalMediaInput").click();
+      });
+      body.querySelector("#btnLoadSampleBot").addEventListener("click", () => {
+        addLayerFromCanvas(createSampleSubject("bot"), "Cyber Bot");
+        S.toast("Added sample Bot — tap Auto Cut!");
+      });
+      body.querySelector("#btnLoadSampleShoe").addEventListener("click", () => {
+        addLayerFromCanvas(createSampleSubject("sneaker"), "Pop Sneaker");
+        S.toast("Added sample Sneaker — tap Auto Cut!");
+      });
+    } else if (activeDockTab === "sticker") {
+      const strokeRow = document.createElement("div");
+      strokeRow.className = "control-row";
+      strokeRow.innerHTML = `<span class="control-label">Die-Cut</span><input type="range" id="rngStroke" min="0" max="14" value="${S.cutoutStrokeWidth}"><span class="control-val" id="valStroke">${S.cutoutStrokeWidth}px</span>`;
+      body.appendChild(strokeRow);
+
+      const colors = ["#FFFFFF", "#FF5A36", "#14D9B5", "#F5B942", "#0B0D10"];
+      const swRow = document.createElement("div");
+      swRow.className = "swatch-row";
+      colors.forEach(col => {
+        const s = document.createElement("button");
+        s.type = "button";
+        s.className = "swatch" + (S.cutoutStrokeColor === col ? " active" : "");
+        s.style.background = col;
+        s.title = "Outline " + col;
+        s.addEventListener("click", () => {
+          S.cutoutStrokeColor = col;
+          S.cutoutLayers.forEach(l => l.dirtyOutline = true);
+          renderStage();
+          renderDock();
+        });
+        swRow.appendChild(s);
+      });
+      const shLabel = document.createElement("label");
+      shLabel.className = "check-label";
+      shLabel.style.marginLeft = "auto";
+      shLabel.innerHTML = `<input type="checkbox" id="chkShadow" ${S.cutoutShadow ? "checked" : ""}> Drop Shadow`;
+      swRow.appendChild(shLabel);
+      body.appendChild(swRow);
+
+      const bgLabel = document.createElement("div");
+      bgLabel.className = "mini-note";
+      bgLabel.textContent = "Motion Backdrop";
+      body.appendChild(bgLabel);
+
+      const bgs = [
+        { id: "transparent", name: "PNG" },
+        { id: "sunset", name: "Sunset" },
+        { id: "tokyo", name: "Tokyo" },
+        { id: "paper", name: "Paper" },
+        { id: "coral", name: "Coral" },
+        { id: "noir", name: "Noir" }
+      ];
+      const bgRow = document.createElement("div");
+      bgRow.className = "pill-toggle-row";
+      bgs.forEach(bg => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-btn" + (S.cutoutBackdrop === bg.id ? " active" : "");
+        btn.textContent = bg.name;
+        btn.addEventListener("click", () => {
+          S.cutoutBackdrop = bg.id;
+          renderStage();
+          renderDock();
+        });
+        bgRow.appendChild(btn);
+      });
+      body.appendChild(bgRow);
+
+      body.querySelector("#rngStroke").addEventListener("input", e => {
+        S.cutoutStrokeWidth = Number(e.target.value);
+        S.cutoutLayers.forEach(l => l.dirtyOutline = true);
+        body.querySelector("#valStroke").textContent = S.cutoutStrokeWidth + "px";
+        renderStage();
+      });
+      body.querySelector("#chkShadow").addEventListener("change", e => {
+        S.cutoutShadow = e.target.checked;
+        S.cutoutLayers.forEach(l => l.dirtyOutline = true);
+        renderStage();
+      });
+    } else if (activeDockTab === "layers") {
+      const sel = getSelectedLayer();
+      if (sel) {
+        const sRow = document.createElement("div");
+        sRow.className = "control-row";
+        sRow.innerHTML = `<span class="control-label">Scale</span><input type="range" id="rngScale" min="20" max="280" value="${Math.round(sel.scale * 100)}"><span class="control-val" id="valScale">${Math.round(sel.scale * 100)}%</span>`;
+        body.appendChild(sRow);
+
+        const rRow = document.createElement("div");
+        rRow.className = "control-row";
+        rRow.innerHTML = `<span class="control-label">Rotate</span><input type="range" id="rngRot" min="-180" max="180" value="${Math.round(sel.rotation)}"><span class="control-val" id="valRot">${Math.round(sel.rotation)}°</span>`;
+        body.appendChild(rRow);
+
+        const oRow = document.createElement("div");
+        oRow.className = "control-row";
+        oRow.innerHTML = `<span class="control-label">Opacity</span><input type="range" id="rngOp" min="10" max="100" value="${Math.round(sel.opacity * 100)}"><span class="control-val" id="valOp">${Math.round(sel.opacity * 100)}%</span>`;
+        body.appendChild(oRow);
+
+        const bRow = document.createElement("div");
+        bRow.className = "control-row";
+        const modes = ["source-over", "screen", "multiply", "overlay"];
+        bRow.innerHTML = `<span class="control-label">Blend</span><select class="select-input" id="selBlend">${modes.map(m => `<option value="${m}" ${sel.blendMode === m ? "selected" : ""}>${m}</option>`).join("")}</select>`;
+        body.appendChild(bRow);
+
+        body.querySelector("#rngScale").addEventListener("input", e => {
+          sel.scale = Number(e.target.value) / 100;
+          body.querySelector("#valScale").textContent = e.target.value + "%";
+          renderStage();
+        });
+        body.querySelector("#rngRot").addEventListener("input", e => {
+          sel.rotation = Number(e.target.value);
+          body.querySelector("#valRot").textContent = e.target.value + "°";
+          renderStage();
+        });
+        body.querySelector("#rngOp").addEventListener("input", e => {
+          sel.opacity = Number(e.target.value) / 100;
+          body.querySelector("#valOp").textContent = e.target.value + "%";
+          renderStage();
+        });
+        body.querySelector("#selBlend").addEventListener("change", e => {
+          sel.blendMode = e.target.value;
+          renderStage();
+        });
+      }
+
+      const list = document.createElement("div");
+      list.className = "layer-list";
+      [...S.cutoutLayers].reverse().forEach(l => {
+        const idx = S.cutoutLayers.indexOf(l);
+        const row = document.createElement("div");
+        row.className = "layer-item" + (l.id === S.selectedLayerId ? " selected" : "");
+        row.innerHTML = `
+          <span class="layer-name">${l.name}</span>
+          <button type="button" class="chip-btn" data-act="up" title="Bring Forward">↑</button>
+          <button type="button" class="chip-btn" data-act="dup" title="Duplicate">⧉</button>
+          <button type="button" class="chip-btn danger" data-act="del" title="Delete">✕</button>
+        `;
+        row.addEventListener("click", e => {
+          if (e.target.closest("button")) return;
+          S.selectedLayerId = l.id;
+          renderStage();
+          renderDock();
+        });
+        row.querySelector('[data-act="up"]').addEventListener("click", () => {
+          if (idx < S.cutoutLayers.length - 1) {
+            const tmp = S.cutoutLayers[idx + 1];
+            S.cutoutLayers[idx + 1] = l;
+            S.cutoutLayers[idx] = tmp;
+            renderStage();
+            renderDock();
+          }
+        });
+        row.querySelector('[data-act="dup"]').addEventListener("click", () => {
+          addLayerFromCanvas(l.workCanvas, l.name + " Copy", { x: l.x + 22, y: l.y + 18, scale: l.scale * 0.9, rotation: l.rotation + 6 });
+        });
+        row.querySelector('[data-act="del"]').addEventListener("click", () => {
+          if (S.cutoutLayers.length <= 1) {
+            S.toast("Keep at least one layer");
+            return;
+          }
+          S.cutoutLayers = S.cutoutLayers.filter(x => x.id !== l.id);
+          S.selectedLayerId = S.cutoutLayers[S.cutoutLayers.length - 1].id;
+          renderStage();
+          renderDock();
+        });
+        list.appendChild(row);
+      });
+      body.appendChild(list);
+    } else if (activeDockTab === "stickers") {
+      const packs = [
+        { name: "FIRE", label: "Fire Tag", color: "#ff5a36" },
+        { name: "LIVE", label: "Live Badge", color: "#14d9b5" },
+        { name: "BOOM", label: "Comic Pop", color: "#f5b942" },
+        { name: "STAR", label: "Star Burst", color: "#f3f4f6" },
+        { name: "CROWN", label: "Gold Crown", color: "#f5b942" },
+        { name: "BOLT", label: "Volt Bolt", color: "#14d9b5" },
+        { name: "CUT", label: "Cut Stamp", color: "#ff5a36" },
+        { name: "AI", label: "AI Seal", color: "#14d9b5" }
+      ];
+      const tray = document.createElement("div");
+      tray.className = "sticker-tray";
+      packs.forEach(p => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "sticker-btn";
+        b.innerHTML = `<span style="color:${p.color};font-weight:900;font-size:13px;">${p.name}</span><span>${p.label}</span>`;
+        b.addEventListener("click", () => {
+          const c = buildBadgeSticker(p.name, p.color);
+          addLayerFromCanvas(c, p.label, { x: STAGE_W * 0.5 + (Math.random() - 0.5) * 90, y: STAGE_H * 0.34 + (Math.random() - 0.5) * 70, scale: 0.9, rotation: (Math.random() - 0.5) * 18 });
+          S.haptic(16);
+          S.toast("Dropped " + p.label + " sticker");
+        });
+        tray.appendChild(b);
+      });
+      body.appendChild(tray);
+
+      if (S.cutoutCustomStickers.length) {
+        const note = document.createElement("div");
+        note.className = "mini-note";
+        note.textContent = "Minted & AI Stickers";
+        body.appendChild(note);
+        const ctray = document.createElement("div");
+        ctray.className = "sticker-tray";
+        S.cutoutCustomStickers.forEach(st => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "sticker-btn";
+          b.innerHTML = `<span>★</span><span>${st.name}</span>`;
+          b.addEventListener("click", () => {
+            addLayerFromCanvas(st.canvas, st.name, { x: STAGE_W / 2, y: STAGE_H * 0.4, scale: 0.85 });
+            S.toast("Added " + st.name);
+          });
+          ctray.appendChild(b);
+        });
+        body.appendChild(ctray);
+      }
+    } else if (activeDockTab === "export") {
+      if (S.cutoutDuetBgCanvas) {
+        const duetRow = document.createElement("div");
+        duetRow.className = "row-gap";
+        duetRow.innerHTML = `
+          <button type="button" class="chip-btn ${S.cutoutDuetMode === "split" ? "active" : ""}" id="btnDuetSplit">Split Duet</button>
+          <button type="button" class="chip-btn ${S.cutoutDuetMode === "pip" ? "active" : ""}" id="btnDuetPip">PiP Bg</button>
+          <button type="button" class="chip-btn" id="btnDuetClear">Clear Duet</button>
+        `;
+        body.appendChild(duetRow);
+        body.querySelector("#btnDuetSplit").addEventListener("click", () => { S.cutoutDuetMode = "split"; renderStage(); renderDock(); });
+        body.querySelector("#btnDuetPip").addEventListener("click", () => { S.cutoutDuetMode = "pip"; renderStage(); renderDock(); });
+        body.querySelector("#btnDuetClear").addEventListener("click", () => { S.cutoutDuetBgCanvas = null; S.cutoutDuetMode = "none"; renderStage(); renderDock(); });
+      }
+
+      const capInput = document.createElement("input");
+      capInput.type = "text";
+      capInput.className = "text-input";
+      capInput.id = "publishCaptionInput";
+      capInput.value = "Fresh CutOut Remix straight from Studio #cutout #tiktof";
+      body.appendChild(capInput);
+
+      const expRow = document.createElement("div");
+      expRow.className = "row-gap";
+      expRow.innerHTML = `
+        <button type="button" class="btn-block btn-surface" id="btnExportTransparentPng">⬇ CutOut PNG</button>
+        <button type="button" class="btn-block btn-coral" id="btnPublishFeed">🚀 Publish to Feed</button>
+      `;
+      body.appendChild(expRow);
+
+      const sendTl = document.createElement("button");
+      sendTl.type = "button";
+      sendTl.className = "btn-block btn-teal";
+      sendTl.textContent = "Edit in Timeline & FX →";
+      sendTl.addEventListener("click", () => window.StudioNav.go("timeline"));
+      body.appendChild(sendTl);
+
+      body.querySelector("#btnExportTransparentPng").addEventListener("click", () => {
+        const out = makeCanvas(STAGE_W * 2, STAGE_H * 2);
+        composeStageTo(out.getContext("2d"), out.width, out.height, bgTime, { transparentOnly: S.cutoutBackdrop === "transparent", showSelectionBox: false });
+        window.StudioIO.downloadDataUrl(out.toDataURL("image/png"), "cutout-sticker-" + Date.now() + ".png", "image/png");
+        S.toast("Exported CutOut PNG");
+      });
+      body.querySelector("#btnPublishFeed").addEventListener("click", () => {
+        publishCurrentToFeed(capInput.value.trim() || "New CutOut Remix");
+      });
+    }
   }
+
+  function buildBadgeSticker(word, color) {
+    const c = makeCanvas(180, 110);
+    const g = c.getContext("2d");
+    g.save();
+    g.translate(90, 55);
+    g.rotate(-0.07);
+    g.fillStyle = color;
+    g.beginPath();
+    g.roundRect(-72, -32, 144, 64, 16);
+    g.fill();
+    g.fillStyle = "#0b0d10";
+    g.font = "900 28px -apple-system, BlinkMacSystemFont, sans-serif";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(word, 0, 2);
+    g.restore();
+    return c;
+  }
+
+  function publishCurrentToFeed(caption) {
+    const out = makeCanvas(STAGE_W, STAGE_H);
+    composeStageTo(out.getContext("2d"), STAGE_W, STAGE_H, bgTime, { showSelectionBox: false });
+    const dataUrl = out.toDataURL("image/png");
+    const newClip = {
+      id: S.uid("remix"),
+      author: "@you_studio",
+      avatar: "Y",
+      badge: "REMIX v12",
+      caption,
+      audio: "Custom CutOut Studio Mix",
+      beatPreset: S.beatPreset,
+      snapshotDataUrl: dataUrl,
+      likes: 1,
+      liked: true,
+      followed: true,
+      isRemix: true,
+      comments: [{ user: "@studio_bot", text: "Published straight from CutOut Studio!" }]
+    };
+    S.clips.unshift(newClip);
+    S.feedIndex = 0;
+    if (window.FeedView) window.FeedView.renderMeta();
+    S.haptic(30);
+    S.toast("Published Remix to top of TikTof Feed!");
+    window.StudioNav.go("feed");
+  }
+
+  function remixFromFeed(clip, snapCanvas) {
+    S.cutoutDuetBgCanvas = snapCanvas;
+    S.cutoutDuetMode = "split";
+    S.beatPreset = clip.beatPreset || "phonk";
+    activeDockTab = "export";
+    renderStage();
+    renderDock();
+    window.StudioNav.go("cutout");
+    S.toast("Loaded " + clip.author + " into Split-Screen Duet!");
+  }
+
+  document.querySelectorAll("#cutoutDockTabs .dock-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeDockTab = btn.dataset.ctab;
+      renderDock();
+    });
+  });
 
   cutoutCanvas.addEventListener("pointerdown", e => {
     const layer = getSelectedLayer();
@@ -527,6 +1023,18 @@
     isBrushing = false;
   });
 
+  // Gentle backdrop animation while viewing CutOut
+  function bgLoop() {
+    if (S.activeView === "cutout") {
+      bgTime += 0.025;
+      if (S.cutoutBackdrop === "sunset" || S.cutoutBackdrop === "tokyo" || S.beatPulse > 0.01) {
+        renderStage();
+      }
+    }
+    requestAnimationFrame(bgLoop);
+  }
+  requestAnimationFrame(bgLoop);
+
   // Seed default subject
   addLayerFromCanvas(createSampleSubject("bot"), "Cyber Bot");
 
@@ -537,6 +1045,17 @@
     renderDock,
     runAutoCutout,
     runChromaKey,
+    composeStageTo,
+    remixFromFeed,
+    publishCurrentToFeed,
+    registerCustomSticker(name, canvas) {
+      S.cutoutCustomStickers.unshift({ name, canvas });
+      if (S.cutoutCustomStickers.length > 12) S.cutoutCustomStickers.pop();
+    },
+    setActiveTab(tab) {
+      activeDockTab = tab;
+      renderDock();
+    },
     STAGE_W,
     STAGE_H
   };
