@@ -46,8 +46,108 @@
   }
 
   function applyFxPipeline(targetCtx, w, h, t) {
-    // Upgraded in Iteration 7
-    void targetCtx; void w; void h; void t;
+    const mode = S.fxMode;
+    const amt = S.fxIntensity;
+    if (mode === "clean" || amt <= 0.02) return;
+
+    if (mode === "pixelate") {
+      const block = Math.max(2, Math.round(2 + amt * 14));
+      const tw = Math.max(12, Math.floor(w / block));
+      const th = Math.max(20, Math.floor(h / block));
+      const tmp = document.createElement("canvas");
+      tmp.width = tw; tmp.height = th;
+      tmp.getContext("2d").drawImage(targetCtx.canvas, 0, 0, tw, th);
+      targetCtx.save();
+      targetCtx.imageSmoothingEnabled = false;
+      targetCtx.clearRect(0, 0, w, h);
+      targetCtx.drawImage(tmp, 0, 0, tw, th, 0, 0, w, h);
+      targetCtx.restore();
+      return;
+    }
+
+    if (mode === "glitch") {
+      const src = document.createElement("canvas");
+      src.width = w; src.height = h;
+      src.getContext("2d").drawImage(targetCtx.canvas, 0, 0);
+      const shift = Math.round((4 + Math.abs(Math.sin(t * 21)) * 16) * amt);
+      targetCtx.save();
+      targetCtx.globalCompositeOperation = "screen";
+      targetCtx.globalAlpha = 0.52 * amt;
+      targetCtx.drawImage(src, -shift, 0);
+      targetCtx.drawImage(src, shift, 2);
+      targetCtx.restore();
+      // Horizontal tear slices
+      const slices = Math.max(2, Math.round(5 * amt));
+      for (let i = 0; i < slices; i++) {
+        const sy = Math.floor(((Math.sin(t * 17 + i * 3.1) * 0.5 + 0.5)) * (h - 24));
+        const sh = 6 + (i % 3) * 6;
+        const dx = Math.round(Math.sin(t * 41 + i) * 26 * amt);
+        targetCtx.drawImage(src, 0, sy, w, sh, dx, sy, w, sh);
+      }
+      return;
+    }
+
+    if (mode === "vhs") {
+      targetCtx.save();
+      targetCtx.fillStyle = `rgba(11, 13, 16, ${0.22 * amt})`;
+      for (let y = 0; y < h; y += 4) {
+        targetCtx.fillRect(0, y, w, 1.5);
+      }
+      const barY = (t * 85) % h;
+      targetCtx.fillStyle = `rgba(243, 244, 246, ${0.14 * amt})`;
+      targetCtx.fillRect(0, barY, w, 18);
+      targetCtx.fillStyle = `rgba(20, 217, 181, ${0.8 * amt})`;
+      targetCtx.font = "700 13px ui-monospace, monospace";
+      const sec = Math.floor(t);
+      targetCtx.fillText("PLAY ▸ 00:0" + (sec % 10), 16, 28);
+      targetCtx.fillText("REC ● SP", w - 84, 28);
+      targetCtx.restore();
+      return;
+    }
+
+    if (mode === "halftone") {
+      const img = targetCtx.getImageData(0, 0, w, h);
+      const d = img.data;
+      const step = Math.max(6, Math.round(11 - amt * 4));
+      targetCtx.save();
+      targetCtx.fillStyle = `rgba(11, 13, 16, ${0.75 * amt})`;
+      targetCtx.fillRect(0, 0, w, h);
+      for (let y = step / 2; y < h; y += step) {
+        for (let x = step / 2; x < w; x += step) {
+          const i = (Math.floor(y) * w + Math.floor(x)) * 4;
+          const lum = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255;
+          const rad = (step * 0.48) * lum;
+          if (rad < 0.7) continue;
+          targetCtx.fillStyle = `rgb(${d[i]},${d[i + 1]},${d[i + 2]})`;
+          targetCtx.beginPath();
+          targetCtx.arc(x, y, rad, 0, Math.PI * 2);
+          targetCtx.fill();
+        }
+      }
+      targetCtx.restore();
+      return;
+    }
+
+    // Pixel LUT effects: Kodak Warm & High-Contrast Noir
+    const img = targetCtx.getImageData(0, 0, w, h);
+    const d = img.data;
+    if (mode === "warm") {
+      for (let i = 0; i < d.length; i += 4) {
+        d[i] = Math.min(255, d[i] + 32 * amt);
+        d[i + 1] = Math.min(255, d[i + 1] + 10 * amt);
+        d[i + 2] = Math.max(0, d[i + 2] - 28 * amt);
+      }
+    } else if (mode === "noir") {
+      for (let i = 0; i < d.length; i += 4) {
+        const gray = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11;
+        const c = (gray - 128) * (1 + amt * 0.9) + 128;
+        const v = Math.max(0, Math.min(255, c));
+        d[i] = d[i] * (1 - amt) + v * amt;
+        d[i + 1] = d[i + 1] * (1 - amt) + v * amt;
+        d[i + 2] = d[i + 2] * (1 - amt) + v * amt;
+      }
+    }
+    targetCtx.putImageData(img, 0, 0);
   }
 
   function drawKaraokeCaptions(targetCtx, w, h, t) {
@@ -122,7 +222,43 @@
     const body = document.getElementById("tlDockBody");
     body.innerHTML = "";
 
-    if (activeTab === "motion") {
+    if (activeTab === "fx") {
+      const fxs = [
+        { id: "clean", label: "Clean" },
+        { id: "glitch", label: "RGB Glitch" },
+        { id: "vhs", label: "VHS Tape" },
+        { id: "halftone", label: "Halftone" },
+        { id: "warm", label: "Kodak" },
+        { id: "noir", label: "Noir" },
+        { id: "pixelate", label: "8-Bit" }
+      ];
+      const grid = document.createElement("div");
+      grid.className = "fx-grid";
+      fxs.forEach(fx => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip-btn" + (S.fxMode === fx.id ? " active" : "");
+        b.style.width = "100%";
+        b.textContent = fx.label;
+        b.addEventListener("click", () => {
+          S.fxMode = fx.id;
+          renderDock();
+          renderFrame(S.playhead);
+        });
+        grid.appendChild(b);
+      });
+      body.appendChild(grid);
+
+      const intRow = document.createElement("div");
+      intRow.className = "control-row";
+      intRow.innerHTML = `<span class="control-label">Intensity</span><input type="range" id="rngFxInt" min="5" max="100" value="${Math.round(S.fxIntensity * 100)}"><span class="control-val" id="valFxInt">${Math.round(S.fxIntensity * 100)}%</span>`;
+      body.appendChild(intRow);
+      body.querySelector("#rngFxInt").addEventListener("input", e => {
+        S.fxIntensity = Number(e.target.value) / 100;
+        body.querySelector("#valFxInt").textContent = e.target.value + "%";
+        renderFrame(S.playhead);
+      });
+    } else if (activeTab === "motion") {
       const presets = [
         { id: "none", label: "Static" },
         { id: "bounce", label: "Bounce" },
