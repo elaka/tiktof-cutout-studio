@@ -151,8 +151,74 @@
   }
 
   function drawKaraokeCaptions(targetCtx, w, h, t) {
-    // Upgraded in Iteration 8
-    void targetCtx; void w; void h; void t;
+    const seg = S.captions.find(c => t >= c.start && t < c.end);
+    if (!seg || !seg.text) return;
+    const words = seg.text.trim().split(/\s+/);
+    if (!words.length) return;
+    const progress = Math.max(0, Math.min(0.999, (t - seg.start) / Math.max(0.1, seg.end - seg.start)));
+    const activeIdx = Math.floor(progress * words.length);
+    const style = S.captionStyle;
+
+    targetCtx.save();
+    targetCtx.textBaseline = "middle";
+    const fontSize = style === "impact" ? 26 : 22;
+    targetCtx.font = `900 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+
+    const shownWords = style === "typewriter" ? words.slice(0, activeIdx + 1) : words;
+    const lines = [];
+    let current = [];
+    let curW = 0;
+    const maxW = w - 44;
+    shownWords.forEach((word, idx) => {
+      const mw = targetCtx.measureText(word + " ").width;
+      if (current.length && curW + mw > maxW) {
+        lines.push(current);
+        current = [];
+        curW = 0;
+      }
+      current.push({ word, idx, width: targetCtx.measureText(word).width });
+      curW += mw;
+    });
+    if (current.length) lines.push(current);
+
+    const lineH = fontSize + 12;
+    const baseY = h * 0.78 - ((lines.length - 1) * lineH) / 2;
+
+    lines.forEach((line, li) => {
+      const spaceW = targetCtx.measureText(" ").width;
+      const totalW = line.reduce((s, item) => s + item.width, 0) + spaceW * (line.length - 1);
+      let x = (w - totalW) / 2;
+      const y = baseY + li * lineH;
+
+      line.forEach(item => {
+        const isActive = item.idx === activeIdx;
+        if (style === "boxed") {
+          targetCtx.fillStyle = isActive ? "#ff5a36" : "rgba(11,13,16,0.78)";
+          targetCtx.beginPath();
+          targetCtx.roundRect(x - 5, y - fontSize * 0.62, item.width + 10, fontSize * 1.24, 6);
+          targetCtx.fill();
+          targetCtx.fillStyle = isActive ? "#0b0d10" : "#f3f4f6";
+          targetCtx.fillText(item.word, x, y + 1);
+        } else {
+          targetCtx.save();
+          if (isActive && style === "impact") {
+            targetCtx.translate(x + item.width / 2, y);
+            targetCtx.scale(1.16, 1.16);
+            targetCtx.translate(-(x + item.width / 2), -y);
+          }
+          targetCtx.lineWidth = style === "outline" ? 5 : 6;
+          targetCtx.strokeStyle = "#0b0d10";
+          targetCtx.lineJoin = "round";
+          targetCtx.strokeText(item.word, x, y);
+          targetCtx.fillStyle = isActive ? "#14d9b5" : "#f3f4f6";
+          if (isActive && style === "impact") targetCtx.fillStyle = "#f5b942";
+          targetCtx.fillText(item.word, x, y);
+          targetCtx.restore();
+        }
+        x += item.width + spaceW;
+      });
+    });
+    targetCtx.restore();
   }
 
   function renderFrame(t) {
@@ -286,6 +352,42 @@
       note.className = "mini-note";
       note.textContent = "Tap or drag any track lane above to scrub the playhead across 0.0–10.0s.";
       body.appendChild(note);
+    } else if (activeTab === "captions") {
+      const styles = [
+        { id: "impact", label: "Impact Pop" },
+        { id: "boxed", label: "Boxed" },
+        { id: "outline", label: "Outline" },
+        { id: "typewriter", label: "Typewriter" }
+      ];
+      const sRow = document.createElement("div");
+      sRow.className = "pill-toggle-row";
+      styles.forEach(st => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip-btn" + (S.captionStyle === st.id ? " active" : "");
+        b.textContent = st.label;
+        b.addEventListener("click", () => {
+          S.captionStyle = st.id;
+          renderDock();
+          renderFrame(S.playhead);
+        });
+        sRow.appendChild(b);
+      });
+      body.appendChild(sRow);
+
+      S.captions.forEach((seg, idx) => {
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.className = "text-input";
+        inp.value = seg.text;
+        inp.placeholder = `Scene ${idx + 1} caption (${seg.start.toFixed(1)}–${seg.end.toFixed(1)}s)`;
+        inp.addEventListener("input", () => {
+          seg.text = inp.value;
+          renderTracksUI();
+          renderFrame(S.playhead);
+        });
+        body.appendChild(inp);
+      });
     } else if (activeTab === "audio" && window.BeatAudio) {
       window.BeatAudio.renderAudioDock(body);
     } else {
