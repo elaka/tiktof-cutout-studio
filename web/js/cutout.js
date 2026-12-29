@@ -777,6 +777,30 @@
           sel.blendMode = e.target.value;
           renderStage();
         });
+
+        const alignRow = document.createElement("div");
+        alignRow.className = "row-gap";
+        alignRow.innerHTML = `
+          <button type="button" class="chip-btn" id="btnLayerCenter">Center Stage</button>
+          <button type="button" class="chip-btn" id="btnLayerResetTx">Reset Transform</button>
+        `;
+        body.appendChild(alignRow);
+        alignRow.querySelector("#btnLayerCenter").addEventListener("click", () => {
+          sel.x = STAGE_W / 2;
+          sel.y = STAGE_H * 0.48;
+          renderStage();
+          S.toast("Centered layer");
+        });
+        alignRow.querySelector("#btnLayerResetTx").addEventListener("click", () => {
+          sel.x = STAGE_W / 2;
+          sel.y = STAGE_H * 0.48;
+          sel.scale = 1.0;
+          sel.rotation = 0;
+          sel.opacity = 1;
+          sel.blendMode = "source-over";
+          renderStage();
+          renderDock();
+        });
       }
 
       const list = document.createElement("div");
