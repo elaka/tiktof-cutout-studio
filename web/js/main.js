@@ -44,6 +44,7 @@
 
   function go(viewId) {
     S.activeView = viewId;
+    if (window.BeatAudio && typeof window.BeatAudio.playUiClick === "function") window.BeatAudio.playUiClick();
     document.querySelectorAll(".view-panel").forEach(p => {
       p.classList.toggle("active", p.id === "view-" + viewId);
     });

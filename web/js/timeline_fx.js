@@ -128,10 +128,41 @@
       return;
     }
 
-    // Pixel LUT effects: Kodak Warm & High-Contrast Noir
+    // Pixel LUT effects: Thermal Infrared, Kodak Warm & High-Contrast Noir
+    if (mode === "matrix") {
+      targetCtx.save();
+      targetCtx.fillStyle = `rgba(5, 16, 12, ${0.32 * amt})`;
+      targetCtx.fillRect(0, 0, w, h);
+      targetCtx.fillStyle = `rgba(20, 217, 181, ${0.85 * amt})`;
+      targetCtx.font = "700 12px ui-monospace, monospace";
+      const cols = 16;
+      const cw = w / cols;
+      const chars = "01AIXY79$#%";
+      for (let c = 0; c < cols; c++) {
+        for (let r = 0; r < 10; r++) {
+          const y = ((t * (70 + (c % 5) * 18) + r * 68 + c * 31) % (h + 40)) - 20;
+          const ch = chars[(c * 7 + r + Math.floor(t * 8)) % chars.length];
+          targetCtx.globalAlpha = (0.25 + (r % 3) * 0.25) * amt;
+          targetCtx.fillText(ch, c * cw + 4, y);
+        }
+      }
+      targetCtx.restore();
+      return;
+    }
+
     const img = targetCtx.getImageData(0, 0, w, h);
     const d = img.data;
-    if (mode === "warm") {
+    if (mode === "thermal") {
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255;
+        const r = Math.min(255, Math.max(0, Math.round(lum * 510 - 120)));
+        const g = Math.min(255, Math.max(0, Math.round(Math.sin(lum * Math.PI) * 255)));
+        const b = Math.min(255, Math.max(0, Math.round((1 - lum) * 255)));
+        d[i] = d[i] * (1 - amt) + r * amt;
+        d[i + 1] = d[i + 1] * (1 - amt) + g * amt;
+        d[i + 2] = d[i + 2] * (1 - amt) + b * amt;
+      }
+    } else if (mode === "warm") {
       for (let i = 0; i < d.length; i += 4) {
         d[i] = Math.min(255, d[i] + 32 * amt);
         d[i + 1] = Math.min(255, d[i + 1] + 10 * amt);
@@ -296,7 +327,9 @@
         { id: "halftone", label: "Halftone" },
         { id: "warm", label: "Kodak" },
         { id: "noir", label: "Noir" },
-        { id: "pixelate", label: "8-Bit" }
+        { id: "pixelate", label: "8-Bit" },
+        { id: "thermal", label: "Thermal" },
+        { id: "matrix", label: "Matrix" }
       ];
       const grid = document.createElement("div");
       grid.className = "fx-grid";
@@ -308,6 +341,8 @@
         b.textContent = fx.label;
         b.addEventListener("click", () => {
           S.fxMode = fx.id;
+          if (window.BeatAudio) window.BeatAudio.playUiClick();
+          if (window.Psychology) window.Psychology.reward("fx", 10, fx.label);
           renderDock();
           renderFrame(S.playhead);
         });

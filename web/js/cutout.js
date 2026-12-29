@@ -266,6 +266,8 @@
     wctx.putImageData(img, 0, 0);
     layer.dirtyOutline = true;
     renderStage();
+    if (window.BeatAudio) window.BeatAudio.playSnip();
+    if (window.Psychology) window.Psychology.reward("cutout", 24, "Snip!");
     S.haptic(20);
     S.toast("Auto CutOut matte applied");
   }
@@ -996,8 +998,12 @@
     S.clips.unshift(newClip);
     S.feedIndex = 0;
     if (window.FeedView) window.FeedView.renderMeta();
+    if (window.Psychology) {
+      window.Psychology.reward("remix", 35, "Published!");
+      window.Psychology.triggerViralSurge(newClip);
+    }
     S.haptic(30);
-    S.toast("Published Remix to top of TikTof Feed!");
+    S.toast("Going VIRAL! Published Remix to top of TikTof Feed!");
     window.StudioNav.go("feed");
   }
 
@@ -1008,6 +1014,8 @@
     activeDockTab = "export";
     renderStage();
     renderDock();
+    if (window.Psychology) window.Psychology.reward("remix", 18, "Remix!");
+    if (window.BeatAudio) window.BeatAudio.playSnip();
     window.StudioNav.go("cutout");
     S.toast("Loaded " + clip.author + " into Split-Screen Duet!");
   }

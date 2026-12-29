@@ -1653,3 +1653,191 @@ input[type="range"]::-webkit-slider-thumb {
   color: var(--text);
   cursor: pointer;
 }
+
+/* =========================
+   v255 Psychology, Kaoss & Holo Styles
+   ========================= */
+.psy-hud {
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
+  background: #0d1117;
+  border-bottom: 1px solid var(--border);
+  z-index: 35;
+}
+
+.psy-xp-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.psy-lvl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--amber);
+  flex-shrink: 0;
+}
+
+.psy-xp-rail {
+  flex: 1;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--surface-3);
+  overflow: hidden;
+  min-width: 44px;
+}
+
+.psy-xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--coral), var(--teal));
+  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.psy-streak {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--teal);
+  flex-shrink: 0;
+}
+
+.psy-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.psy-actions .chip-btn {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.pulse-ready {
+  background: var(--coral-soft) !important;
+  border-color: var(--coral) !important;
+  color: #ffd3c7 !important;
+}
+
+.xp-float {
+  position: absolute;
+  top: 48px;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  pointer-events: none;
+  z-index: 95;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+  animation: xpRise 0.85s ease-out forwards;
+}
+
+@keyframes xpRise {
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.85); }
+  20% { opacity: 1; transform: translate(-50%, -6px) scale(1.08); }
+  100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); }
+}
+
+.kaoss-pad {
+  position: relative;
+  height: 62px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background:
+    radial-gradient(circle at 75% 35%, rgba(20, 217, 181, 0.2), transparent 55%),
+    linear-gradient(135deg, #10151d 0%, #17212b 100%);
+  cursor: crosshair;
+  touch-action: none;
+  overflow: hidden;
+}
+
+.kaoss-label {
+  position: absolute;
+  left: 8px;
+  bottom: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(243, 244, 246, 0.58);
+  pointer-events: none;
+}
+
+.kaoss-dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--coral);
+  border: 2px solid #f3f4f6;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 12px rgba(255, 90, 54, 0.75);
+  pointer-events: none;
+}
+
+.holo-card {
+  position: relative;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(20, 217, 181, 0.25), transparent 60%),
+    linear-gradient(135deg, #141922 0%, #1d2430 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.holo-card.revealed {
+  border-color: var(--teal);
+  box-shadow: 0 0 24px rgba(20, 217, 181, 0.2);
+}
+
+.holo-rarity {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.quest-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.quest-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.quest-bar {
+  height: 5px;
+  border-radius: 99px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.quest-bar span {
+  display: block;
+  height: 100%;
+  background: var(--teal);
+}
+

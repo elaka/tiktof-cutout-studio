@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>TikTof × CutOut AI Studio — v12</title>
-  <meta name="description" content="Short-video feed, alpha-matting cutout sticker studio, multi-track FX timeline, beat synth, rhythm arcade, and Google AI Studio Gemini Co-Pilot." />
+  <title>TikTof × CutOut AI Studio — v255.0</title>
+  <meta name="description" content="Short-video feed, alpha-matting cutout sticker studio, multi-track FX timeline, beat synth, rhythm arcade, behavioral psychology rewards, and Google AI Studio Gemini Co-Pilot." />
   <meta name="theme-color" content="#0b0d10" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -14,7 +14,7 @@
     <div class="banner-brand">
       <div class="brand-mark">TC</div>
       <span class="banner-title">TikTof × CutOut AI Studio</span>
-      <span class="banner-ver">v12.0 · 12 Skills</span>
+      <span class="banner-ver">v255.0 · 255 Seeds</span>
     </div>
     <div class="banner-actions">
       <a class="dl-link dl-link-zip" href="/download/google-ai-studio-bundle.zip" download="google-ai-studio-bundle.zip">
@@ -48,6 +48,19 @@
     <!-- Mobile 9:16 Phone Shell -->
     <section class="phone-shell" id="phoneShell" aria-label="TikTof CutOut AI Studio App">
       <input type="file" id="globalMediaInput" class="sr-only" accept="image/*,video/*" />
+
+      <!-- Compact Psychology HUD: Endowed XP, Flow Streak, 255 Novelty Seed & Mystery Capsule -->
+      <div class="psy-hud" id="psyHud">
+        <div class="psy-xp-group">
+          <span class="psy-lvl" id="psyLevel">LV1</span>
+          <div class="psy-xp-rail"><div class="psy-xp-fill" id="psyXpFill" style="width:25%"></div></div>
+          <span class="psy-streak" id="psyStreak">x1</span>
+        </div>
+        <div class="psy-actions">
+          <button type="button" class="chip-btn" id="btnPsySeed" title="Cycle 255 Novelty Seeds">🎲 #001</button>
+          <button type="button" class="chip-btn" id="btnPsyCapsule" title="Mystery Capsule & Quests">🎁 1</button>
+        </div>
+      </div>
 
       <div class="view-stack">
         <!-- VIEW 1: TIKTOF FEED -->
@@ -315,12 +328,25 @@
         </div>
       </div>
 
+      <!-- Mystery Capsule & Zeigarnik Quests Sheet -->
+      <div class="sheet-backdrop" id="capsuleSheet" role="dialog" aria-label="Mystery Capsule and Quests">
+        <div class="sheet-panel">
+          <div class="sheet-head">
+            <span>Mystery Capsule · Quests · Holos</span>
+            <button type="button" class="chip-btn" data-close-sheet="capsuleSheet">Close</button>
+          </div>
+          <div class="sheet-body" id="capsuleSheetBody"></div>
+        </div>
+      </div>
+
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </section>
   </main>
 
   <script src="js/state.js"></script>
+  <script src="js/novelty_seeds_255.js"></script>
   <script src="js/audio_beat.js"></script>
+  <script src="js/psychology.js"></script>
   <script src="js/cutout.js"></script>
   <script src="js/timeline_fx.js"></script>
   <script src="js/feed.js"></script>

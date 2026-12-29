@@ -456,6 +456,7 @@
       if (clip.liked) {
         const rect = document.getElementById("feedStage").getBoundingClientRect();
         spawnHeartBurst(rect.width - 42, rect.height - 230, 7);
+        if (window.Psychology) window.Psychology.reward("like", 10, "Liked");
       }
       S.haptic(22);
     });
