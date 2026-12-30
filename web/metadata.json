@@ -2,6 +2,6 @@
   "name": "TikTof × CutOut AI Studio",
   "description": "Installable PWA & signed Android APK: 9:16 vertical short-video creator, alpha-matting cutout sticker studio, 12 viral hook templates, Safe-Zone HUD, direct TikTok share, Beat-Cut Slicer rhythm game, and Google Multi-Model AI Hub (Gemini 4, Nano Banana 3, 3.8 Flash TTS) with 16 GitHub-inspired working skills.",
   "requestFramePermissions": [],
-  "version": "257.0.0",
+  "version": "257.1.0",
   "iterationCount": 257
 }

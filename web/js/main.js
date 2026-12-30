@@ -197,7 +197,7 @@
     if (isAndroid && typeof window.AndroidBridge.getAppInfo === "function") {
       infoEl.textContent = "Native Android App · " + window.AndroidBridge.getAppInfo();
     } else {
-      infoEl.textContent = "Running in Web / PWA / Google AI Studio mode · Signed Android APK v257.0.0 ready via QR or GitHub (com.kais.tiktofcutout).";
+      infoEl.textContent = "Running in Web / PWA / Google AI Studio mode · Signed Android APK v257.1.0 ready via QR or jsDelivr CDN (com.kais.tiktofcutout).";
     }
   }
 

@@ -4,12 +4,12 @@
   const S = window.StudioState;
 
   const PUBLIC_URLS = {
-    pagesHub: "https://elaka.github.io/tiktof-cutout-studio/",
-    pagesWeb: "https://elaka.github.io/tiktof-cutout-studio/web/",
-    apkPages: "https://elaka.github.io/tiktof-cutout-studio/TikTof-CutOut-Studio.apk",
+    pagesHub: "https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/index.html",
+    pagesWeb: "https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/studio-live.html",
+    apkPages: "https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v257.1/TikTof-CutOut-Studio.apk",
     apkRaw: "https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/TikTof-CutOut-Studio.apk",
-    zipRaw: "https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/dist/google-ai-studio-bundle.zip",
-    release: "https://github.com/elaka/tiktof-cutout-studio/releases/tag/v257.0",
+    zipRaw: "https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v257.1/dist/google-ai-studio-bundle.zip",
+    release: "https://github.com/elaka/tiktof-cutout-studio/releases/tag/v257.1",
     repo: "https://github.com/elaka/tiktof-cutout-studio"
   };
 
@@ -222,7 +222,7 @@
 
   let deferredInstallPrompt = null;
   let activeHookCat = "All";
-  let activeQrTarget = "pagesHub";
+  let activeQrTarget = "apkPages";
 
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
@@ -379,13 +379,13 @@
     if (!body) return;
     body.innerHTML = "";
 
-    const url = PUBLIC_URLS[activeQrTarget] || PUBLIC_URLS.pagesHub;
+    const url = PUBLIC_URLS[activeQrTarget] || PUBLIC_URLS.apkPages;
 
     const toggleRow = document.createElement("div");
     toggleRow.className = "pill-toggle-row";
     [
-      { key: "pagesHub", label: "Live Hub + PWA" },
-      { key: "apkRaw", label: "Direct .APK File" }
+      { key: "apkPages", label: "Direct .APK (CDN)" },
+      { key: "pagesWeb", label: "Live Web Studio" }
     ].forEach((opt) => {
       const b = document.createElement("button");
       b.type = "button";
@@ -416,9 +416,9 @@
     qrLabel.textContent = url;
     const qrHint = document.createElement("div");
     qrHint.className = "mini-note";
-    qrHint.textContent = activeQrTarget === "pagesHub"
-      ? "Point any phone camera to open the live web studio, install PWA, or tap Download APK."
-      : "Direct HTTPS link to signed TikTof-CutOut-Studio.apk (v257.0.0, v2+v3 verified).";
+    qrHint.textContent = activeQrTarget === "apkPages"
+      ? "Direct HTTPS download for signed TikTof-CutOut-Studio.apk (v257.1.0, proper Android APK MIME)."
+      : "Opens the self-contained single-file web studio directly in any mobile browser.";
     qrWrap.appendChild(qrBox);
     qrWrap.appendChild(qrLabel);
     qrWrap.appendChild(qrHint);

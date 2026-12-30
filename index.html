@@ -3,238 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TikTof × CutOut AI Studio v257.0 — Download APK &amp; Live PWA</title>
-  <meta name="description" content="Download the signed Android APK (122 KB) or launch the installable offline PWA: TikTok alpha-matting cutout studio, 12 viral hook templates, Hormozi/Neon captions, direct TikTok share, and full Google Gemini 4 + Nano Banana 3 + 3.8 TTS hub." />
+  <title>TikTof × CutOut AI Studio v257.1 — Download APK &amp; Live Web Studio</title>
+  <meta name="description" content="Download the signed Android APK (122 KB, proper APK MIME) or open the standalone live web studio: alpha-matting cutout studio, 12 viral hook templates, Hormozi/Neon captions, direct TikTok share, and Gemini 4 + Nano Banana 3 + 3.8 TTS." />
   <meta name="theme-color" content="#0b0d10" />
   <link rel="icon" type="image/png" href="./web/icons/icon-192.png" />
-  <link rel="apple-touch-icon" href="./web/icons/icon-192.png" />
   <style>
-    :root {
-      --bg: #0b0d10;
-      --surface: #14181f;
-      --surface-2: #1c222b;
-      --border: rgba(243, 244, 246, 0.12);
-      --border-strong: rgba(243, 244, 246, 0.22);
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --coral: #ff5a36;
-      --teal: #14d9b5;
-      --amber: #f5b942;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 28px 20px 64px;
-    }
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand img {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: block;
-    }
-    .brand-name {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .brand-sub {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--teal);
-    }
-    .top-links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .pill-link {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      text-decoration: none;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-    }
-    .pill-link:hover { border-color: var(--teal); }
-    .hero {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 28px;
-      align-items: center;
-      padding: 36px 0 32px;
-    }
-    @media (max-width: 820px) {
-      .hero { grid-template-columns: 1fr; }
-    }
-    .kicker {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--amber);
-      background: rgba(245, 185, 66, 0.12);
-      border: 1px solid rgba(245, 185, 66, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(30px, 4.6vw, 48px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      color: var(--text);
-    }
-    .lead {
-      margin: 0 0 22px;
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 560px;
-    }
-    .cta-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      max-width: 540px;
-    }
-    @media (max-width: 520px) {
-      .cta-grid { grid-template-columns: 1fr; }
-    }
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 13px;
-      text-decoration: none;
-      border: 1px solid transparent;
-      transition: transform 0.12s ease;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn-coral { background: var(--coral); color: #0b0d10; }
-    .btn-teal { background: var(--teal); color: #0b0d10; }
-    .btn-dark { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
-    .btn .meta { font-family: var(--mono); font-size: 11px; opacity: 0.85; }
-    .qr-panel {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 20px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-    .qr-box {
-      background: #ffffff;
-      padding: 10px;
-      border-radius: 12px;
-      line-height: 0;
-    }
-    .qr-box svg { display: block; width: 196px; height: 196px; }
-    .qr-caption { font-size: 12px; color: var(--muted); }
-    .sha-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 30px;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .sha-bar code { color: var(--teal); word-break: break-all; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-    @media (max-width: 820px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 15px;
-      color: var(--text);
-    }
-    .card p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .card .tag {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--coral);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
-      display: block;
-    }
-    .cmd-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--text);
-      overflow-x: auto;
-    }
-    footer {
-      margin-top: 34px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    footer a { color: var(--teal); text-decoration: none; }
+    :root { --bg:#0b0d10; --surface:#14181f; --border:rgba(243,244,246,.12); --border-strong:rgba(243,244,246,.22); --text:#f3f4f6; --muted:#9ca3af; --coral:#ff5a36; --teal:#14d9b5; --amber:#f5b942; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.5; }
+    .wrap { max-width:1040px; margin:0 auto; padding:28px 20px 64px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:24px; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand img { width:44px; height:44px; border-radius:12px; }
+    .brand-name { font-size:17px; font-weight:800; }
+    .brand-sub { font-family:var(--mono); font-size:11px; color:var(--teal); }
+    .top-links { display:flex; gap:10px; flex-wrap:wrap; }
+    .pill-link { font-size:12px; font-weight:600; color:var(--text); text-decoration:none; padding:7px 12px; border-radius:999px; background:var(--surface); border:1px solid var(--border-strong); }
+    .hero { display:grid; grid-template-columns:1.25fr 0.75fr; gap:28px; align-items:center; padding:36px 0 32px; }
+    @media (max-width:820px){ .hero { grid-template-columns:1fr; } }
+    .kicker { display:inline-block; font-family:var(--mono); font-size:11px; font-weight:700; color:var(--amber); background:rgba(245,185,66,.12); border:1px solid rgba(245,185,66,.35); padding:4px 10px; border-radius:999px; margin-bottom:14px; }
+    h1 { margin:0 0 12px; font-size:clamp(30px,4.6vw,48px); line-height:1.08; letter-spacing:-0.03em; }
+    .lead { margin:0 0 22px; color:var(--muted); font-size:15px; max-width:560px; }
+    .cta-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; max-width:560px; }
+    @media (max-width:520px){ .cta-grid { grid-template-columns:1fr; } }
+    .btn { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 16px; border-radius:12px; font-weight:800; font-size:13px; text-decoration:none; border:1px solid transparent; }
+    .btn-coral { background:var(--coral); color:#0b0d10; }
+    .btn-teal { background:var(--teal); color:#0b0d10; }
+    .btn-dark { background:var(--surface); color:var(--text); border-color:var(--border-strong); }
+    .meta { font-family:var(--mono); font-size:11px; opacity:.85; }
+    .qr-panel { background:var(--surface); border:1px solid var(--border-strong); border-radius:18px; padding:20px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .qr-box { background:#fff; padding:10px; border-radius:12px; line-height:0; }
+    .qr-box svg { display:block; width:196px; height:196px; }
+    .sha-bar { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 14px; display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px; font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .sha-bar code { color:var(--teal); word-break:break-all; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:28px; }
+    @media (max-width:820px){ .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; }
+    .card h2 { margin:0 0 8px; font-size:15px; }
+    .card p { margin:0; font-size:13px; color:var(--muted); }
+    .tag { font-family:var(--mono); font-size:10px; color:var(--coral); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; display:block; }
+    .cmd-box { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-family:var(--mono); font-size:12px; overflow-x:auto; }
   </style>
 </head>
 <body>
@@ -244,99 +52,48 @@
         <img src="./web/icons/icon-192.png" alt="TikTof CutOut Studio icon" />
         <div>
           <div class="brand-name">TikTof × CutOut AI Studio</div>
-          <div class="brand-sub">v257.0.0 · 16 GitHub Skills · 255/255 Seeds Verified</div>
+          <div class="brand-sub">v257.1.0 · 16 GitHub Skills · 255/255 Seeds Verified</div>
         </div>
       </div>
       <nav class="top-links">
-        <a class="pill-link" href="./web/">Open Web Studio</a>
-        <a class="pill-link" href="https://github.com/elaka/tiktof-cutout-studio/releases/tag/v257.0">Release v257.0</a>
+        <a class="pill-link" href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/studio-live.html">Open Web Studio</a>
+        <a class="pill-link" href="https://github.com/elaka/tiktof-cutout-studio/releases/tag/v257.1">Release v257.1</a>
         <a class="pill-link" href="https://github.com/elaka/tiktof-cutout-studio">GitHub Repo</a>
       </nav>
     </header>
-
     <section class="hero">
       <div>
-        <span class="kicker">Android 8.0+ · Offline PWA · Google AI Studio Ready</span>
+        <span class="kicker">Android 8.0+ · jsDelivr Global CDN · Google AI Studio Ready</span>
         <h1>Cutouts, Beats, Viral Hooks &amp; Gemini 4 in 122 KB.</h1>
-        <p class="lead">
-          Turn any photo into a die-cut viral sticker, drop on-beat Hormozi or Neon captions inside TikTok Safe Zones, voice it with Gemini 3.8 Flash TTS WAV, and share straight to TikTok — online or 100% offline.
-        </p>
+        <p class="lead">Turn any photo into a die-cut viral sticker, drop on-beat Hormozi or Neon captions inside TikTok Safe Zones, voice it with Gemini 3.8 Flash TTS WAV, and share straight to TikTok — online or 100% offline.</p>
         <div class="cta-grid">
-          <a class="btn btn-coral" href="./TikTof-CutOut-Studio.apk" download="TikTof-CutOut-Studio.apk">
-            <span>⬇ Download Android .APK</span>
-            <span class="meta">122 KB</span>
-          </a>
-          <a class="btn btn-teal" href="./web/">
-            <span>▶ Launch Live PWA</span>
-            <span class="meta">Offline</span>
-          </a>
-          <a class="btn btn-dark" href="https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/TikTof-CutOut-Studio.apk">
-            <span>↗ Raw GitHub APK Mirror</span>
-            <span class="meta">HTTPS</span>
-          </a>
-          <a class="btn btn-dark" href="./dist/google-ai-studio-bundle.zip" download="google-ai-studio-bundle.zip">
-            <span>⬇ AI Studio Bundle (.ZIP)</span>
-            <span class="meta">95 KB</span>
-          </a>
+          <a class="btn btn-coral" href="https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v257.1/TikTof-CutOut-Studio.apk"><span>⬇ Download Android .APK</span><span class="meta">122 KB</span></a>
+          <a class="btn btn-teal" href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/studio-live.html"><span>▶ Launch Live Studio</span><span class="meta">Browser</span></a>
+          <a class="btn btn-dark" href="https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/TikTof-CutOut-Studio.apk"><span>↗ Raw GitHub APK Mirror</span><span class="meta">HTTPS</span></a>
+          <a class="btn btn-dark" href="https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v257.1/dist/google-ai-studio-bundle.zip"><span>⬇ AI Studio Bundle (.ZIP)</span><span class="meta">95 KB</span></a>
         </div>
       </div>
-
       <aside class="qr-panel">
-        <div class="qr-box" id="landingQrBox">
-          <img src="./dist/apk-qr.svg" alt="Scan to open TikTof CutOut Studio" width="196" height="196" />
-        </div>
-        <div class="qr-caption">
-          <strong style="color:var(--text);display:block;margin-bottom:2px;">Scan on Your Phone</strong>
-          Opens this hub directly so you can install the PWA or tap Download .APK.
-        </div>
+        <div class="qr-box" id="landingQrBox"></div>
+        <div style="font-size:12px;color:var(--muted);"><strong style="color:var(--text);display:block;margin-bottom:2px;">Scan on Your Phone</strong>Downloads the signed v257.1 APK straight via jsDelivr CDN.</div>
       </aside>
     </section>
-
     <div class="sha-bar">
       <span>PKG: <code>com.kais.tiktofcutout</code></span>
+      <span>VER: <code>257.1.0 (258)</code></span>
       <span>SIG: <code>v2+v3 Verified</code></span>
-      <span>SHA-256: <code>a585a1ba4a98844f1c548689250cfd4f235e41eff52da5343ff0dea6e3b243c8</code></span>
+      <span>SHA-256: <code>83ae977380c3eafaaf3a1c8ba47114459fc22ef3e17ea570f5009ceab487f206</code></span>
     </div>
-
     <section class="grid">
-      <div class="card">
-        <span class="tag">Google Multi-Model AI</span>
-        <h2>Gemini 4 · Nano Banana 3 · 3.8 TTS</h2>
-        <p>Auto-cascades Carbon → Neon → Helium → 3.8 Flash → 3.5 Lite, generates native RGBA stickers with Nano Banana 3, mixes 130-language WAV voiceovers, and gives zero-key 1-tap launchers for AI Studio, Gemini App &amp; Google Flow.</p>
-      </div>
-      <div class="card">
-        <span class="tag">TikTok Growth Engine</span>
-        <h2>Safe-Zone HUD, 12 Hooks &amp; Vision Critic</h2>
-        <p>Toggle non-exported TikTok UI safe zones, apply 12 viral hook templates with copyable hashtags, pick Hormozi Pop / Neon Glow / TikTok Pill captions, quantize to BPM bars, and run live Scroll-Stop Frame Scoring (0–100).</p>
-      </div>
-      <div class="card">
-        <span class="tag">Direct Share &amp; Arcade</span>
-        <h2>Share Straight to TikTok + Beat Synth</h2>
-        <p>Native Android TikTok Share Intent auto-copies your caption &amp; hashtags and hands off your MP4/WebM/PNG via MediaStore. Includes 8 WebAudio synth grooves, XY Kaoss filter, 9 FX shaders, Mystery Capsule XP &amp; Beat-Cut Slicer 2.0.</p>
-      </div>
+      <div class="card"><span class="tag">Google Multi-Model AI</span><h2>Gemini 4 · Nano Banana 3 · 3.8 TTS</h2><p>Auto-cascades Carbon → Neon → Helium → 3.8 Flash → 3.5 Lite, generates native RGBA stickers with Nano Banana 3, mixes 130-language WAV voiceovers, and adds zero-key 1-tap launchers for AI Studio, Gemini App &amp; Google Flow.</p></div>
+      <div class="card"><span class="tag">TikTok Growth Engine</span><h2>Safe-Zone HUD, 12 Hooks &amp; Vision Critic</h2><p>Toggle non-exported TikTok UI safe zones, apply 12 viral hook templates with copyable hashtags, pick Hormozi Pop / Neon Glow / TikTok Pill captions, quantize to BPM bars, and run live Scroll-Stop Frame Scoring (0–100).</p></div>
+      <div class="card"><span class="tag">Direct Share &amp; Arcade</span><h2>Share Straight to TikTok + Beat Synth</h2><p>Native Android TikTok Share Intent auto-copies your caption &amp; hashtags and hands off your MP4/WebM/PNG via MediaStore. Includes 8 WebAudio synth grooves, XY Kaoss filter, 9 FX shaders, Mystery Capsule XP &amp; Beat-Cut Slicer 2.0.</p></div>
     </section>
-
-    <div class="cmd-box">
-      # Terminal / Termux 1-liner APK download<br />
-      curl -L -o ~/Downloads/TikTof-CutOut-Studio.apk https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/TikTof-CutOut-Studio.apk
-    </div>
-
-    <footer>
-      <span>Built for TikTok creators &amp; Google AI Studio · <code>v257.0.0</code></span>
-      <span><a href="./web/manifest.webmanifest">PWA Manifest</a> · <a href="https://github.com/elaka/tiktof-cutout-studio">Source Code</a></span>
-    </footer>
+    <div class="cmd-box"># Terminal / Termux 1-liner APK download<br />curl -L -o ~/Downloads/TikTof-CutOut-Studio.apk https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v257.1/TikTof-CutOut-Studio.apk</div>
   </div>
-
   <script src="./web/js/qr_share.js"></script>
   <script>
-    (function () {
-      var box = document.getElementById("landingQrBox");
-      if (box && window.QrShare) {
-        try {
-          box.innerHTML = window.QrShare.renderSvg("https://elaka.github.io/tiktof-cutout-studio/", 196, "#0b0d10", "#ffffff");
-        } catch (e) {}
-      }
-    })();
+    (function(){ var b=document.getElementById("landingQrBox"); if(b&&window.QrShare){ b.innerHTML=window.QrShare.renderSvg("https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v257.1/TikTof-CutOut-Studio.apk",196,"#0b0d10","#ffffff"); }})();
   </script>
 </body>
 </html>
