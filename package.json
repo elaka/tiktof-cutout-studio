@@ -1,0 +1,13 @@
+{
+  "name": "tiktof-cutout-studio",
+  "version": "258.0.0",
+  "private": true,
+  "description": "TikTof × CutOut AI Studio — Live PWA, Signed APK Mirror, F-Droid Repo & Viral TikTok Creator Funnel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
