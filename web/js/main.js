@@ -139,10 +139,15 @@
             go("feed");
             S.toast("Imported photo into Feed!");
           } else if (window.CutoutStudio) {
-            window.CutoutStudio.addLayerFromCanvas(c, file.name.slice(0, 18));
+            if (window.__uploadTarget === "cutout-replace") {
+              window.CutoutStudio.replaceWithCanvas(c, file.name.slice(0, 18));
+              S.toast("Cleared previous edits · New image loaded!");
+            } else {
+              window.CutoutStudio.addLayerFromCanvas(c, file.name.slice(0, 18));
+              S.toast("Added photo layer — tap Auto Cut!");
+            }
             window.CutoutStudio.setActiveTab("matte");
             go("cutout");
-            S.toast("Imported photo — tap Auto Cut to remove background!");
           }
         };
         img.src = dataUrl;

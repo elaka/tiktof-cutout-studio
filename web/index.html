@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>TikTof × CutOut AI Studio — v255.0</title>
+  <title>TikTof × CutOut AI Studio — v256.0</title>
   <meta name="description" content="Short-video feed, alpha-matting cutout sticker studio, multi-track FX timeline, beat synth, rhythm arcade, behavioral psychology rewards, and Google AI Studio Gemini Co-Pilot." />
   <meta name="theme-color" content="#0b0d10" />
+  <script>if (typeof window.AndroidBridge !== "undefined") { document.documentElement.classList.add("is-android"); }</script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -14,7 +15,7 @@
     <div class="banner-brand">
       <div class="brand-mark">TC</div>
       <span class="banner-title">TikTof × CutOut AI Studio</span>
-      <span class="banner-ver">v255.0 · 255 Seeds</span>
+      <span class="banner-ver">v256.0 · Fullscreen</span>
     </div>
     <div class="banner-actions">
       <a class="dl-link dl-link-zip" href="/download/google-ai-studio-bundle.zip" download="google-ai-studio-bundle.zip">
@@ -130,6 +131,18 @@
 
         <!-- VIEW 2: CUTOUT STUDIO -->
         <section class="view-panel" id="view-cutout" aria-label="CutOut Matting and Sticker Studio">
+          <div class="studio-topbar" id="cutoutTopbar">
+            <div class="topbar-title">
+              <span>✂</span>
+              <span>CutOut</span>
+            </div>
+            <div class="topbar-actions">
+              <button type="button" class="chip-btn primary-teal" id="btnCutoutChangeImg" title="Clear previous work and pick a new photo">📷 Change</button>
+              <button type="button" class="chip-btn" id="btnCutoutAddImg" title="Add another photo layer">+ Layer</button>
+              <button type="button" class="chip-btn danger" id="btnCutoutClearAll" title="Clear all layers and edits">🗑 Clear</button>
+            </div>
+          </div>
+
           <div class="studio-stage-wrap">
             <div class="stage-canvas-frame" id="cutoutFrame">
               <canvas id="cutoutCanvas"></canvas>
@@ -163,6 +176,7 @@
               <div class="topbar-actions">
                 <button type="button" class="chip-btn primary" id="btnTlPlay">▶ Play</button>
                 <button type="button" class="chip-btn" id="btnTlSpeed">1.0x</button>
+                <button type="button" class="chip-btn" id="btnTlReset" title="Clear FX and Motion">↺ Clear</button>
               </div>
               <div class="tl-timecode" id="tlTimecode">00.0 / 10.0s</div>
               <button type="button" class="chip-btn teal primary-teal" id="btnTlRecord">● WebM</button>

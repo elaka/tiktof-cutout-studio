@@ -69,7 +69,7 @@ public class StudioBridge {
 
     @JavascriptInterface
     public String getAppInfo() {
-        return "com.kais.tiktofcutout v12.0.0 · Android API " + Build.VERSION.SDK_INT;
+        return "com.kais.tiktofcutout v256.0.0 · Android API " + Build.VERSION.SDK_INT;
     }
 
     @JavascriptInterface

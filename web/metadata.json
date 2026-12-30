@@ -2,6 +2,6 @@
   "name": "TikTof × CutOut AI Studio",
   "description": "Mobile-first 9:16 vertical short-video creator, alpha-matting cutout sticker studio, multi-track FX timeline, WebAudio beat synth, Beat-Cut Slicer rhythm game, and Google AI Studio Gemini Co-Pilot with 12 GitHub-inspired working skills.",
   "requestFramePermissions": [],
-  "version": "255.0.0",
-  "iterationCount": 255
+  "version": "256.0.0",
+  "iterationCount": 256
 }

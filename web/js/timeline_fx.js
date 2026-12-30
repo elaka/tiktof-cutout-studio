@@ -500,6 +500,23 @@
     document.getElementById("btnTlSpeed").textContent = S.speed.toFixed(1) + "x";
   });
   document.getElementById("btnTlRecord").addEventListener("click", toggleRecordWebM);
+  const btnTlReset = document.getElementById("btnTlReset");
+  if (btnTlReset) {
+    btnTlReset.addEventListener("click", () => {
+      S.fxMode = "clean";
+      S.fxIntensity = 0.65;
+      S.motionPreset = "none";
+      S.speed = 1.0;
+      S.playhead = 0;
+      document.getElementById("btnTlSpeed").textContent = "1.0x";
+      if (window.BeatAudio) window.BeatAudio.playUiClick();
+      renderDock();
+      renderTracksUI();
+      updatePlayheads();
+      renderFrame(0);
+      S.toast("Cleared FX, Motion & Speed");
+    });
+  }
 
   document.querySelectorAll("#tlDockTabs .dock-tab").forEach(btn => {
     btn.addEventListener("click", () => {

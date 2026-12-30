@@ -355,7 +355,8 @@
     document.getElementById("feedAuthor").textContent = clip.author;
     document.getElementById("feedBadge").textContent = clip.badge || "LIVE 60";
     document.getElementById("feedCaption").textContent = clip.caption;
-    document.getElementById("feedAudioLine").textContent = "♪ " + clip.audio;
+    const audioPrefix = S.muted ? "🔇 Muted · " : (S.beatPlaying ? "♪ PLAYING · " : "♪ Tap for Sound · ");
+    document.getElementById("feedAudioLine").textContent = audioPrefix + clip.audio;
     document.getElementById("feedLikeCount").textContent = S.formatCount(clip.likes);
     document.getElementById("feedCommentCount").textContent = String(clip.comments.length);
     document.getElementById("btnFeedLike").classList.toggle("liked", !!clip.liked);
@@ -467,10 +468,49 @@
       S.toast(clip.followed ? "Following " + clip.author : "Unfollowed " + clip.author);
     });
     document.getElementById("btnFeedMute").addEventListener("click", () => {
-      S.muted = !S.muted;
+      if (S.muted) {
+        S.muted = false;
+        if (window.BeatAudio) {
+          window.BeatAudio.setMuted(false);
+          const clip = getCurrentClip();
+          if (clip.beatPreset) window.BeatAudio.setPreset(clip.beatPreset);
+          window.BeatAudio.startBeat();
+        }
+      } else if (!S.beatPlaying) {
+        if (window.BeatAudio) {
+          const clip = getCurrentClip();
+          if (clip.beatPreset) window.BeatAudio.setPreset(clip.beatPreset);
+          window.BeatAudio.startBeat();
+        }
+      } else {
+        S.muted = true;
+        if (window.BeatAudio) window.BeatAudio.setMuted(true);
+      }
       document.getElementById("btnFeedMute").textContent = S.muted ? "🔇" : "🔊";
-      if (window.BeatAudio) window.BeatAudio.setMuted(S.muted);
+      renderMeta();
     });
+    const audioLine = document.getElementById("feedAudioLine");
+    if (audioLine) {
+      audioLine.style.cursor = "pointer";
+      audioLine.addEventListener("click", () => {
+        if (S.muted || !S.beatPlaying) {
+          S.muted = false;
+          document.getElementById("btnFeedMute").textContent = "🔊";
+          if (window.BeatAudio) {
+            const clip = getCurrentClip();
+            if (clip.beatPreset) window.BeatAudio.setPreset(clip.beatPreset);
+            window.BeatAudio.setMuted(false);
+            window.BeatAudio.startBeat();
+          }
+          S.toast("Audio playing!");
+        } else {
+          S.muted = true;
+          document.getElementById("btnFeedMute").textContent = "🔇";
+          if (window.BeatAudio) window.BeatAudio.setMuted(true);
+        }
+        renderMeta();
+      });
+    }
     document.getElementById("btnFeedDanmaku").addEventListener("click", () => {
       S.feedDanmakuOn = !S.feedDanmakuOn;
       const btn = document.getElementById("btnFeedDanmaku");

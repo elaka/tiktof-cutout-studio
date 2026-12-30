@@ -558,6 +558,22 @@
         targetCtx.restore();
       }
     }
+    if (S.cutoutLayers.length === 0 && o.showSelectionBox) {
+      targetCtx.save();
+      targetCtx.fillStyle = "rgba(11,13,16,0.55)";
+      targetCtx.beginPath();
+      targetCtx.roundRect(42, STAGE_H / 2 - 46, STAGE_W - 84, 92, 16);
+      targetCtx.fill();
+      targetCtx.fillStyle = "#f3f4f6";
+      targetCtx.font = "700 15px -apple-system, BlinkMacSystemFont, sans-serif";
+      targetCtx.textAlign = "center";
+      targetCtx.fillText("Canvas Cleared", STAGE_W / 2, STAGE_H / 2 - 8);
+      targetCtx.fillStyle = "#9ca3af";
+      targetCtx.font = "500 12px -apple-system, BlinkMacSystemFont, sans-serif";
+      targetCtx.fillText("Tap 📷 Change above or pick a Sample", STAGE_W / 2, STAGE_H / 2 + 18);
+      targetCtx.restore();
+    }
+
     targetCtx.restore();
   }
 
@@ -568,7 +584,8 @@
   function updateHint() {
     const el = document.getElementById("cutoutHint");
     if (!el) return;
-    if (S.cutoutTool === "move") el.textContent = "Drag layer to move · Switch tabs for Sticker & Layers";
+    if (S.cutoutLayers.length === 0) el.textContent = "Cleared · Tap 📷 Change to load a new image";
+    else if (S.cutoutTool === "move") el.textContent = "Drag layer · Tap 📷 Change or 🗑 Clear above";
     else if (S.cutoutTool === "wand") el.textContent = "Tap any background region to flood-fill remove";
     else if (S.cutoutTool === "erase") el.textContent = "Paint to erase pixels manually";
     else el.textContent = "Paint to restore original pixels";
@@ -632,7 +649,7 @@
       const mediaRow = document.createElement("div");
       mediaRow.className = "row-gap";
       mediaRow.innerHTML = `
-        <button type="button" class="chip-btn" id="btnUploadCutout">📷 Import Photo</button>
+        <button type="button" class="chip-btn primary-teal" id="btnUploadCutout">📷 Change Photo</button>
         <button type="button" class="chip-btn" id="btnLoadSampleBot">Sample Bot</button>
         <button type="button" class="chip-btn" id="btnLoadSampleShoe">Sample Shoe</button>
       `;
@@ -655,16 +672,16 @@
         body.querySelector("#valBrush").textContent = S.cutoutBrushSize + "px";
       });
       body.querySelector("#btnUploadCutout").addEventListener("click", () => {
-        window.__uploadTarget = "cutout";
+        window.__uploadTarget = "cutout-replace";
         document.getElementById("globalMediaInput").click();
       });
       body.querySelector("#btnLoadSampleBot").addEventListener("click", () => {
-        addLayerFromCanvas(createSampleSubject("bot"), "Cyber Bot");
-        S.toast("Added sample Bot — tap Auto Cut!");
+        replaceWithCanvas(createSampleSubject("bot"), "Cyber Bot");
+        S.toast("Loaded fresh Bot — tap Auto Cut!");
       });
       body.querySelector("#btnLoadSampleShoe").addEventListener("click", () => {
-        addLayerFromCanvas(createSampleSubject("sneaker"), "Pop Sneaker");
-        S.toast("Added sample Sneaker — tap Auto Cut!");
+        replaceWithCanvas(createSampleSubject("sneaker"), "Pop Sneaker");
+        S.toast("Loaded fresh Sneaker — tap Auto Cut!");
       });
     } else if (activeDockTab === "sticker") {
       const strokeRow = document.createElement("div");
@@ -836,17 +853,20 @@
           addLayerFromCanvas(l.workCanvas, l.name + " Copy", { x: l.x + 22, y: l.y + 18, scale: l.scale * 0.9, rotation: l.rotation + 6 });
         });
         row.querySelector('[data-act="del"]').addEventListener("click", () => {
-          if (S.cutoutLayers.length <= 1) {
-            S.toast("Keep at least one layer");
-            return;
-          }
           S.cutoutLayers = S.cutoutLayers.filter(x => x.id !== l.id);
-          S.selectedLayerId = S.cutoutLayers[S.cutoutLayers.length - 1].id;
+          S.selectedLayerId = S.cutoutLayers.length ? S.cutoutLayers[S.cutoutLayers.length - 1].id : null;
+          if (window.BeatAudio) window.BeatAudio.playUiClick();
           renderStage();
           renderDock();
         });
         list.appendChild(row);
       });
+      if (!S.cutoutLayers.length) {
+        const empty = document.createElement("div");
+        empty.className = "mini-note";
+        empty.textContent = "No layers on canvas. Tap 📷 Change above to pick a photo.";
+        list.appendChild(empty);
+      }
       body.appendChild(list);
     } else if (activeDockTab === "stickers") {
       const packs = [
@@ -1079,11 +1099,54 @@
   }
   requestAnimationFrame(bgLoop);
 
+  function clearStage(silent) {
+    S.cutoutLayers = [];
+    S.selectedLayerId = null;
+    S.cutoutDuetBgCanvas = null;
+    S.cutoutDuetMode = "none";
+    S.cutoutTool = "move";
+    undoStack = [];
+    renderStage();
+    renderDock();
+    if (window.TimelineStudio) window.TimelineStudio.renderTracksUI();
+    if (!silent) {
+      if (window.BeatAudio) window.BeatAudio.playUiClick();
+      S.haptic(18);
+      S.toast("Cleared canvas — ready for a new image!");
+    }
+  }
+
+  function replaceWithCanvas(sourceCanvas, name, opts) {
+    clearStage(true);
+    return addLayerFromCanvas(sourceCanvas, name, opts);
+  }
+
+  const btnChange = document.getElementById("btnCutoutChangeImg");
+  if (btnChange) {
+    btnChange.addEventListener("click", () => {
+      window.__uploadTarget = "cutout-replace";
+      document.getElementById("globalMediaInput").click();
+    });
+  }
+  const btnAdd = document.getElementById("btnCutoutAddImg");
+  if (btnAdd) {
+    btnAdd.addEventListener("click", () => {
+      window.__uploadTarget = "cutout";
+      document.getElementById("globalMediaInput").click();
+    });
+  }
+  const btnClearAll = document.getElementById("btnCutoutClearAll");
+  if (btnClearAll) {
+    btnClearAll.addEventListener("click", () => clearStage(false));
+  }
+
   // Seed default subject
   addLayerFromCanvas(createSampleSubject("bot"), "Cyber Bot");
 
   window.CutoutStudio = {
     addLayerFromCanvas,
+    replaceWithCanvas,
+    clearStage,
     getSelectedLayer,
     renderStage,
     renderDock,
