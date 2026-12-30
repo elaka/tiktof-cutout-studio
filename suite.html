@@ -149,8 +149,11 @@
       <button class="nav-btn" data-tab="hooks">06 Hook Grader</button>
       <button class="nav-btn" data-tab="director">07 AI Director</button>
       <button class="nav-btn" data-tab="kit">08 Drop &amp; Outro Kit</button>
-      <a class="nav-btn teal" href="/web/">09 Full Studio PWA ↗</a>
-      <a class="nav-btn teal" href="/TikTof-CutOut-Studio.apk">10 APK (142 KB) ⬇</a>
+      <a class="nav-btn teal" href="/web/">09 Studio PWA ↗</a>
+      <a class="nav-btn teal" href="/TikTof-CutOut-Studio.apk">10 APK (159 KB) ⬇</a>
+      <button type="button" class="nav-btn" id="suiteProBadge" style="border-color:var(--amber);color:var(--amber);">⚡ Go Pro (£39)</button>
+      <a class="nav-btn" href="/agency">Agencies (£149)</a>
+      <a class="nav-btn" href="/gtm">Sales War Room</a>
     </nav>
   </header>
 
@@ -439,9 +442,39 @@ SEAMLESS LOOP</textarea>
   <script src="/web/js/kinetic_text.js"></script>
   <script src="/web/js/hook_grader.js"></script>
   <script src="/web/js/template_engine.js"></script>
+  <script src="/web/js/monetization.js"></script>
   <script>
     (function () {
       "use strict";
+
+      function refreshProBadge() {
+        const b = document.getElementById("suiteProBadge");
+        if (!b || !window.TikTofRevenue) return;
+        if (window.TikTofRevenue.isAgency()) {
+          b.textContent = "✓ AGENCY VIP";
+          b.style.borderColor = "#14d9b5";
+          b.style.color = "#14d9b5";
+        } else if (window.TikTofRevenue.isPro()) {
+          b.textContent = "✓ FOUNDER PRO";
+          b.style.borderColor = "#14d9b5";
+          b.style.color = "#14d9b5";
+        } else {
+          b.textContent = "⚡ Go Pro (£39)";
+        }
+      }
+      const proBtn = document.getElementById("suiteProBadge");
+      if (proBtn) {
+        proBtn.addEventListener("click", () => {
+          if (window.TikTofRevenue && window.TikTofRevenue.isPro()) {
+            location.href = "/pricing";
+          } else if (window.TikTofRevenue) {
+            window.TikTofRevenue.openUpgradeModal("Founder Pro Pass");
+          }
+        });
+      }
+      refreshProBadge();
+      window.addEventListener("tiktof:tierchange", refreshProBadge);
+      if (window.TikTofRevenue) window.TikTofRevenue.track("suite_view");
 
       function toast(msg) {
         const el = document.getElementById("suiteToast");
@@ -924,7 +957,7 @@ SEAMLESS LOOP</textarea>
       });
       document.getElementById("btnCopyKitBio").addEventListener("click", () => {
         const txt = document.getElementById("kitBioText").value;
-        navigator.clipboard && navigator.clipboard.writeText(txt);
+        navigator.clipboard && navigator.clipboard.writeText(txt).catch(() => {});
         toast("📋 Copied TikTok Bio + Pinned Comment CTA!");
       });
 

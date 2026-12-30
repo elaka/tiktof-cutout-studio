@@ -28,7 +28,7 @@
 
 ### Verification & Cryptographic Fingerprints
 - **Package:** `com.kais.tiktofcutout` · **Build:** `259` (`v258.0.0`) · **Min SDK:** 26 · **Target SDK:** 35
-- **APK Signature:** `apksigner` **v2 + v3 Verified** · **APK SHA-256:** `03a1e28ef0fbe8d0ab154dd5072ef9eae60f48d21657d36d954e4c74502bce24`
+- **APK Signature:** `apksigner` **v2 + v3 Verified** · **APK SHA-256:** `eccd400b84b46659497e16fa2dc55d28f7b382dbb96767a1dbfc8d66b15ff578`
 - **F-Droid Repo Signing Cert Fingerprint (SHA-256):** `2E6F10CE4544272A700B5F0826AD6EBB38EC2959C438A941C89FF39EB98DD4B1`
 - **Fastlane Store Metadata:** [`fastlane/metadata/android/en-US/`](./fastlane/metadata/android/en-US/) (IzzyOnDroid, F-Droid & Play Store ready with 5 real screenshots & 1024×500 `featureGraphic.png`)
 - **Live Update Feed:** [`distribution/latest.json`](./distribution/latest.json)

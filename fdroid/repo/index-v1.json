@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798671915681,
+    "timestamp": 1798672855201,
     "version": 20002,
     "name": "TikTof \u00d7 CutOut AI Studio Repo",
     "icon": "repo-icon.png",
@@ -29,10 +29,10 @@
       "sourceCode": "https://github.com/elaka/tiktof-cutout-studio",
       "summary": "Neural AR cutouts, beat-drop velocity edits, Hormozi captions & HD MP4 for TikTok",
       "webSite": "https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/index.html",
-      "added": 1798671915681,
+      "added": 1798672855201,
       "icon": "com.kais.tiktofcutout.259.png",
       "packageName": "com.kais.tiktofcutout",
-      "lastUpdated": 1798671915681,
+      "lastUpdated": 1798672855201,
       "localized": {
         "en-US": {
           "name": "TikTof \u00d7 CutOut AI Studio",
@@ -45,16 +45,16 @@
   "packages": {
     "com.kais.tiktofcutout": [
       {
-        "added": 1798671915681,
+        "added": 1798672855201,
         "apkName": "com.kais.tiktofcutout_259.apk",
-        "hash": "03a1e28ef0fbe8d0ab154dd5072ef9eae60f48d21657d36d954e4c74502bce24",
+        "hash": "eccd400b84b46659497e16fa2dc55d28f7b382dbb96767a1dbfc8d66b15ff578",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "targetSdkVersion": 35,
         "packageName": "com.kais.tiktofcutout",
         "sig": "f62c77db2367b1c6d183687d756e9991",
         "signer": "2e6f10ce4544272a700b5f0826ad6ebb38ec2959c438a941c89ff39eb98dd4b1",
-        "size": 162592,
+        "size": 166763,
         "uses-permission": [
           [
             "android.permission.INTERNET",

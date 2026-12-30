@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing · TikTof × CutOut — Beat CapCut Pro's £263/yr</title>
+  <meta name="description" content="Stop paying £21.99/mo for CapCut Pro. Unlock TikTof × CutOut Founder Lifetime Pass for £39 once or Agency White-Label (25 creators) for £149." />
+  <meta name="theme-color" content="#0b0d10" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TikTof × CutOut Pricing — £39 Lifetime vs CapCut £263/yr" />
+  <meta property="og:description" content="Zero subscriptions, zero watermarks. 10 live creator engines, WebGL2 shaders, procedural WAV stems, and 25-creator Agency White-Label." />
+  <meta property="og:image" content="/assets/og-card.png" />
+  <link rel="icon" type="image/png" href="/web/icons/icon-192.png" />
+  <style>
+    :root { --bg:#0b0d10; --surface:#13171e; --surface2:#1b212b; --border:rgba(243,244,246,0.12); --border-strong:rgba(243,244,246,0.22); --text:#f3f4f6; --muted:#9ca3af; --coral:#ff5a36; --teal:#14d9b5; --amber:#f5b942; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.5; }
+    .nav { position:sticky; top:0; z-index:40; background:rgba(11,13,16,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:12px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:800; }
+    .brand img { width:32px; height:32px; border-radius:8px; }
+    .nav-links { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .pill { padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; text-decoration:none; color:var(--text); background:var(--surface); border:1px solid var(--border-strong); cursor:pointer; }
+    .pill.active { background:var(--coral); color:#0b0d10; border-color:var(--coral); }
+    .wrap { max-width:1120px; margin:0 auto; padding:34px 18px 80px; }
+    .hero { text-align:center; max-width:740px; margin:0 auto 28px; }
+    .kicker { display:inline-block; font-family:var(--mono); font-size:11px; font-weight:800; color:var(--amber); background:rgba(245,185,66,0.12); border:1px solid rgba(245,185,66,0.38); padding:4px 12px; border-radius:999px; margin-bottom:12px; }
+    h1 { margin:0 0 10px; font-size:clamp(28px,4.5vw,46px); letter-spacing:-0.03em; line-height:1.08; }
+    .lead { margin:0 auto 18px; color:var(--muted); font-size:15px; }
+    .curr-toggle { display:inline-flex; background:var(--surface); border:1px solid var(--border-strong); border-radius:999px; padding:4px; gap:4px; }
+    .curr-btn { border:none; background:transparent; color:var(--muted); font-weight:800; font-size:12px; padding:6px 14px; border-radius:999px; cursor:pointer; }
+    .curr-btn.active { background:var(--teal); color:#0b0d10; }
+
+    .tiers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:24px 0 36px; }
+    @media (max-width:860px){ .tiers { grid-template-columns:1fr; } }
+    .tier { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:24px; display:flex; flex-direction:column; gap:14px; position:relative; }
+    .tier.featured { border:2px solid var(--coral); background:#161b24; }
+    .tier.agency { border:1px solid rgba(20,217,181,0.45); }
+    .badge { align-self:flex-start; font-family:var(--mono); font-size:10px; font-weight:800; padding:4px 9px; border-radius:999px; background:rgba(255,90,54,0.16); color:var(--coral); border:1px solid rgba(255,90,54,0.4); }
+    .badge.teal { background:rgba(20,217,181,0.14); color:var(--teal); border-color:rgba(20,217,181,0.4); }
+    .price { font-size:40px; font-weight:900; letter-spacing:-0.03em; line-height:1; }
+    .price span { font-size:14px; font-weight:600; color:var(--muted); }
+    .strike { font-family:var(--mono); font-size:12px; color:var(--muted); text-decoration:line-through; margin-left:8px; }
+    ul.feat { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; font-size:13px; color:#d1d5db; flex:1; }
+    ul.feat li::before { content:"✓ "; color:var(--teal); font-weight:900; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 16px; border-radius:12px; font-weight:900; font-size:14px; border:1px solid var(--border-strong); background:var(--surface2); color:var(--text); cursor:pointer; text-decoration:none; width:100%; }
+    .btn-coral { background:var(--coral); color:#0b0d10; border-color:transparent; }
+    .btn-teal { background:var(--teal); color:#0b0d10; border-color:transparent; }
+
+    .comp-card { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:22px; margin-bottom:28px; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:12px 10px; border-bottom:1px solid var(--border); }
+    th { font-family:var(--mono); font-size:11px; color:var(--muted); text-transform:uppercase; }
+    tr.win td { background:rgba(20,217,181,0.08); font-weight:700; color:var(--text); }
+
+    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    @media (max-width:740px){ .grid-2 { grid-template-columns:1fr; } }
+    .box { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px; }
+    .inp { width:100%; background:var(--bg); border:1px solid var(--border-strong); color:var(--text); border-radius:10px; padding:11px 12px; font-size:13px; font-family:var(--mono); }
+    .modal-bg { position:fixed; inset:0; background:rgba(7,9,12,0.82); backdrop-filter:blur(8px); display:none; align-items:center; justify-content:center; padding:16px; z-index:99; }
+    .modal-bg.open { display:flex; }
+    .modal { width:min(100%,480px); background:var(--surface); border:1px solid var(--coral); border-radius:20px; padding:24px; }
+    .status-banner { display:none; background:rgba(20,217,181,0.14); border:1px solid var(--teal); color:var(--teal); border-radius:12px; padding:12px 16px; margin-bottom:20px; font-weight:700; font-size:13px; text-align:center; }
+    .status-banner.show { display:block; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/"><img src="/web/icons/icon-192.png" alt="TikTof" />TikTof × CutOut</a>
+    <div class="nav-links">
+      <a class="pill" href="/showcase">10-Engine Suite</a>
+      <a class="pill active" href="/pricing">Pricing</a>
+      <a class="pill" href="/agency">For Agencies (£149–£950)</a>
+      <a class="pill" href="/affiliates">40% Affiliates</a>
+      <a class="pill" href="/web/">Launch Studio ↗</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="status-banner" id="activeTierBanner"></div>
+
+    <section class="hero">
+      <span class="kicker">VERIFIED DEC 2026 PRICING · CAPCUT PRO IS NOW £21.99/MO (£263.88/YR)</span>
+      <h1>Pay Once. Own the Entire Viral Studio Forever.</h1>
+      <p class="lead">Zero watermarks, zero monthly credit traps, zero 400 MB app bloat. Start free in 3 seconds — upgrade once and save £224+ every single year.</p>
+      <div class="curr-toggle">
+        <button class="curr-btn active" data-curr="GBP">GBP (£ UK)</button>
+        <button class="curr-btn" data-curr="USD">USD ($ Global)</button>
+      </div>
+    </section>
+
+    <section class="tiers">
+      <div class="tier">
+        <span class="badge teal">FREE FOREVER</span>
+        <h2 style="margin:0;">Creator Starter</h2>
+        <div class="price" data-gbp="£0" data-usd="$0">£0 <span>/ forever</span></div>
+        <ul class="feat">
+          <li>159 KB Signed Android APK + Instant Web PWA</li>
+          <li>8 Researched 2026 Viral Trend Presets</li>
+          <li>Live WebGL2 8-Shader Preview &amp; Beat-Drop DSP</li>
+          <li>3-Second Hook Retention Grader + Pattern Interrupts</li>
+          <li>Your own live Co-Branded <code>/@handle</code> Drop Page</li>
+          <li>Zero watermarks on 720p exports</li>
+        </ul>
+        <a class="btn" href="/web/">▶ Start Free Now</a>
+      </div>
+
+      <div class="tier featured">
+        <span class="badge">🔥 FOUNDER LIFETIME · SAVE £224/YR</span>
+        <h2 style="margin:0;">Founder Pro Pass</h2>
+        <div>
+          <span class="price" data-gbp="£39" data-usd="$49">£39</span>
+          <span style="color:var(--muted);font-weight:700;"> one-time</span>
+          <span class="strike" data-gbp="£263.88/yr CapCut" data-usd="$239.88/yr CapCut">£263.88/yr CapCut</span>
+        </div>
+        <ul class="feat">
+          <li><strong>Everything in Starter</strong> + Lifetime Updates (APK &amp; Web)</li>
+          <li><strong>Unlimited Custom <code>CUT-XXXXX</code> Recipe Minting</strong></li>
+          <li><strong>Full 8-Stem Royalty-Free 44.1kHz <code>.WAV</code> SFX Pack</strong></li>
+          <li><strong>Raw GLSL Fragment Shader Export</strong> for custom pipelines</li>
+          <li><strong>Priority Autonomous AI Director</strong> (Gemini 4 + Lyria 4 Deck)</li>
+          <li><strong>40% Affiliate Partner Status</strong> (£15.60 per pass / £59.60 per agency)</li>
+          <li>Instant cryptographic license key works offline inside APK</li>
+        </ul>
+        <button class="btn btn-coral" data-buy="founder_lifetime">⚡ Unlock Founder Lifetime Pass</button>
+        <button class="btn" style="padding:9px;font-size:12px;" data-buy="pro_monthly" id="btnMonthlyOpt">Or £7.99/mo Cancel Anytime</button>
+      </div>
+
+      <div class="tier agency">
+        <span class="badge teal">B2B · AGENCIES &amp; LABELS</span>
+        <h2 style="margin:0;">Agency White-Label</h2>
+        <div class="price" data-gbp="£149" data-usd="$189">£149 <span>/ one-time</span></div>
+        <ul class="feat">
+          <li><strong>25 Creator <code>/@handle</code> Co-Branded Drop Storefronts</strong></li>
+          <li><strong>Custom Client Demo Links (<code>/demo/brand-name</code>)</strong></li>
+          <li><strong>Unlimited Campaign <code>CUT-XXXX</code> Template Packs</strong></li>
+          <li><strong>9:16 Remix Outro QR Cards</strong> for TikTok Shop &amp; Music Drops</li>
+          <li>Commercial license for paid client UGC &amp; talent rosters</li>
+          <li>Direct priority support + custom APK/F-Droid feed</li>
+        </ul>
+        <button class="btn btn-teal" data-buy="agency_whitelabel">🚀 Claim Agency White-Label</button>
+        <a class="btn" style="padding:9px;font-size:12px;" href="/agency">Need Turnkey £950 Brand Sprint? →</a>
+      </div>
+    </section>
+
+    <section class="comp-card">
+      <h2 style="margin:0 0 12px;">Dec 2026 Market Comparison — Why Creators Switch Immediately</h2>
+      <table>
+        <thead>
+          <tr><th>Platform</th><th>2026 Price (UK / US)</th><th>Annual Cost</th><th>Free Watermark?</th><th>Viral Template Flywheel + /@handle Drop</th></tr>
+        </thead>
+        <tbody>
+          <tr class="win">
+            <td>TikTof × CutOut Founder Pass</td>
+            <td>£39 once ($49 once)</td>
+            <td>£39 Year 1 · £0 Forever After</td>
+            <td>No (0 Watermarks)</td>
+            <td>Yes — Built-in CUT-codes, WebGL2, WAV SFX &amp; /@handle</td>
+          </tr>
+          <tr>
+            <td>CapCut Pro (2026 Price Hike)</td>
+            <td>£21.99/mo ($19.99/mo)</td>
+            <td>£263.88/yr ($179.99–$239.88/yr)</td>
+            <td>Yes on free exports</td>
+            <td>App owns traffic; no creator storefront or 40% rev-share</td>
+          </tr>
+          <tr>
+            <td>CapCut Ultra (AI Credits)</td>
+            <td>£58/mo ($79/mo)</td>
+            <td>£669/yr ($900/yr)</td>
+            <td>Paywalled</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Submagic (Credit-Capped)</td>
+            <td>$19 – $69/mo</td>
+            <td>$144 – $492/yr</td>
+            <td>Yes (3 credits/video)</td>
+            <td>Captions only — no GPU shaders, cutouts, or APK</td>
+          </tr>
+          <tr>
+            <td>OpusClip Pro</td>
+            <td>$15 – $29/mo</td>
+            <td>$180 – $348/yr</td>
+            <td>Yes + 3-day window</td>
+            <td>Clipping only — no creator distribution engine</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="grid-2">
+      <div class="box">
+        <h3 style="margin:0 0 8px;">🔑 Already Have a License Key?</h3>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Paste your signed <code>TIKTOF-PRO-...</code> or <code>TIKTOF-AGENCY-...</code> key to unlock immediately across the 10-Engine Suite, PWA, and Android APK.</p>
+        <div style="display:flex;gap:8px;">
+          <input class="inp" id="licKeyInput" placeholder="TIKTOF-PRO-XXXX-XXXX-XXXX" />
+          <button class="btn btn-teal" style="width:auto;white-space:nowrap;" id="btnActivateLic">Activate</button>
+        </div>
+        <div id="licStatusMsg" style="margin-top:8px;font-size:12px;color:var(--amber);min-height:18px;"></div>
+      </div>
+
+      <div class="box">
+        <h3 style="margin:0 0 8px;">💰 Want 40% Recurring / Pass Commission?</h3>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Put your <code>/@handle</code> drop link in your TikTok bio. Earn <strong>£15.60</strong> per Founder Pass and <strong>£59.60</strong> per Agency License automatically attributed to your handle.</p>
+        <a class="btn btn-coral" href="/affiliates">Open 40% Creator Affiliate Calculator →</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Checkout / Instant Order Reservation Modal -->
+  <div class="modal-bg" id="checkoutModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong style="font-size:18px;" id="cmTitle">Complete Your Order</strong>
+        <button type="button" class="pill" id="cmClose">✕</button>
+      </div>
+      <p style="margin:0 0 14px;font-size:13px;color:var(--muted);" id="cmSub">Enter your email &amp; TikTok handle so your signed license key is issued directly to you.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <input class="inp" id="cmEmail" type="email" placeholder="you@email.com" />
+        <input class="inp" id="cmHandle" placeholder="@yourtiktokhandle" />
+        <button class="btn btn-coral" id="cmSubmit">⚡ Proceed to Instant Checkout</button>
+      </div>
+      <div id="cmResult" style="margin-top:12px;font-size:13px;line-height:1.5;"></div>
+    </div>
+  </div>
+
+  <script src="/web/js/monetization.js"></script>
+  <script>
+    (function () {
+      let currency = "GBP";
+      let selectedPlan = "founder_lifetime";
+
+      function refreshTierBanner() {
+        const lic = window.TikTofRevenue.getLicense();
+        const b = document.getElementById("activeTierBanner");
+        if (lic) {
+          b.textContent = `✓ ACTIVE LICENSE: ${lic.tier.toUpperCase()} (${lic.plan || "unlocked"}) · Key ${lic.key.slice(0, 18)}...`;
+          b.classList.add("show");
+        } else {
+          b.classList.remove("show");
+        }
+      }
+      refreshTierBanner();
+      window.addEventListener("tiktof:tierchange", refreshTierBanner);
+
+      document.querySelectorAll(".curr-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currency = btn.dataset.curr;
+          document.querySelectorAll(".curr-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll("[data-gbp]").forEach((el) => {
+            const val = currency === "USD" ? el.dataset.usd : el.dataset.gbp;
+            const span = el.querySelector("span");
+            if (span) {
+              const tail = span.outerHTML;
+              el.innerHTML = val + " " + tail;
+            } else {
+              el.textContent = val;
+            }
+          });
+          document.getElementById("btnMonthlyOpt").textContent = currency === "USD" ? "Or $9.99/mo Cancel Anytime" : "Or £7.99/mo Cancel Anytime";
+        });
+      });
+
+      const modal = document.getElementById("checkoutModal");
+      document.querySelectorAll("[data-buy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedPlan = btn.dataset.buy;
+          const p = window.TikTofRevenue.PLANS[selectedPlan];
+          const amt = currency === "USD" ? ("$" + p.usd) : ("£" + p.gbp);
+          document.getElementById("cmTitle").textContent = `${p.name} — ${amt}${p.cadence}`;
+          document.getElementById("cmResult").innerHTML = "";
+          modal.classList.add("open");
+        });
+      });
+      document.getElementById("cmClose").addEventListener("click", () => modal.classList.remove("open"));
+
+      document.getElementById("cmSubmit").addEventListener("click", async () => {
+        const email = document.getElementById("cmEmail").value.trim();
+        const handle = document.getElementById("cmHandle").value.trim() || "@creator";
+        const out = document.getElementById("cmResult");
+        if (!email || !email.includes("@")) {
+          out.innerHTML = '<span style="color:#ff5a36;">Enter a valid email address to receive your license key.</span>';
+          return;
+        }
+        out.innerHTML = '<span style="color:#14d9b5;">Creating checkout session...</span>';
+        const data = await window.TikTofRevenue.startCheckout(selectedPlan, { email, handle, currency });
+        if (data && data.checkoutUrl) return;
+        if (data && data.order) {
+          const o = data.order;
+          out.innerHTML = `
+            <div style="background:#0b0d10;border:1px solid #14d9b5;border-radius:12px;padding:12px;">
+              <strong style="color:#14d9b5;display:block;margin-bottom:4px;">✓ Founder Price Locked · Order ${o.orderId}</strong>
+              <div style="font-size:12px;color:#d1d5db;">Plan: <strong>${o.planName}</strong> (${o.amountFormatted})<br/>
+              Direct Payment / Invoice: email <a href="mailto:elaka01@gmail.com?subject=${encodeURIComponent('TikTof Order ' + o.orderId + ' — ' + o.planName)}&body=${encodeURIComponent('Order ID: ' + o.orderId + '\nEmail: ' + email + '\nHandle: ' + handle + '\nPlan: ' + o.planName + ' (' + o.amountFormatted + ')\nPlease send my payment link & license key!')}" style="color:#ff5a36;font-weight:800;">elaka01@gmail.com</a> with Ref <code>${o.orderId}</code> for immediate activation!</div>
+            </div>`;
+        } else {
+          out.innerHTML = '<span style="color:#ff5a36;">Could not process right now — please try again.</span>';
+        }
+      });
+
+      document.getElementById("btnActivateLic").addEventListener("click", async () => {
+        const msg = document.getElementById("licStatusMsg");
+        msg.textContent = "Verifying key...";
+        const res = await window.TikTofRevenue.verifyKey(document.getElementById("licKeyInput").value);
+        if (res.ok) {
+          msg.style.color = "#14d9b5";
+          msg.textContent = `✓ Activated ${res.license.tier.toUpperCase()} license!`;
+        } else {
+          msg.style.color = "#ff5a36";
+          msg.textContent = res.error;
+        }
+      });
+
+      window.TikTofRevenue.track("pricing_view");
+    })();
+  </script>
+</body>
+</html>

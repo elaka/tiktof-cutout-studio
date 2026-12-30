@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales War Room &amp; Revenue Console · TikTof × CutOut</title>
+  <meta name="theme-color" content="#0b0d10" />
+  <link rel="icon" type="image/png" href="/web/icons/icon-192.png" />
+  <style>
+    :root { --bg:#0b0d10; --surface:#13171e; --surface2:#1b212b; --border:rgba(243,244,246,0.12); --border-strong:rgba(243,244,246,0.22); --text:#f3f4f6; --muted:#9ca3af; --coral:#ff5a36; --teal:#14d9b5; --amber:#f5b942; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.5; }
+    .nav { position:sticky; top:0; z-index:40; background:rgba(11,13,16,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:12px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:800; }
+    .brand img { width:32px; height:32px; border-radius:8px; }
+    .nav-links { display:flex; gap:8px; flex-wrap:wrap; }
+    .pill { padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; text-decoration:none; color:var(--text); background:var(--surface); border:1px solid var(--border-strong); }
+    .pill.active { background:var(--coral); color:#0b0d10; border-color:var(--coral); }
+    .wrap { max-width:1180px; margin:0 auto; padding:28px 18px 80px; }
+    .grid-4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:22px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-bottom:22px; }
+    @media (max-width:860px){ .grid-4 { grid-template-columns:repeat(2,minmax(0,1fr)); } .grid-2 { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:18px; }
+    .kpi { font-size:28px; font-weight:900; font-family:var(--mono); color:var(--teal); }
+    .kpi.coral { color:var(--coral); }
+    .kpi.amber { color:var(--amber); }
+    .inp, .sel, .txt { width:100%; background:var(--bg); border:1px solid var(--border-strong); color:var(--text); border-radius:10px; padding:10px 12px; font-size:12px; font-family:var(--mono); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 12px; border-radius:10px; font-weight:800; font-size:12px; border:1px solid var(--border-strong); background:var(--surface2); color:var(--text); cursor:pointer; text-decoration:none; }
+    .btn-coral { background:var(--coral); color:#0b0d10; border-color:transparent; }
+    .btn-teal { background:var(--teal); color:#0b0d10; border-color:transparent; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:middle; }
+    th { font-family:var(--mono); font-size:10px; color:var(--muted); text-transform:uppercase; }
+    .pre { background:#0b0d10; border:1px solid var(--border); border-radius:12px; padding:12px; font-family:var(--mono); font-size:11px; color:#d1d5db; white-space:pre-wrap; max-height:240px; overflow:auto; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/"><img src="/web/icons/icon-192.png" alt="TikTof" />TikTof × CutOut · Sales War Room</a>
+    <div class="nav-links">
+      <a class="pill" href="/showcase">10-Engine Suite</a>
+      <a class="pill" href="/pricing">Pricing</a>
+      <a class="pill" href="/agency">Agencies</a>
+      <a class="pill" href="/affiliates">40% Affiliates</a>
+      <a class="pill active" href="/gtm">Sales War Room</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <h1 style="margin:0 0 6px;font-size:32px;letter-spacing:-0.03em;">Revenue Command &amp; Outbound Sales War Room</h1>
+    <p style="margin:0 0 20px;color:var(--muted);font-size:14px;">Live conversion telemetry, 1-click cryptographic license minter for DM/Invoice closes, 10 researched UK/London TikTok agency targets with pre-built live white-label demos, and copy-paste Gumroad / Product Hunt / Reddit launch packs.</p>
+
+    <section class="grid-4" id="kpiGrid">
+      <div class="card"><div style="font-size:11px;color:var(--muted);font-family:var(--mono);">FUNNEL EVENTS</div><div class="kpi" id="kpiEvents">0</div></div>
+      <div class="card"><div style="font-size:11px;color:var(--muted);font-family:var(--mono);">ORDERS + B2B LEADS</div><div class="kpi coral" id="kpiOrders">0</div></div>
+      <div class="card"><div style="font-size:11px;color:var(--muted);font-family:var(--mono);">ISSUED LICENSES</div><div class="kpi amber" id="kpiLicenses">0</div></div>
+      <div class="card"><div style="font-size:11px;color:var(--muted);font-family:var(--mono);">PIPELINE + CLOSED £</div><div class="kpi" id="kpiPipeline">£0</div></div>
+    </section>
+
+    <section class="grid-2">
+      <!-- 1-Click Cryptographic License Key Minter -->
+      <div class="card" style="border-color:rgba(20,217,181,0.45);">
+        <h2 style="margin:0 0 6px;font-size:18px;">🔑 Instant Signed License Key Minter</h2>
+        <p style="margin:0 0 12px;font-size:12px;color:var(--muted);">Close a sale via Stripe Link, Gumroad, PayPal, or UK bank transfer — mint a cryptographically signed key in 1 click and paste it to your buyer.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <input class="inp" id="issueEmail" placeholder="buyer@email.com" value="founder-vip@agency.co.uk" />
+          <select class="sel" id="issuePlan">
+            <option value="founder_lifetime">Founder Pro Pass (£39)</option>
+            <option value="agency_whitelabel">Agency White-Label (£149)</option>
+            <option value="brand_sprint">Brand Sprint VIP (£950)</option>
+          </select>
+        </div>
+        <button class="btn btn-teal" id="btnMintLicense" style="width:100%;">⚡ Mint Cryptographically Signed License Key</button>
+        <input class="inp" id="issuedKeyOut" readonly placeholder="TIKTOF-PRO-... appears here" style="margin-top:8px;color:var(--teal);font-weight:800;" />
+        <div id="issueHint" style="font-size:11px;color:var(--amber);margin-top:6px;"></div>
+      </div>
+
+      <!-- Live Pipeline Feed -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h2 style="margin:0;font-size:18px;">📥 Live Orders &amp; Agency Leads</h2>
+          <button class="btn" id="btnRefreshRev">↻ Refresh</button>
+        </div>
+        <div class="pre" id="livePipelineBox">Loading live revenue ledger...</div>
+      </div>
+    </section>
+
+    <!-- 10 Researched UK / London TikTok Agencies with Live Pre-Built White-Label Demos -->
+    <section class="card" style="margin-bottom:22px;overflow-x:auto;">
+      <h2 style="margin:0 0 6px;font-size:18px;">🎯 10 Researched UK TikTok &amp; UGC Agency Targets (Live Custom Demos Ready)</h2>
+      <p style="margin:0 0 12px;font-size:12px;color:var(--muted);">Every agency below already has a live, personalized white-label demo URL on your Cloud Run server. Copy the cold pitch or open their custom preview in 1 click.</p>
+      <table>
+        <thead>
+          <tr><th>Agency (UK / London)</th><th>Focus</th><th>Offer Target</th><th>Live Custom Demo</th><th>1-Click Pitch</th></tr>
+        </thead>
+        <tbody id="prospectRows"></tbody>
+      </table>
+    </section>
+
+    <!-- Copy-Paste Marketplace Launch Kits -->
+    <section class="grid-2">
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:16px;">🛒 Gumroad / Lemon Squeezy / Stripe Product Copy</h2>
+        <div class="pre" id="gumroadCopy">Title: TikTof × CutOut AI Studio — Founder Lifetime Pass (Beat CapCut £263/yr)
+Price: £39 One-Time (Founder Pass) | £149 (Agency White-Label, 25 Creators)
+
+Stop paying £21.99/mo (£263.88/yr) for CapCut Pro.
+TikTof × CutOut packs 10 live viral creator engines into a 159 KB Android app + instant web studio — zero watermarks, zero monthly credit limits:
+
+✓ 8 Real-Time WebGL2 GPU Shaders + Raw GLSL Export
+✓ 8 Procedural Royalty-Free 44.1kHz .WAV SFX Stems
+✓ 2026 3-Second Hook Retention Grader & Pattern Interrupts
+✓ Seamless-Loop Beat-Synced Kinetic Captions
+✓ CapCut-Killer CUT-XXXX Template Code Minter + 9:16 Remix Outro QR Cards
+✓ Your Own Live Co-Branded /@handle Drop Storefront (40% Affiliate Payouts)
+
+Live Demo Before Buying: https://tiktof-cutout-studio-mtswtr2d5a-ue.a.run.app/showcase</div>
+        <button class="btn btn-coral" style="margin-top:8px;" onclick="copyPre('gumroadCopy', this)">📋 Copy Marketplace Listing</button>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:16px;">🚀 Product Hunt / Reddit / X Launch Post</h2>
+        <div class="pre" id="phCopy">Tagline: 159 KB CapCut-killer with WebGL2 shaders, WAV SFX synth & /@handle creator drops
+
+Launch Post:
+CapCut hiked Pro to £21.99/mo ($19.99/mo) and locked basic cutouts + velocity behind subscriptions.
+So we built TikTof × CutOut — 10 live creator engines in 159 KB (web + signed Android APK, zero watermarks):
+
+• Real WebGL2 8-shader GPU transitions at 60 FPS
+• Procedural Web Audio 808 risers & beat-slams (real .WAV export, 0 copyright risk)
+• 3-Second Hook Retention Grader (scores openers 0-100 & rewrites with pattern interrupts)
+• CapCut-style CUT-XXXX Template Codes + 9:16 Remix Outro QR cards
+• Co-branded /@handle creator drop pages with 40% rev-share
+
+Try all 10 engines live right now (no login): https://tiktof-cutout-studio-mtswtr2d5a-ue.a.run.app/showcase
+Founder Lifetime Pass is £39 once (save £224/yr): https://tiktof-cutout-studio-mtswtr2d5a-ue.a.run.app/pricing</div>
+        <button class="btn btn-teal" style="margin-top:8px;" onclick="copyPre('phCopy', this)">📋 Copy Launch Post</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PROSPECTS = [
+      { name: "House of Marketers", slug: "house-of-marketers", focus: "London TikTok-first influencer & TikTok Shop UGC", offer: "£950 Brand Sprint" },
+      { name: "The Social Vision", slug: "the-social-vision", focus: "London UGC casting & short-form editing", offer: "£149 White-Label (25 Creators)" },
+      { name: "PATTRNS", slug: "pattrns", focus: "UK organic TikTok & TikTok Shop affiliate rosters", offer: "£950 Brand Sprint" },
+      { name: "TapLab London", slug: "taplab-london", focus: "UK student & lifestyle UGC creator campaigns", offer: "£149 White-Label (25 Creators)" },
+      { name: "The UGC Agency", slug: "the-ugc-agency", focus: "Covent Garden London micro-creator UGC studio", offer: "£149 White-Label (25 Creators)" },
+      { name: "Nonsensical", slug: "nonsensical", focus: "UK viral organic TikTok growth agency", offer: "£950 Brand Sprint" },
+      { name: "Disrupt Agency", slug: "disrupt-agency", focus: "UK creator-led paid social & TikTok ads", offer: "£950 Brand Sprint" },
+      { name: "Connect Management", slug: "connect-management", focus: "UK TikTok talent management & creator monetization", offer: "£149 White-Label + 40% Aff" },
+      { name: "Brandnation", slug: "brandnation", focus: "London consumer lifestyle & creator campaigns", offer: "£950 Brand Sprint" },
+      { name: "Kaizen UK", slug: "kaizen-uk", focus: "UK performance content & digital PR", offer: "£149 White-Label (25 Creators)" }
+    ];
+
+    function buildPitch(p) {
+      const demo = location.origin + "/demo/" + p.slug;
+      return `Subject: Built a private white-label TikTok template engine for ${p.name}\n\nHey ${p.name} team,\n\nWith CapCut Pro now at £21.99/mo (£263/yr per editor), I built a live white-label demo specifically for ${p.name}:\n\n👉 ${demo}\n\nIt gives up to 25 of your creators co-branded /@handle drop pages, custom brand CUT-XXXX beat-drop rigs, 8 live GPU shaders, a 3-second Hook Retention Grader, and zero-watermark exports — for £149 flat (or a £950 turnkey client campaign sprint in 72h).\n\nWorth a 5-minute look this week?\n\nBest,\nFounder · TikTof × CutOut\n${location.origin}/showcase`;
+    }
+
+    const tbody = document.getElementById("prospectRows");
+    PROSPECTS.forEach((p, idx) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${p.name}</strong></td>
+        <td style="color:var(--muted);">${p.focus}</td>
+        <td><span style="color:var(--amber);font-family:var(--mono);font-weight:700;">${p.offer}</span></td>
+        <td><a class="btn btn-teal" href="/demo/${p.slug}" target="_blank" rel="noopener">/demo/${p.slug} ↗</a></td>
+        <td><button class="btn btn-coral" data-copy-pitch="${idx}">📋 Copy Pitch</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+    tbody.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-copy-pitch]");
+      if (!b) return;
+      const p = PROSPECTS[Number(b.dataset.copyPitch)];
+      navigator.clipboard && navigator.clipboard.writeText(buildPitch(p)).catch(() => {});
+      b.textContent = "✓ Copied!";
+      setTimeout(() => { b.textContent = "📋 Copy Pitch"; }, 1400);
+    });
+
+    function copyPre(id, btn) {
+      const txt = document.getElementById(id).textContent;
+      navigator.clipboard && navigator.clipboard.writeText(txt).catch(() => {});
+      const orig = btn.textContent;
+      btn.textContent = "✓ Copied!";
+      setTimeout(() => { btn.textContent = orig; }, 1400);
+    }
+
+    async function loadRevenue() {
+      try {
+        const res = await fetch("/api/revenue/summary");
+        const data = await res.json();
+        document.getElementById("kpiEvents").textContent = data.eventCount || 0;
+        document.getElementById("kpiOrders").textContent = (data.ordersCount || 0) + (data.leadsCount || 0);
+        document.getElementById("kpiLicenses").textContent = data.licensesCount || 0;
+        document.getElementById("kpiPipeline").textContent = "£" + (data.pipelineGbp || 0).toLocaleString();
+        document.getElementById("livePipelineBox").textContent = JSON.stringify({
+          stripeConfigured: data.stripeConfigured,
+          paymentLinksConfigured: data.paymentLinksConfigured,
+          recentOrders: data.recentOrders || [],
+          recentLeads: data.recentLeads || [],
+          recentEvents: (data.recentEvents || []).slice(-6)
+        }, null, 2);
+      } catch (e) {}
+    }
+
+    document.getElementById("btnRefreshRev").addEventListener("click", loadRevenue);
+    document.getElementById("btnMintLicense").addEventListener("click", async () => {
+      const email = document.getElementById("issueEmail").value.trim() || "buyer@tiktof.app";
+      const planId = document.getElementById("issuePlan").value;
+      const res = await fetch("/api/licenses/issue", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, planId })
+      });
+      const data = await res.json();
+      if (data && data.ok && data.license) {
+        document.getElementById("issuedKeyOut").value = data.license.key;
+        document.getElementById("issueHint").textContent = `✓ Signed ${data.license.tier.toUpperCase()} key issued for ${data.license.email} — activate at /pricing or inside the app!`;
+        navigator.clipboard && navigator.clipboard.writeText(data.license.key).catch(() => {});
+        loadRevenue();
+      }
+    });
+
+    loadRevenue();
+  </script>
+</body>
+</html>

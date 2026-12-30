@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>40% Creator Affiliates · TikTof × CutOut</title>
+  <meta name="description" content="Earn 40% commission (£15.60 per Founder Pass, £59.60 per Agency License) from your own co-branded /@handle drop storefront." />
+  <meta name="theme-color" content="#0b0d10" />
+  <link rel="icon" type="image/png" href="/web/icons/icon-192.png" />
+  <style>
+    :root { --bg:#0b0d10; --surface:#13171e; --surface2:#1b212b; --border:rgba(243,244,246,0.12); --border-strong:rgba(243,244,246,0.22); --text:#f3f4f6; --muted:#9ca3af; --coral:#ff5a36; --teal:#14d9b5; --amber:#f5b942; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.5; }
+    .nav { position:sticky; top:0; z-index:40; background:rgba(11,13,16,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:12px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:800; }
+    .brand img { width:32px; height:32px; border-radius:8px; }
+    .nav-links { display:flex; gap:8px; flex-wrap:wrap; }
+    .pill { padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; text-decoration:none; color:var(--text); background:var(--surface); border:1px solid var(--border-strong); }
+    .pill.active { background:var(--amber); color:#0b0d10; border-color:var(--amber); }
+    .wrap { max-width:1060px; margin:0 auto; padding:32px 18px 80px; }
+    .kicker { display:inline-block; font-family:var(--mono); font-size:11px; font-weight:800; color:var(--amber); background:rgba(245,185,66,0.12); border:1px solid rgba(245,185,66,0.38); padding:4px 11px; border-radius:999px; margin-bottom:12px; }
+    h1 { margin:0 0 10px; font-size:clamp(26px,4.2vw,42px); letter-spacing:-0.03em; line-height:1.08; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:20px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:20px; }
+    @media (max-width:780px){ .grid-2, .grid-3 { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:22px; }
+    .card.highlight { border-color:rgba(245,185,66,0.48); }
+    .stat { font-size:36px; font-weight:900; color:var(--teal); font-family:var(--mono); }
+    .inp { width:100%; background:var(--bg); border:1px solid var(--border-strong); color:var(--text); border-radius:10px; padding:11px 12px; font-size:13px; font-family:var(--mono); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 16px; border-radius:12px; font-weight:900; font-size:13px; border:1px solid var(--border-strong); background:var(--surface2); color:var(--text); cursor:pointer; text-decoration:none; }
+    .btn-coral { background:var(--coral); color:#0b0d10; border-color:transparent; }
+    .btn-teal { background:var(--teal); color:#0b0d10; border-color:transparent; }
+    .script { background:#0b0d10; border:1px solid var(--border); border-radius:12px; padding:12px; font-size:12px; color:#d1d5db; white-space:pre-wrap; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/"><img src="/web/icons/icon-192.png" alt="TikTof" />TikTof × CutOut</a>
+    <div class="nav-links">
+      <a class="pill" href="/showcase">10-Engine Suite</a>
+      <a class="pill" href="/pricing">Pricing</a>
+      <a class="pill" href="/agency">Agencies</a>
+      <a class="pill active" href="/affiliates">40% Affiliates</a>
+      <a class="pill" href="/gtm">Sales War Room</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <span class="kicker">40% CREATOR REV-SHARE · AUTOMATIC 30-DAY ATTRIBUTION</span>
+    <h1>Turn Your TikTok Bio Link Into £15.60–£59.60 Per Conversion.</h1>
+    <p style="color:var(--muted);max-width:720px;font-size:15px;">CapCut pays you £0 when you bring them thousands of editors. With TikTof × CutOut, every creator gets a live <code>/@handle</code> drop page that automatically attributes every Founder Pass (<strong>£15.60 payout</strong>) and Agency License (<strong>£59.60 payout</strong>) for 30 days.</p>
+
+    <div class="grid-2">
+      <div class="card highlight">
+        <h2 style="margin:0 0 8px;">💸 Creator Earnings Calculator</h2>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">Monthly Bio Link Clicks: <strong id="affClicksVal" style="color:var(--text);">2,500</strong></div>
+        <input type="range" id="affClicks" min="200" max="50000" step="200" value="2500" style="width:100%;" />
+        <div style="font-size:12px;color:var(--muted);margin:10px 0 4px;">Paid Founder Pass Conversion Rate: <strong id="affConvVal" style="color:var(--text);">2.5%</strong></div>
+        <input type="range" id="affConv" min="0.5" max="8" step="0.5" value="2.5" style="width:100%;" />
+        <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--muted);">EST. MONTHLY PAYOUT (40%)</div>
+            <div class="stat" id="affMonthly">£975</div>
+          </div>
+          <div style="font-family:var(--mono);font-size:12px;color:var(--amber);" id="affSales">63 Founder Passes / mo</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 8px;">⚡ Mint Your Instant 40% Affiliate Drop Link</h2>
+        <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">Zero approval wait. Enter your handle — your <code>/@handle</code> storefront is already live and sets the 30-day attribution cookie automatically.</p>
+        <input class="inp" id="affHandleInp" value="@elaka" placeholder="@yourhandle" />
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <button class="btn btn-coral" id="btnGenAff">Generate My Affiliate Link</button>
+          <a class="btn btn-teal" id="btnOpenAff" href="/@elaka" target="_blank" rel="noopener">Preview My Storefront ↗</a>
+        </div>
+        <input class="inp" id="affLinkOut" readonly style="margin-top:10px;" />
+      </div>
+    </div>
+
+    <h2 style="margin:28px 0 4px;">🎬 3 Ready-to-Film TikTok Scripts (Copy &amp; Post Today)</h2>
+    <div class="grid-3">
+      <div class="card">
+        <span class="kicker" style="margin-bottom:4px;">SCRIPT 01 · CAPCUT HIJACK</span>
+        <strong>"Stop Paying £21.99/mo"</strong>
+        <div class="script">[0-3s UPSIDE DOWN FRAME]: "WAIT — why are you still paying £22 a month for CapCut Pro?"
+[3-9s SCREEN RECORD /shaders]: "This 159 KB studio has real WebGL shaders, anime cutouts, and zero watermarks."
+[9-15s SHOW CODE CUT-ANIME]: "Tap my bio link, type CUT-ANIME, drop 1 photo — done in 3 seconds."</div>
+      </div>
+      <div class="card">
+        <span class="kicker" style="margin-bottom:4px;">SCRIPT 02 · PROOF FIRST</span>
+        <strong>"3-Second Hook Test"</strong>
+        <div class="script">[0-3s SHOW SCORE 40→86]: "This free tool just told me why my last 5 TikToks died at 200 views."
+[3-10s CLICK PATTERN INTERRUPT]: "One tap rewrote my opener from 40 to 86 and synced the beat slam."
+[10-15s OUTRO QR CARD]: "Link in bio — steal my exact rig at /@yourhandle."</div>
+      </div>
+      <div class="card">
+        <span class="kicker" style="margin-bottom:4px;">SCRIPT 03 · AUDIO WEAPON</span>
+        <strong>"Royalty-Free 808 Risers"</strong>
+        <div class="script">[0-3s PLAY 1.4s RISER SLAM]: "Hear that beat drop? Zero copyright. Synthesized live in the browser."
+[3-11s DOWNLOAD WAV STEM]: "8 viral SFX stems, beat-locked kinetic text, 159 KB Android app."
+[11-15s CTA]: "Get it free in bio — Founder Pass is £39 once instead of £263/yr."</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/web/js/monetization.js"></script>
+  <script>
+    (function () {
+      function calc() {
+        const clicks = Number(document.getElementById("affClicks").value || 2500);
+        const conv = Number(document.getElementById("affConv").value || 2.5);
+        document.getElementById("affClicksVal").textContent = clicks.toLocaleString();
+        document.getElementById("affConvVal").textContent = conv.toFixed(1) + "%";
+        const sales = Math.round(clicks * (conv / 100));
+        const payout = Math.round(sales * 15.6);
+        document.getElementById("affMonthly").textContent = "£" + payout.toLocaleString();
+        document.getElementById("affSales").textContent = `${sales} Founder Passes / mo`;
+      }
+      document.getElementById("affClicks").addEventListener("input", calc);
+      document.getElementById("affConv").addEventListener("input", calc);
+      calc();
+
+      function updateAff() {
+        let h = (document.getElementById("affHandleInp").value || "@elaka").trim().replace(/[^@a-zA-Z0-9._-]/g, "");
+        if (!h.startsWith("@")) h = "@" + h;
+        const slug = "/@" + encodeURIComponent(h.slice(1));
+        document.getElementById("affLinkOut").value = location.origin + slug;
+        document.getElementById("btnOpenAff").href = slug;
+      }
+      document.getElementById("btnGenAff").addEventListener("click", () => {
+        updateAff();
+        navigator.clipboard && navigator.clipboard.writeText(document.getElementById("affLinkOut").value).catch(() => {});
+      });
+      updateAff();
+      window.TikTofRevenue.track("affiliates_view");
+    })();
+  </script>
+</body>
+</html>

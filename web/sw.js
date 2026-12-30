@@ -28,6 +28,7 @@ const PRECACHE_ASSETS = [
   "./js/kinetic_text.js",
   "./js/hook_grader.js",
   "./js/template_engine.js",
+  "./js/monetization.js",
   "./js/updater.js",
   "./js/main.js"
 ];
