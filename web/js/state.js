@@ -12,8 +12,12 @@
     { id: 8, title: "Word-Synced Karaoke Captions", repo: "heygen-com/hyperframes", view: "timeline", summary: "Timed kinetic captions with per-word highlight styles (Impact Pop, Boxed, Outline, Typewriter)." },
     { id: 9, title: "WebAudio Beat Synth & SFX Pads", repo: "AIEraDev/Clypra", view: "timeline", summary: "Procedural step-sequencer (Phonk, Lo-Fi, Hyperpop, Trap), 6 live SFX pads, and FFT audio-reactive zoom." },
     { id: 10, title: "CutOut Remix / Duet Loop", repo: "LanSoSdk/LanSoEditor_advance", view: "feed", summary: "1-tap Remix any Feed clip into CutOut Studio (Split Duet, PiP Corner, Foreground Sticker) & publish back." },
-    { id: 11, title: "Google AI Studio Co-Pilot", repo: "google-gemini/gemini-skills", view: "ai", summary: "Gemini 2.5 Flash + offline creative engine for viral scripts, Prompt-to-CutOut stickers, and TTS voiceover." },
-    { id: 12, title: "Beat-Cut Slicer & WebM Export", repo: "0xsline/OpenChatCut", view: "arcade", summary: "30s rhythm slicing game that mints trophy stickers, plus real PNG sticker & WebM video recording export." }
+    { id: 11, title: "Google Multi-Model AI Co-Pilot", repo: "google-gemini/gemini-skills", view: "ai", summary: "Gemini 4 Carbon/Neon/Helium, Nano Banana 3 RGBA cutouts, Gemini 3.8 Flash TTS WAV & zero-key subscriber launchers." },
+    { id: 12, title: "Beat-Cut Slicer & Smart Export", repo: "0xsline/OpenChatCut", view: "arcade", summary: "30s rhythm slicing game that mints trophy stickers, plus crisp PNG sticker & MP4/WebM video export." },
+    { id: 13, title: "Safe-Zone HUD & Vision Critic", repo: "DojoCodingLabs/remotion-superpowers", view: "timeline", summary: "Non-exported TikTok UI safe-zone overlay plus multimodal Scroll-Stop Score (0–100) via Gemini Vision or local pixel audit." },
+    { id: 14, title: "Viral Hook Vault (12 Templates)", repo: "CreatorsJet/content-creator-skills", view: "timeline", summary: "1-tap TikTok templates pairing timed hook scripts, BPM grooves, FX shaders, caption styles, and copyable hashtags." },
+    { id: 15, title: "Hormozi/Neon Captions & BPM Snap", repo: "fahmid-juboraj/reelforge", view: "timeline", summary: "7 kinetic caption styles (incl. Hormozi Pop, Neon Glow, Split Pill), BPM bar quantizer & optional +25 XP creator badge." },
+    { id: 16, title: "Direct-to-TikTok Share & Flow", repo: "syarief02/gemini-flow", view: "cutout", summary: "Android native TikTok Share Intent, Web Share Level 2, auto-copied captions, Omni/Lyria storyboard & scannable QR PWA." }
   ];
 
   const DEFAULT_CLIPS = [
@@ -161,11 +165,23 @@
     audioReactive: true,
     beatPulse: 0,
 
-    // AI Studio state
+    // AI Studio state (v257 Multi-Model Suite)
     geminiApiKey: savedKey,
+    geminiTextModel: "auto",
+    geminiImageModel: "gemini-nano-banana-3",
+    geminiTtsModel: "gemini-3.8-flash-tts",
+    geminiTtsMode: "duo",
+    unlockedModels: [],
     lastGeneratedScript: null,
     lastGeneratedStickerSvg: null,
     lastGeneratedStickerName: "AI Sticker",
+
+    // TikTok Growth & Export state
+    safeZoneOn: false,
+    watermarkOn: false,
+    viralPostCaption: "Watch this 1-tap alpha cutout drop on the beat #tiktof #cutoutstudio #fyp #capcut #aistudio",
+    lastExportedVideoBlob: null,
+    lastExportedVideoMime: "video/webm",
 
     // Arcade state
     arcadeBest: Number((function () { try { return localStorage.getItem("tiktof_arcade_best") || 0; } catch (e) { return 0; } })()),

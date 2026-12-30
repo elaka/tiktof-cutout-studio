@@ -192,34 +192,46 @@
 
     targetCtx.save();
     targetCtx.textBaseline = "middle";
-    const fontSize = style === "impact" ? 26 : 22;
+    const fontSize = (style === "impact" || style === "hormozi") ? 27 : 22;
     targetCtx.font = `900 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
 
     const shownWords = style === "typewriter" ? words.slice(0, activeIdx + 1) : words;
     const lines = [];
     let current = [];
     let curW = 0;
-    const maxW = w - 44;
+    const maxW = w - 48;
     shownWords.forEach((word, idx) => {
-      const mw = targetCtx.measureText(word + " ").width;
+      const display = (style === "hormozi" || style === "neon_glow") ? word.toUpperCase() : word;
+      const mw = targetCtx.measureText(display + " ").width;
       if (current.length && curW + mw > maxW) {
         lines.push(current);
         current = [];
         curW = 0;
       }
-      current.push({ word, idx, width: targetCtx.measureText(word).width });
+      current.push({ word: display, idx, width: targetCtx.measureText(display).width });
       curW += mw;
     });
     if (current.length) lines.push(current);
 
-    const lineH = fontSize + 12;
-    const baseY = h * 0.78 - ((lines.length - 1) * lineH) / 2;
+    const lineH = fontSize + 14;
+    const baseY = h * 0.76 - ((lines.length - 1) * lineH) / 2;
 
     lines.forEach((line, li) => {
       const spaceW = targetCtx.measureText(" ").width;
       const totalW = line.reduce((s, item) => s + item.width, 0) + spaceW * (line.length - 1);
       let x = (w - totalW) / 2;
       const y = baseY + li * lineH;
+
+      if (style === "split_pill") {
+        targetCtx.save();
+        targetCtx.fillStyle = "rgba(243, 244, 246, 0.96)";
+        targetCtx.shadowColor = "rgba(0,0,0,0.45)";
+        targetCtx.shadowBlur = 10;
+        targetCtx.beginPath();
+        targetCtx.roundRect(x - 12, y - fontSize * 0.72, totalW + 24, fontSize * 1.44, 12);
+        targetCtx.fill();
+        targetCtx.restore();
+      }
 
       line.forEach(item => {
         const isActive = item.idx === activeIdx;
@@ -230,6 +242,46 @@
           targetCtx.fill();
           targetCtx.fillStyle = isActive ? "#0b0d10" : "#f3f4f6";
           targetCtx.fillText(item.word, x, y + 1);
+        } else if (style === "split_pill") {
+          if (isActive) {
+            targetCtx.fillStyle = "#ff5a36";
+            targetCtx.beginPath();
+            targetCtx.roundRect(x - 4, y - fontSize * 0.56, item.width + 8, fontSize * 1.12, 7);
+            targetCtx.fill();
+          }
+          targetCtx.fillStyle = isActive ? "#ffffff" : "#0b0d10";
+          targetCtx.fillText(item.word, x, y + 1);
+        } else if (style === "hormozi") {
+          targetCtx.save();
+          if (isActive) {
+            const sc = 1.22 + (S.beatPulse || 0) * 0.08;
+            targetCtx.translate(x + item.width / 2, y);
+            targetCtx.scale(sc, sc);
+            targetCtx.rotate(((item.idx % 2 === 0 ? -1 : 1) * 0.04));
+            targetCtx.translate(-(x + item.width / 2), -y);
+          }
+          targetCtx.shadowColor = "rgba(0,0,0,0.85)";
+          targetCtx.shadowBlur = 8;
+          targetCtx.shadowOffsetY = 4;
+          targetCtx.lineWidth = 7;
+          targetCtx.strokeStyle = "#0b0d10";
+          targetCtx.lineJoin = "round";
+          targetCtx.strokeText(item.word, x, y);
+          targetCtx.fillStyle = isActive ? (item.idx % 2 === 0 ? "#14d9b5" : "#f5b942") : "#ffffff";
+          targetCtx.fillText(item.word, x, y);
+          targetCtx.restore();
+        } else if (style === "neon_glow") {
+          targetCtx.save();
+          const pulseBlur = 12 + (S.beatPulse || 0) * 14;
+          targetCtx.shadowColor = isActive ? "#14d9b5" : "#ff5a36";
+          targetCtx.shadowBlur = isActive ? pulseBlur : 6;
+          targetCtx.lineWidth = 4;
+          targetCtx.strokeStyle = "#0b0d10";
+          targetCtx.lineJoin = "round";
+          targetCtx.strokeText(item.word, x, y);
+          targetCtx.fillStyle = isActive ? "#14d9b5" : "#f3f4f6";
+          targetCtx.fillText(item.word, x, y);
+          targetCtx.restore();
         } else {
           targetCtx.save();
           if (isActive && style === "impact") {
@@ -252,6 +304,28 @@
     targetCtx.restore();
   }
 
+  function drawCreatorWatermark(targetCtx, w, h) {
+    if (!S.watermarkOn) return;
+    targetCtx.save();
+    targetCtx.globalAlpha = 0.82;
+    targetCtx.fillStyle = "rgba(11, 13, 16, 0.72)";
+    targetCtx.strokeStyle = "#14d9b5";
+    targetCtx.lineWidth = 1.5;
+    targetCtx.beginPath();
+    targetCtx.roundRect(12, 12, 152, 26, 13);
+    targetCtx.fill();
+    targetCtx.stroke();
+    targetCtx.fillStyle = "#ff5a36";
+    targetCtx.beginPath();
+    targetCtx.arc(26, 25, 6, 0, Math.PI * 2);
+    targetCtx.fill();
+    targetCtx.fillStyle = "#f3f4f6";
+    targetCtx.font = "800 10px -apple-system, BlinkMacSystemFont, sans-serif";
+    targetCtx.textBaseline = "middle";
+    targetCtx.fillText("TikTof × CutOut AI", 38, 25);
+    targetCtx.restore();
+  }
+
   function renderFrame(t) {
     const motion = computeMotion(t);
     if (window.CutoutStudio) {
@@ -268,6 +342,7 @@
     ctx.drawImage(bufferCanvas, 0, 0);
     applyFxPipeline(ctx, TL_W, TL_H, t);
     drawKaraokeCaptions(ctx, TL_W, TL_H, t);
+    drawCreatorWatermark(ctx, TL_W, TL_H);
   }
 
   function renderTracksUI() {
@@ -389,10 +464,13 @@
       body.appendChild(note);
     } else if (activeTab === "captions") {
       const styles = [
-        { id: "impact", label: "Impact Pop" },
+        { id: "impact", label: "Impact" },
+        { id: "hormozi", label: "Hormozi" },
+        { id: "neon_glow", label: "Neon" },
+        { id: "split_pill", label: "TikTok Pill" },
         { id: "boxed", label: "Boxed" },
         { id: "outline", label: "Outline" },
-        { id: "typewriter", label: "Typewriter" }
+        { id: "typewriter", label: "Type" }
       ];
       const sRow = document.createElement("div");
       sRow.className = "pill-toggle-row";
@@ -403,12 +481,33 @@
         b.textContent = st.label;
         b.addEventListener("click", () => {
           S.captionStyle = st.id;
+          if (window.BeatAudio) window.BeatAudio.playUiClick();
           renderDock();
           renderFrame(S.playhead);
         });
         sRow.appendChild(b);
       });
       body.appendChild(sRow);
+
+      const toolsRow = document.createElement("div");
+      toolsRow.className = "row-gap";
+      toolsRow.innerHTML = `
+        <button type="button" class="chip-btn primary-teal" id="btnSnapBpm">⚡ Snap BPM</button>
+        <button type="button" class="chip-btn" id="btnCapHooks">🔥 Viral Hooks</button>
+        <button type="button" class="chip-btn ${S.watermarkOn ? "active" : ""}" id="btnCapWatermark">🏷 Badge ${S.watermarkOn ? "ON" : "OFF"}</button>
+      `;
+      body.appendChild(toolsRow);
+      toolsRow.querySelector("#btnSnapBpm").addEventListener("click", snapCaptionsToBpm);
+      toolsRow.querySelector("#btnCapHooks").addEventListener("click", () => {
+        if (window.TikTokGrowth) window.TikTokGrowth.openHooksSheet();
+      });
+      toolsRow.querySelector("#btnCapWatermark").addEventListener("click", () => {
+        S.watermarkOn = !S.watermarkOn;
+        if (S.watermarkOn && window.Psychology) window.Psychology.reward("remix", 25, "Badge +25XP");
+        renderDock();
+        renderFrame(S.playhead);
+        S.toast(S.watermarkOn ? "Creator Badge ON (+25 XP bonus!)" : "Creator Badge OFF (clean export)");
+      });
 
       S.captions.forEach((seg, idx) => {
         const inp = document.createElement("input");
@@ -433,13 +532,49 @@
     }
   }
 
+  function snapCaptionsToBpm() {
+    const bpm = window.BeatAudio ? window.BeatAudio.getBpm() : 130;
+    const barSec = (60 / bpm) * 4;
+    const n = Math.max(1, S.captions.length);
+    const barsPerCap = Math.max(1, Math.round((S.duration / n) / barSec));
+    const step = barsPerCap * barSec;
+    S.captions.forEach((seg, i) => {
+      seg.start = Number(Math.min(S.duration - 0.5, i * step).toFixed(2));
+      seg.end = Number(Math.min(S.duration, (i + 1) * step).toFixed(2));
+    });
+    if (S.captions.length) S.captions[S.captions.length - 1].end = S.duration;
+    renderTracksUI();
+    renderFrame(S.playhead);
+    if (window.BeatAudio) window.BeatAudio.playUiClick();
+    if (window.Psychology) window.Psychology.reward("beat", 15, "BPM Snap");
+    S.toast(`Quantized ${n} captions to ${bpm} BPM bars!`);
+  }
+
+  function pickBestVideoMime() {
+    if (typeof MediaRecorder === "undefined" || !MediaRecorder.isTypeSupported) {
+      return { mime: "video/webm", ext: "webm" };
+    }
+    const candidates = [
+      { mime: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", ext: "mp4" },
+      { mime: "video/mp4;codecs=avc1", ext: "mp4" },
+      { mime: "video/mp4", ext: "mp4" },
+      { mime: "video/webm;codecs=vp9,opus", ext: "webm" },
+      { mime: "video/webm;codecs=vp8", ext: "webm" },
+      { mime: "video/webm", ext: "webm" }
+    ];
+    for (const c of candidates) {
+      try { if (MediaRecorder.isTypeSupported(c.mime)) return c; } catch (e) {}
+    }
+    return { mime: "video/webm", ext: "webm" };
+  }
+
   function toggleRecordWebM() {
     if (isRecording && mediaRecorder) {
       mediaRecorder.stop();
       return;
     }
     if (typeof MediaRecorder === "undefined" || !tlCanvas.captureStream) {
-      S.toast("WebM recording not supported on this WebView — exporting PNG instead");
+      S.toast("Video recording unavailable — exporting PNG instead");
       window.StudioIO.downloadDataUrl(tlCanvas.toDataURL("image/png"), "tiktof-edit-" + Date.now() + ".png", "image/png");
       return;
     }
@@ -447,11 +582,13 @@
     if (window.BeatAudio) {
       const audioTrack = window.BeatAudio.getRecordAudioTrack();
       if (audioTrack) stream.addTrack(audioTrack);
+      if (window.BeatAudio.hasVoiceover && window.BeatAudio.hasVoiceover()) {
+        window.BeatAudio.playLoadedVoiceover();
+      }
     }
-    let mime = "video/webm;codecs=vp8";
-    if (!MediaRecorder.isTypeSupported(mime)) mime = "video/webm";
+    const chosen = pickBestVideoMime();
     try {
-      mediaRecorder = new MediaRecorder(stream, { mimeType: mime });
+      mediaRecorder = new MediaRecorder(stream, { mimeType: chosen.mime });
     } catch (e) {
       mediaRecorder = new MediaRecorder(stream);
     }
@@ -462,12 +599,18 @@
     mediaRecorder.onstop = () => {
       isRecording = false;
       const btn = document.getElementById("btnTlRecord");
-      btn.textContent = "● WebM";
-      btn.classList.remove("primary");
-      btn.classList.add("primary-teal");
-      const blob = new Blob(recordedChunks, { type: "video/webm" });
-      window.StudioIO.downloadBlob(blob, "tiktof-cutout-" + Date.now() + ".webm", "video/webm");
-      S.toast("Saved WebM video (" + Math.round(blob.size / 1024) + " KB)");
+      if (btn) {
+        btn.textContent = "● Export";
+        btn.classList.remove("primary");
+        btn.classList.add("primary-teal");
+      }
+      const outMime = chosen.ext === "mp4" ? "video/mp4" : "video/webm";
+      const blob = new Blob(recordedChunks, { type: outMime });
+      const fname = `tiktof-cutout-${Date.now()}.${chosen.ext}`;
+      S.lastExportedVideoBlob = blob;
+      S.lastExportedVideoMime = outMime;
+      window.StudioIO.downloadBlob(blob, fname, outMime);
+      S.toast(`Saved ${chosen.ext.toUpperCase()} video (${Math.round(blob.size / 1024)} KB)`);
     };
     mediaRecorder.start();
     isRecording = true;
@@ -475,15 +618,38 @@
     S.playhead = 0;
     document.getElementById("btnTlPlay").textContent = "❚❚ Pause";
     const btn = document.getElementById("btnTlRecord");
-    btn.textContent = "■ Stop";
-    btn.classList.remove("primary-teal");
-    btn.classList.add("primary");
-    S.toast("Recording timeline to WebM (auto-stops in 4s or tap Stop)...");
+    if (btn) {
+      btn.textContent = "■ Stop";
+      btn.classList.remove("primary-teal");
+      btn.classList.add("primary");
+    }
+    S.toast(`Recording ${chosen.ext.toUpperCase()} (auto-stops in 4s or tap Stop)...`);
     setTimeout(() => {
       if (isRecording && mediaRecorder && mediaRecorder.state === "recording") {
         mediaRecorder.stop();
       }
     }, 4000);
+  }
+
+  function shareTimelineToTikTok() {
+    if (!window.TikTokGrowth) return;
+    if (S.lastExportedVideoBlob) {
+      const ext = S.lastExportedVideoMime.includes("mp4") ? "mp4" : "webm";
+      window.TikTokGrowth.shareMediaToTikTok({
+        blob: S.lastExportedVideoBlob,
+        fileName: `tiktof-edit-${Date.now()}.${ext}`,
+        mimeType: S.lastExportedVideoMime,
+        caption: S.viralPostCaption
+      });
+      return;
+    }
+    const dataUrl = tlCanvas.toDataURL("image/png");
+    window.TikTokGrowth.shareMediaToTikTok({
+      dataUrl,
+      fileName: `tiktof-frame-${Date.now()}.png`,
+      mimeType: "image/png",
+      caption: S.viralPostCaption
+    });
   }
 
   // Bind transport & scrubbers
@@ -500,6 +666,8 @@
     document.getElementById("btnTlSpeed").textContent = S.speed.toFixed(1) + "x";
   });
   document.getElementById("btnTlRecord").addEventListener("click", toggleRecordWebM);
+  const btnTlShare = document.getElementById("btnTlShareTikTok");
+  if (btnTlShare) btnTlShare.addEventListener("click", shareTimelineToTikTok);
   const btnTlReset = document.getElementById("btnTlReset");
   if (btnTlReset) {
     btnTlReset.addEventListener("click", () => {
@@ -556,6 +724,8 @@
     renderFrame,
     renderDock,
     renderTracksUI,
+    snapCaptionsToBpm,
+    shareTimelineToTikTok,
     setActiveTab(tab) {
       activeTab = tab;
       renderDock();

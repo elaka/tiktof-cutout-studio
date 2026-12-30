@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>TikTof × CutOut AI Studio — v256.0</title>
-  <meta name="description" content="Short-video feed, alpha-matting cutout sticker studio, multi-track FX timeline, beat synth, rhythm arcade, behavioral psychology rewards, and Google AI Studio Gemini Co-Pilot." />
+  <title>TikTof × CutOut AI Studio — v257.0</title>
+  <meta name="description" content="Installable PWA & signed Android APK: alpha-matting cutout studio, 12 viral TikTok hook templates, Hormozi/Neon captions, Safe-Zone HUD, direct TikTok share, and full Google Gemini 4 + Nano Banana 3 + 3.8 TTS multi-model AI co-pilot." />
   <meta name="theme-color" content="#0b0d10" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <script>if (typeof window.AndroidBridge !== "undefined") { document.documentElement.classList.add("is-android"); }</script>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -15,13 +18,16 @@
     <div class="banner-brand">
       <div class="brand-mark">TC</div>
       <span class="banner-title">TikTof × CutOut AI Studio</span>
-      <span class="banner-ver">v256.0 · Fullscreen</span>
+      <span class="banner-ver">v257.0 · PWA + APK</span>
     </div>
     <div class="banner-actions">
-      <a class="dl-link dl-link-zip" href="/download/google-ai-studio-bundle.zip" download="google-ai-studio-bundle.zip">
+      <button type="button" class="dl-link dl-link-qr" data-open-qr>
+        <span>📲</span><span class="dl-label-long">QR /</span><span>App</span>
+      </button>
+      <a class="dl-link dl-link-zip" href="https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/dist/google-ai-studio-bundle.zip" target="_blank" rel="noopener">
         <span>⬇</span><span class="dl-label-long">AI Studio</span><span>.ZIP</span>
       </a>
-      <a class="dl-link dl-link-apk" href="/download/TikTof-CutOut-Studio.apk" download="TikTof-CutOut-Studio.apk">
+      <a class="dl-link dl-link-apk" href="https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/TikTof-CutOut-Studio.apk" target="_blank" rel="noopener">
         <span>⬇</span><span class="dl-label-long">Android</span><span>.APK</span>
       </a>
     </div>
@@ -29,28 +35,31 @@
 
   <main class="app-workspace">
     <!-- Wide-desktop side guide -->
-    <aside class="desktop-side-info" aria-label="12 GitHub Skills Quick Launcher">
+    <aside class="desktop-side-info" aria-label="16 GitHub Skills Quick Launcher">
       <div>
-        <div class="side-kicker">12 GitHub-Inspired Iterations</div>
+        <div class="side-kicker">16 GitHub-Inspired Iterations</div>
         <h1>TikTof × CutOut<br />AI Studio</h1>
       </div>
       <p>
-        Built offline-first with vanilla HTML5 Canvas, WebAudio synthesis, pixel-level alpha matting, multi-track FX, a Beat-Cut rhythm mini-game, and optional Gemini 2.5 Flash integration.
+        Built offline-first as an installable PWA + signed Android APK. Includes alpha matting, 12 viral hook templates, Safe-Zone HUD, direct TikTok share, and full Google Gemini 4 + Nano Banana 3 + 3.8 Flash TTS integration.
       </p>
       <div class="side-stats">
-        <div class="side-stat"><strong>12</strong><span>Skills</span></div>
-        <div class="side-stat"><strong>60fps</strong><span>Canvas</span></div>
+        <div class="side-stat"><strong>16</strong><span>Skills</span></div>
+        <div class="side-stat"><strong>MP4</strong><span>Export</span></div>
         <div class="side-stat"><strong>APK</strong><span>Signed</span></div>
       </div>
       <div class="side-skill-quicklist" id="desktopSkillList"></div>
-      <button type="button" class="btn-block btn-surface" id="btnOpenSkillsDesktop">Inspect All 12 GitHub Sources</button>
+      <div class="row-gap">
+        <button type="button" class="btn-block btn-surface" id="btnOpenSkillsDesktop">All 16 Skills</button>
+        <button type="button" class="btn-block btn-teal" data-open-qr>📲 QR / Install</button>
+      </div>
     </aside>
 
     <!-- Mobile 9:16 Phone Shell -->
     <section class="phone-shell" id="phoneShell" aria-label="TikTof CutOut AI Studio App">
       <input type="file" id="globalMediaInput" class="sr-only" accept="image/*,video/*" />
 
-      <!-- Compact Psychology HUD: Endowed XP, Flow Streak, 255 Novelty Seed & Mystery Capsule -->
+      <!-- Compact Psychology HUD: Endowed XP, Flow Streak, Viral Hooks, 255 Seeds & Mystery Capsule -->
       <div class="psy-hud" id="psyHud">
         <div class="psy-xp-group">
           <span class="psy-lvl" id="psyLevel">LV1</span>
@@ -58,6 +67,7 @@
           <span class="psy-streak" id="psyStreak">x1</span>
         </div>
         <div class="psy-actions">
+          <button type="button" class="chip-btn" data-open-hooks title="12 Viral TikTok Hook Templates">🔥 Hooks</button>
           <button type="button" class="chip-btn" id="btnPsySeed" title="Cycle 255 Novelty Seeds">🎲 #001</button>
           <button type="button" class="chip-btn" id="btnPsyCapsule" title="Mystery Capsule & Quests">🎁 1</button>
         </div>
@@ -78,7 +88,7 @@
               <div class="topbar-actions">
                 <button type="button" class="chip-btn" id="btnFeedDanmaku" title="Toggle Floating Comments">DM ON</button>
                 <button type="button" class="chip-btn" id="btnFeedMute" title="Toggle Audio">🔊</button>
-                <button type="button" class="chip-btn" id="btnOpenSkillsTop" title="12 GitHub Skills">12★</button>
+                <button type="button" class="chip-btn" id="btnOpenSkillsTop" title="16 GitHub Skills">16★</button>
               </div>
             </div>
 
@@ -139,6 +149,7 @@
             <div class="topbar-actions">
               <button type="button" class="chip-btn primary-teal" id="btnCutoutChangeImg" title="Clear previous work and pick a new photo">📷 Change</button>
               <button type="button" class="chip-btn" id="btnCutoutAddImg" title="Add another photo layer">+ Layer</button>
+              <button type="button" class="chip-btn" data-safezone-toggle aria-pressed="false" title="Toggle TikTok UI Safe-Zone HUD">📐 Safe</button>
               <button type="button" class="chip-btn danger" id="btnCutoutClearAll" title="Clear all layers and edits">🗑 Clear</button>
             </div>
           </div>
@@ -146,6 +157,11 @@
           <div class="studio-stage-wrap">
             <div class="stage-canvas-frame" id="cutoutFrame">
               <canvas id="cutoutCanvas"></canvas>
+              <div class="tiktok-safezone-overlay" id="cutoutSafeZone" aria-hidden="true">
+                <div class="sz-top"><span>Following | For You</span></div>
+                <div class="sz-rail"><i></i><i></i><i></i><i></i></div>
+                <div class="sz-bottom"><span>Caption &amp; Sound Zone</span></div>
+              </div>
               <div class="stage-hint-pill" id="cutoutHint">Drag layer · Tap Wand to remove BG</div>
             </div>
           </div>
@@ -153,7 +169,7 @@
           <div class="cutout-dock">
             <div class="dock-tabs" id="cutoutDockTabs">
               <button type="button" class="dock-tab active" data-ctab="matte">Matte</button>
-              <button type="button" class="dock-tab" data-ctab="sticker">Sticker & BG</button>
+              <button type="button" class="dock-tab" data-ctab="sticker">Sticker &amp; BG</button>
               <button type="button" class="dock-tab" data-ctab="layers">Layers</button>
               <button type="button" class="dock-tab" data-ctab="stickers">Packs</button>
               <button type="button" class="dock-tab" data-ctab="export">Publish</button>
@@ -168,6 +184,11 @@
           <div class="tl-preview-wrap">
             <div class="tl-canvas-frame">
               <canvas id="timelineCanvas"></canvas>
+              <div class="tiktok-safezone-overlay" id="tlSafeZone" aria-hidden="true">
+                <div class="sz-top"><span>Following | For You</span></div>
+                <div class="sz-rail"><i></i><i></i><i></i><i></i></div>
+                <div class="sz-bottom"><span>Caption &amp; Sound Zone</span></div>
+              </div>
             </div>
           </div>
 
@@ -176,10 +197,14 @@
               <div class="topbar-actions">
                 <button type="button" class="chip-btn primary" id="btnTlPlay">▶ Play</button>
                 <button type="button" class="chip-btn" id="btnTlSpeed">1.0x</button>
-                <button type="button" class="chip-btn" id="btnTlReset" title="Clear FX and Motion">↺ Clear</button>
+                <button type="button" class="chip-btn" data-safezone-toggle aria-pressed="false" title="TikTok Safe-Zone HUD">📐</button>
+                <button type="button" class="chip-btn" id="btnTlReset" title="Clear FX and Motion">↺</button>
               </div>
               <div class="tl-timecode" id="tlTimecode">00.0 / 10.0s</div>
-              <button type="button" class="chip-btn teal primary-teal" id="btnTlRecord">● WebM</button>
+              <div class="topbar-actions">
+                <button type="button" class="chip-btn teal primary-teal" id="btnTlRecord">● Export</button>
+                <button type="button" class="chip-btn primary" id="btnTlShareTikTok" title="Share directly to TikTok with copied caption">📤</button>
+              </div>
             </div>
 
             <div class="tl-tracks" id="tlTracks">
@@ -205,7 +230,7 @@
               <button type="button" class="dock-tab active" data-tltab="fx">FX Shaders</button>
               <button type="button" class="dock-tab" data-tltab="motion">Motion</button>
               <button type="button" class="dock-tab" data-tltab="captions">Karaoke</button>
-              <button type="button" class="dock-tab" data-tltab="audio">Beat & SFX</button>
+              <button type="button" class="dock-tab" data-tltab="audio">Beat &amp; SFX</button>
             </div>
 
             <div class="dock-body" id="tlDockBody"></div>
@@ -231,12 +256,12 @@
           </div>
         </section>
 
-        <!-- VIEW 5: GOOGLE AI STUDIO CO-PILOT -->
-        <section class="view-panel" id="view-ai" aria-label="Google AI Studio Gemini Co-Pilot">
+        <!-- VIEW 5: GOOGLE MULTI-MODEL AI STUDIO -->
+        <section class="view-panel" id="view-ai" aria-label="Google Multi-Model AI Studio Co-Pilot">
           <div class="studio-topbar">
             <div class="topbar-title">
               <span>✦</span>
-              <span>Google AI Studio</span>
+              <span>Google AI Hub</span>
             </div>
             <span class="ai-status-tag" id="aiModeBadge">Offline Creative Engine</span>
           </div>
@@ -244,37 +269,69 @@
           <div class="ai-scroll">
             <div class="studio-card">
               <div class="studio-card-head">
-                <h3>Gemini 2.5 Flash Connection</h3>
-                <button type="button" class="chip-btn" id="btnAiClearKey">Clear</button>
+                <h3>Google Models &amp; Subscription</h3>
+                <div class="topbar-actions">
+                  <button type="button" class="chip-btn primary-teal" id="btnAiProbeModels">Probe</button>
+                  <button type="button" class="chip-btn" id="btnAiClearKey">Clear</button>
+                </div>
               </div>
-              <p class="desc">Optional API key stored locally on your device. Works 100% offline with our smart local generator when empty.</p>
+              <p class="desc">Auto-cascades Gemini 4 Carbon → Neon → Helium → 3.8 Flash → 3.5 Lite, Nano Banana 3 RGBA &amp; Gemini 3.8 Flash TTS. Key stays local on your device.</p>
               <div class="row-gap">
                 <input type="password" class="text-input" id="aiApiKeyInput" placeholder="AIza... (optional Gemini API key)" />
                 <button type="button" class="chip-btn primary" id="btnAiSaveKey" style="flex:0 0 auto;height:36px;">Save</button>
+              </div>
+              <div class="model-pill-wrap" id="aiUnlockedModels"></div>
+              <div class="sub-launcher-row">
+                <button type="button" class="chip-btn" data-sub-launch="aistudio">↗ AI Studio</button>
+                <button type="button" class="chip-btn" data-sub-launch="gemini_app">↗ Gemini App</button>
+                <button type="button" class="chip-btn" data-sub-launch="flow">↗ Google Flow</button>
               </div>
             </div>
 
             <div class="studio-card">
               <div class="studio-card-head">
-                <h3>Skill A · Viral Hook & Caption Director</h3>
+                <h3>Skill A · Viral Hook &amp; Hashtag Architect</h3>
               </div>
-              <p class="desc">Generate 3 timed karaoke scenes + hashtags, then push straight into your multi-track Timeline.</p>
+              <select class="select-input" id="aiTextModelSelect" aria-label="Reasoning Model"></select>
               <input type="text" class="text-input" id="aiTopicInput" value="neon street skating cutout edit" placeholder="Enter your video topic..." />
               <div class="row-gap">
                 <button type="button" class="btn-block btn-coral" id="btnAiGenScript">Generate 3-Scene Script</button>
-                <button type="button" class="btn-block btn-surface" id="btnAiSpeakScript" style="flex:0 0 88px;">🔊 Read</button>
+                <button type="button" class="btn-block btn-surface" id="btnAiCopyCaption" style="flex:0 0 88px;" disabled>Copy #</button>
               </div>
-              <div class="ai-output-box" id="aiScriptOutput">Tap "Generate 3-Scene Script" to build a punchy viral hook and beat-timed captions.</div>
+              <div class="ai-output-box" id="aiScriptOutput">Tap "Generate 3-Scene Script" to build a punchy viral hook, Hook Score, and beat-timed captions.</div>
               <button type="button" class="btn-block btn-teal" id="btnAiApplyCaptions" disabled>Apply Captions to Timeline</button>
             </div>
 
             <div class="studio-card">
               <div class="studio-card-head">
-                <h3>Skill B · Prompt-to-CutOut Sticker</h3>
+                <h3>Skill B · Gemini 3.8 Flash TTS Voiceover</h3>
               </div>
-              <p class="desc">Create a crisp transparent vector sticker from any idea and drop it straight onto your CutOut stage.</p>
+              <p class="desc">Studio-grade RIFF .WAV speech in 130 languages — auto-mixed into Timeline video exports. Falls back to device TTS offline.</p>
+              <div class="row-gap">
+                <select class="select-input" id="aiTtsModeSelect" aria-label="Voiceover Mode">
+                  <option value="duo">2-Speaker Hook Duo (Kore + Puck)</option>
+                  <option value="solo">Solo Hype Narrator (Kore)</option>
+                </select>
+              </div>
+              <div class="row-gap">
+                <button type="button" class="btn-block btn-coral" id="btnAiSpeakScript">🔊 Generate &amp; Play VO</button>
+                <button type="button" class="btn-block btn-surface" id="btnAiDownloadWav" style="flex:0 0 84px;" disabled>⬇ .WAV</button>
+              </div>
+              <div class="mini-note" id="aiTtsStatus">Ready — uses script or active Timeline captions.</div>
+            </div>
+
+            <div class="studio-card">
+              <div class="studio-card-head">
+                <h3>Skill C · Nano Banana 3 Alpha Sticker</h3>
+              </div>
+              <select class="select-input" id="aiImageModelSelect" aria-label="Image Model"></select>
               <input type="text" class="text-input" id="aiStickerPrompt" value="cyber samurai cat" placeholder="e.g., flaming skateboard, golden crown..." />
+              <label class="inline-check">
+                <input type="checkbox" id="aiStickerUseLayer" />
+                <span>Restyle active CutOut layer as reference image</span>
+              </label>
               <div class="ai-sticker-preview" id="aiStickerPreview"><span class="mini-note">Preview</span></div>
+              <div class="mini-note" id="aiStickerStatus" style="text-align:center;">Native RGBA transparency when API key active</div>
               <div class="row-gap">
                 <button type="button" class="btn-block btn-coral" id="btnAiGenSticker">Generate Sticker</button>
                 <button type="button" class="btn-block btn-teal" id="btnAiDropSticker" disabled>Drop on CutOut</button>
@@ -283,8 +340,23 @@
 
             <div class="studio-card">
               <div class="studio-card-head">
-                <h3>Skill Explorer & APK Info</h3>
-                <button type="button" class="chip-btn" id="btnAiSkillsModal">Open 12 Skills</button>
+                <h3>Skill D · Vision Critic &amp; Omni/Lyria Prompts</h3>
+              </div>
+              <p class="desc">Scores your live frame (0–100) for scroll-stop contrast &amp; TikTok safe zones, plus builds Gemini Omni 1.2 Flash &amp; Lyria 4 prompts.</p>
+              <div class="row-gap">
+                <button type="button" class="btn-block btn-teal" id="btnAiRunCritic">Analyze Live Frame</button>
+                <button type="button" class="btn-block btn-surface" id="btnAiCopyStoryboard" style="flex:0 0 88px;" disabled>Copy</button>
+              </div>
+              <div class="ai-output-box" id="aiCriticOutput">Tap "Analyze Live Frame" to inspect contrast, safe-zones &amp; Flow prompts.</div>
+            </div>
+
+            <div class="studio-card">
+              <div class="studio-card-head">
+                <h3>Skills Explorer &amp; Distribution</h3>
+                <div class="topbar-actions">
+                  <button type="button" class="chip-btn primary-teal" data-open-qr>📲 QR</button>
+                  <button type="button" class="chip-btn" id="btnAiSkillsModal">16 Skills</button>
+                </div>
               </div>
               <p class="desc" id="aiDeviceInfo">Runtime check pending...</p>
             </div>
@@ -312,7 +384,7 @@
         </button>
         <button type="button" class="nav-btn" data-view="ai">
           <span class="nav-ico">✦</span>
-          <span>AI Studio</span>
+          <span>AI Hub</span>
         </button>
       </nav>
 
@@ -331,11 +403,11 @@
         </div>
       </div>
 
-      <!-- 12 GitHub Skills Modal Sheet -->
-      <div class="sheet-backdrop" id="skillsSheet" role="dialog" aria-label="12 GitHub-Inspired Working Skills">
+      <!-- 16 GitHub Skills Modal Sheet -->
+      <div class="sheet-backdrop" id="skillsSheet" role="dialog" aria-label="16 GitHub-Inspired Working Skills">
         <div class="sheet-panel">
           <div class="sheet-head">
-            <span>12 GitHub-Inspired Skills (v12.0)</span>
+            <span>16 GitHub-Inspired Skills (v257.0)</span>
             <button type="button" class="chip-btn" data-close-sheet="skillsSheet">Close</button>
           </div>
           <div class="sheet-body" id="skillsSheetBody"></div>
@@ -353,14 +425,38 @@
         </div>
       </div>
 
+      <!-- 12 Viral TikTok Hooks & Templates Sheet -->
+      <div class="sheet-backdrop" id="hooksSheet" role="dialog" aria-label="12 Viral TikTok Hook Templates">
+        <div class="sheet-panel">
+          <div class="sheet-head">
+            <span>🔥 Viral Hook Vault (12 Templates)</span>
+            <button type="button" class="chip-btn" data-close-sheet="hooksSheet">Close</button>
+          </div>
+          <div class="sheet-body" id="hooksSheetBody"></div>
+        </div>
+      </div>
+
+      <!-- Install PWA, Direct APK Download & Scannable QR Sheet -->
+      <div class="sheet-backdrop" id="installQrSheet" role="dialog" aria-label="Install PWA and Download APK QR">
+        <div class="sheet-panel">
+          <div class="sheet-head">
+            <span>📲 Install App &amp; APK QR (v257.0)</span>
+            <button type="button" class="chip-btn" data-close-sheet="installQrSheet">Close</button>
+          </div>
+          <div class="sheet-body" id="installQrSheetBody"></div>
+        </div>
+      </div>
+
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </section>
   </main>
 
   <script src="js/state.js"></script>
   <script src="js/novelty_seeds_255.js"></script>
+  <script src="js/qr_share.js"></script>
   <script src="js/audio_beat.js"></script>
   <script src="js/psychology.js"></script>
+  <script src="js/tiktok_growth.js"></script>
   <script src="js/cutout.js"></script>
   <script src="js/timeline_fx.js"></script>
   <script src="js/feed.js"></script>

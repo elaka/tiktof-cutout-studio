@@ -1,7 +1,7 @@
 {
   "name": "TikTof × CutOut AI Studio",
-  "description": "Mobile-first 9:16 vertical short-video creator, alpha-matting cutout sticker studio, multi-track FX timeline, WebAudio beat synth, Beat-Cut Slicer rhythm game, and Google AI Studio Gemini Co-Pilot with 12 GitHub-inspired working skills.",
+  "description": "Installable PWA & signed Android APK: 9:16 vertical short-video creator, alpha-matting cutout sticker studio, 12 viral hook templates, Safe-Zone HUD, direct TikTok share, Beat-Cut Slicer rhythm game, and Google Multi-Model AI Hub (Gemini 4, Nano Banana 3, 3.8 Flash TTS) with 16 GitHub-inspired working skills.",
   "requestFramePermissions": [],
-  "version": "256.0.0",
-  "iterationCount": 256
+  "version": "257.0.0",
+  "iterationCount": 257
 }

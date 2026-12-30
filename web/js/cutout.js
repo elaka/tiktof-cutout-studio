@@ -958,9 +958,17 @@
       `;
       body.appendChild(expRow);
 
+      const shareRow = document.createElement("div");
+      shareRow.className = "row-gap";
+      shareRow.innerHTML = `
+        <button type="button" class="btn-block btn-teal" id="btnShareCutoutTikTok">📤 Share to TikTok</button>
+        <button type="button" class="btn-block btn-surface" id="btnCutoutOpenHooks">🔥 Viral Hooks</button>
+      `;
+      body.appendChild(shareRow);
+
       const sendTl = document.createElement("button");
       sendTl.type = "button";
-      sendTl.className = "btn-block btn-teal";
+      sendTl.className = "btn-block btn-surface";
       sendTl.textContent = "Edit in Timeline & FX →";
       sendTl.addEventListener("click", () => window.StudioNav.go("timeline"));
       body.appendChild(sendTl);
@@ -970,6 +978,20 @@
         composeStageTo(out.getContext("2d"), out.width, out.height, bgTime, { transparentOnly: S.cutoutBackdrop === "transparent", showSelectionBox: false });
         window.StudioIO.downloadDataUrl(out.toDataURL("image/png"), "cutout-sticker-" + Date.now() + ".png", "image/png");
         S.toast("Exported CutOut PNG");
+      });
+      body.querySelector("#btnShareCutoutTikTok").addEventListener("click", () => {
+        const out = makeCanvas(STAGE_W * 2, STAGE_H * 2);
+        composeStageTo(out.getContext("2d"), out.width, out.height, bgTime, { transparentOnly: S.cutoutBackdrop === "transparent", showSelectionBox: false });
+        const dataUrl = out.toDataURL("image/png");
+        const cap = capInput.value.trim() || S.viralPostCaption;
+        if (window.TikTokGrowth) {
+          window.TikTokGrowth.shareMediaToTikTok({ dataUrl, fileName: "tiktof-cutout-" + Date.now() + ".png", mimeType: "image/png", caption: cap });
+        } else {
+          window.StudioIO.downloadDataUrl(dataUrl, "tiktof-cutout-" + Date.now() + ".png", "image/png");
+        }
+      });
+      body.querySelector("#btnCutoutOpenHooks").addEventListener("click", () => {
+        if (window.TikTokGrowth) window.TikTokGrowth.openHooksSheet();
       });
       body.querySelector("#btnPublishFeed").addEventListener("click", () => {
         publishCurrentToFeed(capInput.value.trim() || "New CutOut Remix");

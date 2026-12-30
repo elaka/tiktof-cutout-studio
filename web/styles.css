@@ -1841,3 +1841,203 @@ input[type="range"]::-webkit-slider-thumb {
   background: var(--teal);
 }
 
+/* =========================
+   v257.0 TikTok Growth, Safe-Zone HUD, Multi-Model AI & QR Modal
+   ========================= */
+.dl-link-qr {
+  background: var(--teal-soft);
+  border: 1px solid rgba(20, 217, 181, 0.45);
+  color: var(--teal);
+}
+
+.tiktok-safezone-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  display: none;
+  border: 1px dashed rgba(20, 217, 181, 0.72);
+}
+
+.tiktok-safezone-overlay.visible {
+  display: block;
+}
+
+.sz-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 13%;
+  background: rgba(255, 90, 54, 0.14);
+  border-bottom: 1px dashed rgba(255, 90, 54, 0.65);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.sz-rail {
+  position: absolute;
+  right: 0;
+  top: 34%;
+  bottom: 20%;
+  width: 19%;
+  background: rgba(255, 90, 54, 0.14);
+  border-left: 1px dashed rgba(255, 90, 54, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  padding: 6px 0;
+}
+
+.sz-rail i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.6);
+  display: block;
+}
+
+.sz-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20%;
+  background: rgba(255, 90, 54, 0.16);
+  border-top: 1px dashed rgba(255, 90, 54, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 10px;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.model-pill-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.model-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.model-pill.live {
+  background: var(--teal-soft);
+  border-color: rgba(20, 217, 181, 0.45);
+  color: var(--teal);
+}
+
+.sub-launcher-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.inline-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.inline-check input[type="checkbox"] {
+  accent-color: var(--teal);
+  width: 15px;
+  height: 15px;
+}
+
+.hook-active-cap {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hook-cap-text {
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.hook-tags-line {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--amber);
+}
+
+.qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.qr-svg-box {
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  line-height: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-svg-box svg {
+  display: block;
+  width: 212px;
+  height: 212px;
+}
+
+.qr-url-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--teal);
+  word-break: break-all;
+}
+
+.qr-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.qr-link-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  text-align: center;
+}
+
+.chip-btn.active {
+  background: var(--coral-soft);
+  border-color: var(--coral);
+  color: var(--text);
+}
+
+

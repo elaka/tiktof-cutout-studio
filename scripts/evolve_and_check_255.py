@@ -13,7 +13,7 @@ FX = ["clean", "glitch", "vhs", "halftone", "warm", "noir", "pixelate", "thermal
 BACKDROPS = ["sunset", "tokyo", "paper", "coral", "noir", "transparent"]
 STROKES = ["#FFFFFF", "#FF5A36", "#14D9B5", "#F5B942", "#0B0D10"]
 MOTIONS = ["bounce", "zoom", "float", "spin", "shake", "none"]
-CAP_STYLES = ["impact", "boxed", "outline", "typewriter"]
+CAP_STYLES = ["impact", "boxed", "outline", "typewriter", "hormozi", "neon_glow", "split_pill"]
 ADJ = ["Neon", "Velvet", "Solar", "Cyber", "Tape", "Hyper", "Turbo", "Chrome", "Prism", "Shadow", "Retro", "Pulse", "Drift", "Glitch", "Lucid"]
 NOUN = ["Cut", "Pop", "Drop", "Bounce", "Wave", "Loop", "Mash", "Flip", "Snap", "Burst", "Echo", "Zoom", "Beat", "Run", "Spark", "Nova", "Rush"]
 

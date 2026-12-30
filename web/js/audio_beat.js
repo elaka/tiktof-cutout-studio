@@ -26,6 +26,9 @@
   let kaossY = 0.25;
   let unlocked = false;
   let wasPlayingBeforeHide = false;
+  let voiceBuffer = null;
+  let voiceSource = null;
+  let voiceGain = null;
 
   function cutoffFromX(x) { return 240 * Math.pow(14000 / 240, Math.max(0, Math.min(1, x))); }
   function qFromY(y) { return 0.7 + (1 - Math.max(0, Math.min(1, y))) * 10.0; }
@@ -47,6 +50,10 @@
 
       masterGain = ac.createGain();
       masterGain.gain.value = S.muted ? 0 : 0.78;
+
+      voiceGain = ac.createGain();
+      voiceGain.gain.value = 1.05;
+      voiceGain.connect(compressor);
 
       filterNode.connect(compressor);
       compressor.connect(masterGain);
@@ -441,6 +448,45 @@
   }
   requestAnimationFrame(decayLoop);
 
+  function stopVoiceover() {
+    try {
+      if (voiceSource) {
+        voiceSource.stop();
+        voiceSource.disconnect();
+        voiceSource = null;
+      }
+    } catch (e) {}
+  }
+
+  function playLoadedVoiceover() {
+    if (!voiceBuffer) return false;
+    const ctx = ensureAudio();
+    if (!ctx || !voiceGain) return false;
+    stopVoiceover();
+    try {
+      voiceSource = ctx.createBufferSource();
+      voiceSource.buffer = voiceBuffer;
+      voiceSource.connect(voiceGain);
+      voiceSource.start(0);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function loadAndPlayVoiceoverWav(arrayBuffer, autoPlay) {
+    const ctx = ensureAudio();
+    if (!ctx) return false;
+    try {
+      voiceBuffer = await ctx.decodeAudioData(arrayBuffer);
+      if (autoPlay) playLoadedVoiceover();
+      return true;
+    } catch (e) {
+      console.warn("Voiceover decode error:", e);
+      return false;
+    }
+  }
+
   window.BeatAudio = {
     startBeat,
     stopBeat,
@@ -454,6 +500,10 @@
     playSnip,
     playJackpotFanfare,
     renderAudioDock,
+    loadAndPlayVoiceoverWav,
+    playLoadedVoiceover,
+    stopVoiceover,
+    hasVoiceover: () => Boolean(voiceBuffer),
     getBpm: () => (PRESETS[S.beatPreset] || PRESETS.phonk).bpm,
     getPresetKeys: () => Object.keys(PRESETS),
     getRecordAudioTrack: () => {

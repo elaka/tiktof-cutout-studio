@@ -197,8 +197,15 @@
     if (isAndroid && typeof window.AndroidBridge.getAppInfo === "function") {
       infoEl.textContent = "Native Android App · " + window.AndroidBridge.getAppInfo();
     } else {
-      infoEl.textContent = "Running in Web / Google AI Studio mode · Signed Android APK ready for download above (package com.kais.tiktofcutout, v12.0.0).";
+      infoEl.textContent = "Running in Web / PWA / Google AI Studio mode · Signed Android APK v257.0.0 ready via QR or GitHub (com.kais.tiktofcutout).";
     }
+  }
+
+  // Register Service Worker only on HTTP/HTTPS (never inside file:// Android WebView)
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
   }
 
   populateDesktopQuickList();
