@@ -1,0 +1,81 @@
+{
+  "repo": {
+    "timestamp": 1798667441260,
+    "version": 20002,
+    "name": "TikTof \u00d7 CutOut AI Studio Repo",
+    "icon": "repo-icon.png",
+    "address": "https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/fdroid/repo",
+    "description": "Official auto-updating F-Droid / Neo Store / Droid-ify repository for TikTof \u00d7 CutOut AI Studio signed Android APKs.",
+    "mirrors": [
+      "https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@main/fdroid/repo"
+    ]
+  },
+  "requests": {
+    "install": [],
+    "uninstall": []
+  },
+  "apps": [
+    {
+      "categories": [
+        "Multimedia",
+        "Graphics"
+      ],
+      "suggestedVersionName": "258.0.0",
+      "suggestedVersionCode": "259",
+      "description": "TikTof \u00d7 CutOut AI Studio is an ultra-lightweight (~142 KB), offline-first TikTok creator studio combining on-device MediaPipe Neural AI matting, 468-point Face AR, DSP spectral-flux beat-drop velocity editing, WebCodecs HD H.264 MP4 export, direct TikTok sharing, and an optional Google Multi-Model AI Director.\n\nKEY FEATURES\n* On-Device Neural AI CutOut & 468-Point Face AR: MediaPipe TFLite soft-alpha subject matting, live AR camera with 52 blendshape viral triggers (jaw-open beat drops), plus Magic Wand, Chroma Key, Brush/Restore, and vinyl die-cut borders.\n* DSP Spectral-Flux Beat-Drop & CapCut Velocity Engine: Drop any MP3/WAV/M4A track (or Lyria 4 AI beat) to detect BPM and beat drops, plot live waveforms, and trigger 2.35x -> 0.32x velocity curves with flash punches.\n* 12 Viral Hook Templates & 7 Kinetic Caption Styles: Hormozi Pop, Neon Glow, TikTok Pill, Boxed, Impact, Outline & Typewriter with non-exported TikTok Safe-Zone HUD and BPM bar snapping.\n* Hardware 720p H.264 MP4 Export & Direct TikTok Share: Native Android Share Intent targeting TikTok with auto-copied captions & hashtags.\n* Optional Google AI Multi-Model Hub: Auto-cascades Gemini 4 Carbon/Neon/Helium/3.8 Flash/3.5 Lite, Nano Banana 3 native RGBA stickers, Gemini 3.8 Flash TTS WAV voiceover, Lyria 4 music, Gemini Transcribe 1 captions, and Gemini Omni 1.2 Flash 9:16 B-roll.\n* Auto-Updating Distribution: Supports Obtainium, F-Droid / Neo Store / Droid-ify static repo, and silent in-app update checks.",
+      "issueTracker": "https://github.com/elaka/tiktof-cutout-studio/issues",
+      "license": "MIT",
+      "name": "TikTof \u00d7 CutOut AI Studio",
+      "sourceCode": "https://github.com/elaka/tiktof-cutout-studio",
+      "summary": "Neural AR cutouts, beat-drop velocity edits, Hormozi captions & HD MP4 for TikTok",
+      "webSite": "https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/index.html",
+      "added": 1798667441260,
+      "icon": "com.kais.tiktofcutout.259.png",
+      "packageName": "com.kais.tiktofcutout",
+      "lastUpdated": 1798667441260,
+      "localized": {
+        "en-US": {
+          "name": "TikTof \u00d7 CutOut AI Studio",
+          "summary": "Neural AR cutouts, beat-drop velocity edits, Hormozi captions & HD MP4 for TikTok",
+          "description": "TikTof \u00d7 CutOut AI Studio is an ultra-lightweight (~142 KB), offline-first TikTok creator studio combining on-device MediaPipe Neural AI matting, 468-point Face AR, DSP spectral-flux beat-drop velocity editing, WebCodecs HD H.264 MP4 export, direct TikTok sharing, and an optional Google Multi-Model AI Director.\n\nKEY FEATURES\n* On-Device Neural AI CutOut & 468-Point Face AR: MediaPipe TFLite soft-alpha subject matting, live AR camera with 52 blendshape viral triggers (jaw-open beat drops), plus Magic Wand, Chroma Key, Brush/Restore, and vinyl die-cut borders.\n* DSP Spectral-Flux Beat-Drop & CapCut Velocity Engine: Drop any MP3/WAV/M4A track (or Lyria 4 AI beat) to detect BPM and beat drops, plot live waveforms, and trigger 2.35x -> 0.32x velocity curves with flash punches.\n* 12 Viral Hook Templates & 7 Kinetic Caption Styles: Hormozi Pop, Neon Glow, TikTok Pill, Boxed, Impact, Outline & Typewriter with non-exported TikTok Safe-Zone HUD and BPM bar snapping.\n* Hardware 720p H.264 MP4 Export & Direct TikTok Share: Native Android Share Intent targeting TikTok with auto-copied captions & hashtags.\n* Optional Google AI Multi-Model Hub: Auto-cascades Gemini 4 Carbon/Neon/Helium/3.8 Flash/3.5 Lite, Nano Banana 3 native RGBA stickers, Gemini 3.8 Flash TTS WAV voiceover, Lyria 4 music, Gemini Transcribe 1 captions, and Gemini Omni 1.2 Flash 9:16 B-roll.\n* Auto-Updating Distribution: Supports Obtainium, F-Droid / Neo Store / Droid-ify static repo, and silent in-app update checks."
+        }
+      }
+    }
+  ],
+  "packages": {
+    "com.kais.tiktofcutout": [
+      {
+        "added": 1798667441260,
+        "apkName": "com.kais.tiktofcutout_259.apk",
+        "hash": "4dde431a3223aa7bb083ff461bec747fbdb285abb237977509f3e53661476500",
+        "hashType": "sha256",
+        "minSdkVersion": 26,
+        "targetSdkVersion": 35,
+        "packageName": "com.kais.tiktofcutout",
+        "sig": "f62c77db2367b1c6d183687d756e9991",
+        "signer": "2e6f10ce4544272a700b5f0826ad6ebb38ec2959c438a941c89ff39eb98dd4b1",
+        "size": 145836,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.VIBRATE",
+            null
+          ],
+          [
+            "android.permission.CAMERA",
+            null
+          ],
+          [
+            "android.permission.RECORD_AUDIO",
+            null
+          ]
+        ],
+        "versionCode": 259,
+        "versionName": "258.0.0"
+      }
+    ]
+  }
+}

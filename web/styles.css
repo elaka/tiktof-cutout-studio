@@ -2049,4 +2049,17 @@ input[type="range"]::-webkit-slider-thumb {
   pointer-events: none;
 }
 
+.update-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #101d1b;
+  border-bottom: 1px solid rgba(20, 217, 181, 0.45);
+  font-size: 11px;
+  color: var(--teal);
+  z-index: 45;
+}
+
 

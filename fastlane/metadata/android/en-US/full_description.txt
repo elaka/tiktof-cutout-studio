@@ -1,0 +1,9 @@
+TikTof × CutOut AI Studio is an ultra-lightweight (~142 KB), offline-first TikTok creator studio combining on-device MediaPipe Neural AI matting, 468-point Face AR, DSP spectral-flux beat-drop velocity editing, WebCodecs HD H.264 MP4 export, direct TikTok sharing, and an optional Google Multi-Model AI Director.
+
+KEY FEATURES
+* On-Device Neural AI CutOut & 468-Point Face AR: MediaPipe TFLite soft-alpha subject matting, live AR camera with 52 blendshape viral triggers (jaw-open beat drops), plus Magic Wand, Chroma Key, Brush/Restore, and vinyl die-cut borders.
+* DSP Spectral-Flux Beat-Drop & CapCut Velocity Engine: Drop any MP3/WAV/M4A track (or Lyria 4 AI beat) to detect BPM and beat drops, plot live waveforms, and trigger 2.35x -> 0.32x velocity curves with flash punches.
+* 12 Viral Hook Templates & 7 Kinetic Caption Styles: Hormozi Pop, Neon Glow, TikTok Pill, Boxed, Impact, Outline & Typewriter with non-exported TikTok Safe-Zone HUD and BPM bar snapping.
+* Hardware 720p H.264 MP4 Export & Direct TikTok Share: Native Android Share Intent targeting TikTok with auto-copied captions & hashtags.
+* Optional Google AI Multi-Model Hub: Auto-cascades Gemini 4 Carbon/Neon/Helium/3.8 Flash/3.5 Lite, Nano Banana 3 native RGBA stickers, Gemini 3.8 Flash TTS WAV voiceover, Lyria 4 music, Gemini Transcribe 1 captions, and Gemini Omni 1.2 Flash 9:16 B-roll.
+* Auto-Updating Distribution: Supports Obtainium, F-Droid / Neo Store / Droid-ify static repo, and silent in-app update checks.

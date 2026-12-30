@@ -1,0 +1,5 @@
+- Added on-device MediaPipe Neural AI CutOut and 468-point Face AR with 52 blendshape viral triggers
+- Added DSP Spectral-Flux Beat-Drop Detector and CapCut-style 2.35x->0.32x Velocity Curve engine
+- Added WebCodecs 720x1280 H.264 MP4 renderer powered by mp4-muxer
+- Added Autonomous 5-Stage Google AI Director (Gemini 4, Nano Banana 3, 3.8 TTS, Lyria 4, Transcribe 1, Omni 1.2)
+- Added silent in-app Auto-Updater, Obtainium deep-link, F-Droid static repo, and TikTok WebView breakout funnel

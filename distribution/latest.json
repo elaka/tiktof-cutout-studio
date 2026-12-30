@@ -1,0 +1,18 @@
+{
+  "packageName": "com.kais.tiktofcutout",
+  "versionCode": 259,
+  "versionName": "258.0.0",
+  "tag": "v258.0",
+  "sha256": "4dde431a3223aa7bb083ff461bec747fbdb285abb237977509f3e53661476500",
+  "sizeBytes": 145836,
+  "signingCertSha256": "2e6f10ce4544272a700b5f0826ad6ebb38ec2959c438a941c89ff39eb98dd4b1",
+  "apkCdnUrl": "https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@main/TikTof-CutOut-Studio.apk",
+  "apkRawUrl": "https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/TikTof-CutOut-Studio.apk",
+  "zipCdnUrl": "https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@main/dist/google-ai-studio-bundle.zip",
+  "liveWebUrl": "https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/web/index.html",
+  "liveHubUrl": "https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/index.html",
+  "obtainiumRedirectUrl": "https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522com.kais.tiktofcutout%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fraw.githubusercontent.com%252Felaka%252Ftiktof-cutout-studio%252Fmain%252Ffdroid%252Frepo%2522%252C%2522author%2522%253A%2522elaka%2522%252C%2522name%2522%253A%2522TikTof%2520CutOut%2520AI%2520Studio%2522%252C%2522overrideSource%2522%253A%2522FDroidRepo%2522%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522appIdOrName%255C%2522%253A%255C%2522com.kais.tiktofcutout%255C%2522%252C%255C%2522filterVersionsByRegEx%255C%2522%253A%255C%2522%255C%2522%257D%2522%257D",
+  "fdroidRepoUrl": "https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/fdroid/repo",
+  "fdroidDeepLink": "fdroidrepos://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/fdroid/repo?fingerprint=2E6F10CE4544272A700B5F0826AD6EBB38EC2959C438A941C89FF39EB98DD4B1",
+  "releasedAt": "2026-12-30T21:50:41Z"
+}

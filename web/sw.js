@@ -23,6 +23,7 @@ const PRECACHE_ASSETS = [
   "./js/ai_studio.js",
   "./js/ai_director.js",
   "./js/arcade_export.js",
+  "./js/updater.js",
   "./js/main.js"
 ];
 

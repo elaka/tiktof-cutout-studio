@@ -3,97 +3,305 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TikTof × CutOut AI Studio v258.0 — Neural AR, DSP Velocity, HD MP4 &amp; Google AI Director</title>
-  <meta name="description" content="Download the signed Android APK (142 KB, Camera+Mic AR) or launch live in browser: on-device MediaPipe Neural AI Cutout & 468-pt Face AR, DSP Beat-Drop Velocity Edit, WebCodecs 720p H.264 MP4 Renderer, and Autonomous 5-Stage Google AI Director." />
+  <title>TikTof × CutOut AI Studio — Free 142 KB TikTok CutOut, AR &amp; Velocity APK</title>
+  <meta name="description" content="Download the signed Android APK (142 KB) with Obtainium & F-Droid auto-updates, or launch in browser: MediaPipe Neural AR, CapCut Velocity DSP, Hormozi captions, 720p H.264 MP4 & Gemini 4." />
   <meta name="theme-color" content="#0b0d10" />
+
+  <!-- OpenGraph & Twitter Cards for TikTok Bio, Discord, WhatsApp, Telegram & X -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TikTof × CutOut AI Studio — Free 142 KB Viral Editor APK" />
+  <meta property="og:description" content="MediaPipe Neural AR Cutouts, CapCut Velocity Beat-Drop DSP, Hormozi Captions, HD MP4 & Gemini 4. Direct APK + Obtainium + F-Droid." />
+  <meta property="og:image" content="https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@main/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TikTof × CutOut AI Studio — Free 142 KB Viral Editor APK" />
+  <meta name="twitter:description" content="Direct Signed APK · Obtainium Auto-Update · F-Droid Repo · Live Browser Studio." />
+  <meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@main/assets/og-card.png" />
+
   <link rel="icon" type="image/png" href="./web/icons/icon-192.png" />
   <style>
-    :root { --bg:#0b0d10; --surface:#14181f; --border:rgba(243,244,246,.12); --border-strong:rgba(243,244,246,.22); --text:#f3f4f6; --muted:#9ca3af; --coral:#ff5a36; --teal:#14d9b5; --amber:#f5b942; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    :root { --bg:#0b0d10; --surface:#14181f; --surface2:#1c222b; --border:rgba(243,244,246,.12); --border-strong:rgba(243,244,246,.22); --text:#f3f4f6; --muted:#9ca3af; --coral:#ff5a36; --teal:#14d9b5; --amber:#f5b942; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.5; }
-    .wrap { max-width:1040px; margin:0 auto; padding:28px 20px 64px; }
-    header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:24px; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+    .iab-banner { display:none; background:#1c120f; border-bottom:2px solid var(--coral); padding:14px 18px; position:sticky; top:0; z-index:99; }
+    .iab-banner.show { display:block; }
+    .iab-inner { max-width:1040px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .ref-banner { display:none; background:#0d1c19; border-bottom:1px solid rgba(20,217,181,.45); padding:10px 18px; text-align:center; font-size:13px; color:var(--teal); font-weight:700; }
+    .ref-banner.show { display:block; }
+    .wrap { max-width:1060px; margin:0 auto; padding:26px 20px 64px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:22px; border-bottom:1px solid var(--border); flex-wrap:wrap; }
     .brand { display:flex; align-items:center; gap:12px; }
     .brand img { width:44px; height:44px; border-radius:12px; }
     .brand-name { font-size:17px; font-weight:800; }
     .brand-sub { font-family:var(--mono); font-size:11px; color:var(--teal); }
-    .top-links { display:flex; gap:10px; flex-wrap:wrap; }
-    .pill-link { font-size:12px; font-weight:600; color:var(--text); text-decoration:none; padding:7px 12px; border-radius:999px; background:var(--surface); border:1px solid var(--border-strong); }
-    .hero { display:grid; grid-template-columns:1.25fr 0.75fr; gap:28px; align-items:center; padding:36px 0 32px; }
-    @media (max-width:820px){ .hero { grid-template-columns:1fr; } }
-    .kicker { display:inline-block; font-family:var(--mono); font-size:11px; font-weight:700; color:var(--amber); background:rgba(245,185,66,.12); border:1px solid rgba(245,185,66,.35); padding:4px 10px; border-radius:999px; margin-bottom:14px; }
-    h1 { margin:0 0 12px; font-size:clamp(30px,4.6vw,48px); line-height:1.08; letter-spacing:-0.03em; }
-    .lead { margin:0 0 22px; color:var(--muted); font-size:15px; max-width:560px; }
-    .cta-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; max-width:560px; }
-    @media (max-width:520px){ .cta-grid { grid-template-columns:1fr; } }
-    .btn { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 16px; border-radius:12px; font-weight:800; font-size:13px; text-decoration:none; border:1px solid transparent; }
+    .top-links { display:flex; gap:8px; flex-wrap:wrap; }
+    .pill { font-size:12px; font-weight:700; color:var(--text); text-decoration:none; padding:7px 12px; border-radius:999px; background:var(--surface); border:1px solid var(--border-strong); cursor:pointer; }
+    .pill.active { background:rgba(20,217,181,.16); border-color:var(--teal); color:var(--teal); }
+    .hero { display:grid; grid-template-columns:1.25fr 0.75fr; gap:26px; align-items:center; padding:30px 0 26px; }
+    @media (max-width:840px){ .hero { grid-template-columns:1fr; } }
+    .kicker { display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; font-weight:700; color:var(--amber); background:rgba(245,185,66,.12); border:1px solid rgba(245,185,66,.35); padding:4px 10px; border-radius:999px; margin-bottom:14px; }
+    h1 { margin:0 0 12px; font-size:clamp(28px,4.5vw,46px); line-height:1.08; letter-spacing:-0.03em; }
+    .lead { margin:0 0 20px; color:var(--muted); font-size:15px; max-width:560px; }
+    .cta-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; max-width:580px; }
+    @media (max-width:540px){ .cta-grid { grid-template-columns:1fr; } }
+    .btn { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 16px; border-radius:12px; font-weight:800; font-size:13px; text-decoration:none; border:1px solid transparent; cursor:pointer; }
     .btn-coral { background:var(--coral); color:#0b0d10; }
     .btn-teal { background:var(--teal); color:#0b0d10; }
     .btn-dark { background:var(--surface); color:var(--text); border-color:var(--border-strong); }
     .meta { font-family:var(--mono); font-size:11px; opacity:.85; }
-    .qr-panel { background:var(--surface); border:1px solid var(--border-strong); border-radius:18px; padding:20px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .badge-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:14px; }
+    .badge-row a img { height:44px; border-radius:8px; display:block; }
+    .qr-panel { background:var(--surface); border:1px solid var(--border-strong); border-radius:18px; padding:18px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:10px; }
+    .qr-tabs { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; }
     .qr-box { background:#fff; padding:10px; border-radius:12px; line-height:0; }
-    .qr-box svg { display:block; width:196px; height:196px; }
-    .sha-bar { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 14px; display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px; font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .qr-box svg { display:block; width:192px; height:192px; }
+    .sha-bar { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 14px; display:flex; flex-wrap:wrap; gap:12px; margin-bottom:26px; font-family:var(--mono); font-size:11px; color:var(--muted); }
     .sha-bar code { color:var(--teal); word-break:break-all; }
-    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:28px; }
-    @media (max-width:820px){ .grid { grid-template-columns:1fr; } }
+    .section-title { font-size:18px; font-weight:800; margin:0 0 12px; letter-spacing:-0.02em; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:26px; }
+    @media (max-width:840px){ .grid { grid-template-columns:1fr; } }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; }
-    .card h2 { margin:0 0 8px; font-size:15px; }
+    .card h3 { margin:0 0 8px; font-size:15px; }
     .card p { margin:0; font-size:13px; color:var(--muted); }
     .tag { font-family:var(--mono); font-size:10px; color:var(--coral); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; display:block; }
-    .cmd-box { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-family:var(--mono); font-size:12px; overflow-x:auto; }
+    .viral-box { background:var(--surface); border:1px solid rgba(20,217,181,.38); border-radius:16px; padding:20px; margin-bottom:26px; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .inp { flex:1; min-width:200px; background:var(--bg); border:1px solid var(--border-strong); color:var(--text); border-radius:10px; padding:10px 12px; font-size:13px; font-family:var(--mono); }
+    .shot-strip { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:26px; }
+    @media (max-width:720px){ .shot-strip { grid-template-columns:repeat(2,1fr); } }
+    .shot-strip img { width:100%; border-radius:12px; border:1px solid var(--border-strong); display:block; }
+    .cmd-box { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; font-family:var(--mono); font-size:12px; overflow-x:auto; color:var(--text); }
   </style>
 </head>
 <body>
+  <!-- Automatic TikTok / IG / FB In-App Browser Escape Bar -->
+  <div class="iab-banner" id="iabBanner" role="status">
+    <div class="iab-inner">
+      <div>
+        <strong style="color:var(--coral);display:block;font-size:14px;">⚠ Opened inside TikTok / In-App Browser</strong>
+        <span style="font-size:12px;color:var(--text);" id="iabHint">TikTok's built-in browser blocks .APK installs. Tap below to open in Chrome/Safari or tap <strong>⋯ → Open in Browser</strong>.</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-coral" id="btnIabEscape" href="#" style="padding:9px 14px;">↗ Open in Real Browser</a>
+        <button type="button" class="btn btn-dark" id="btnIabCopy" style="padding:9px 14px;">Copy Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Viral Creator Referral Social-Proof Banner (?ref=@handle) -->
+  <div class="ref-banner" id="refBanner"></div>
+
   <div class="wrap">
     <header>
       <div class="brand">
         <img src="./web/icons/icon-192.png" alt="TikTof CutOut Studio icon" />
         <div>
           <div class="brand-name">TikTof × CutOut AI Studio</div>
-          <div class="brand-sub">v258.0.0 · 20 GitHub-Engineered Skills · MediaPipe + WebCodecs + Gemini 4</div>
+          <div class="brand-sub" id="deviceRouteTag">Open-Source Distribution Engine · 142 KB Signed APK · Obtainium + F-Droid</div>
         </div>
       </div>
       <nav class="top-links">
-        <a class="pill-link" href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/v258.0/web/index.html">Open Web Studio</a>
-        <a class="pill-link" href="https://github.com/elaka/tiktof-cutout-studio/releases/tag/v258.0">Release v258.0</a>
-        <a class="pill-link" href="https://github.com/elaka/tiktof-cutout-studio">GitHub Repo</a>
+        <a class="pill" id="navLiveStudio" href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/web/index.html">Open Web Studio</a>
+        <a class="pill" href="https://github.com/elaka/tiktof-cutout-studio/releases/tag/v258.0">Release Notes</a>
+        <a class="pill" href="https://github.com/elaka/tiktof-cutout-studio">GitHub Repo</a>
       </nav>
     </header>
+
     <section class="hero">
       <div>
-        <span class="kicker">On-Device ML · WebCodecs H.264 MP4 · Full Google Model Suite</span>
-        <h1>Neural AR Cutouts, DSP Velocity Edits &amp; Autonomous AI Director.</h1>
-        <p class="lead">Runs MediaPipe TFLite neural segmentation &amp; 468-point Face AR live on device, detects real MP3/Lyria beat drops for CapCut-style velocity curves, encodes 720p H.264 MP4s with WebCodecs, and orchestrates Gemini 4, Nano Banana 3, 3.8 TTS, Lyria 4, Transcribe 1 &amp; Omni 1.2.</p>
+        <span class="kicker" id="osKicker">Direct APK · Obtainium Auto-Update · Signed F-Droid Repo</span>
+        <h1>Viral TikTok CutOuts, AR &amp; Beat-Drop Velocity in 142 KB.</h1>
+        <p class="lead">Zero subscriptions, zero watermarks, works offline. Install via 1-tap signed Android APK, Obtainium auto-updater, F-Droid / Neo Store repo, or launch immediately in your browser.</p>
+
         <div class="cta-grid">
-          <a class="btn btn-coral" href="https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v258.0/TikTof-CutOut-Studio.apk"><span>⬇ Download Android .APK</span><span class="meta">142 KB</span></a>
-          <a class="btn btn-teal" href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/v258.0/web/index.html"><span>▶ Launch Live Studio</span><span class="meta">Browser</span></a>
-          <a class="btn btn-dark" href="https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/TikTof-CutOut-Studio.apk"><span>↗ Raw GitHub APK Mirror</span><span class="meta">HTTPS</span></a>
-          <a class="btn btn-dark" href="https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v258.0/dist/google-ai-studio-bundle.zip"><span>⬇ AI Studio Bundle (.ZIP)</span><span class="meta">116 KB</span></a>
+          <a class="btn btn-coral" id="btnPrimaryApk" href="https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@main/TikTof-CutOut-Studio.apk">
+            <span>⬇ Download Signed .APK</span>
+            <span class="meta">142 KB</span>
+          </a>
+          <a class="btn btn-teal" id="btnLaunchStudio" href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/web/index.html">
+            <span>▶ Launch Live Studio</span>
+            <span class="meta">No Install</span>
+          </a>
+          <a class="btn btn-dark" id="btnFdroidAdd" href="fdroidrepos://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/fdroid/repo?fingerprint=2E6F10CE4544272A700B5F0826AD6EBB38EC2959C438A941C89FF39EB98DD4B1">
+            <span>📦 Add to F-Droid / Neo Store</span>
+            <span class="meta">Signed JAR</span>
+          </a>
+          <a class="btn btn-dark" href="https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@main/dist/google-ai-studio-bundle.zip">
+            <span>⬇ Google AI Studio .ZIP</span>
+            <span class="meta">118 KB</span>
+          </a>
+        </div>
+
+        <div class="badge-row">
+          <a id="btnObtainiumBadge" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522com.kais.tiktofcutout%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fraw.githubusercontent.com%252Felaka%252Ftiktof-cutout-studio%252Fmain%252Ffdroid%252Frepo%2522%252C%2522author%2522%253A%2522elaka%2522%252C%2522name%2522%253A%2522TikTof%2520CutOut%2520AI%2520Studio%2522%252C%2522overrideSource%2522%253A%2522FDroidRepo%2522%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522appIdOrName%255C%2522%253A%255C%2522com.kais.tiktofcutout%255C%2522%252C%255C%2522filterVersionsByRegEx%255C%2522%253A%255C%2522%255C%2522%257D%2522%257D" target="_blank" rel="noopener" title="Get automatic background updates via Obtainium">
+            <img src="./assets/badges/badge_obtainium.png" alt="Get it on Obtainium" />
+          </a>
+          <a class="pill" href="https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/distribution/obtainium.json" target="_blank" rel="noopener">obtainium.json</a>
+          <a class="pill" href="https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/distribution/latest.json" target="_blank" rel="noopener">latest.json</a>
+          <a class="pill" href="https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/TikTof-CutOut-Studio.apk" target="_blank" rel="noopener">Raw GitHub Mirror</a>
         </div>
       </div>
+
       <aside class="qr-panel">
+        <div class="qr-tabs">
+          <button type="button" class="pill active" data-qr-mode="apk">Direct .APK</button>
+          <button type="button" class="pill" data-qr-mode="fdroid">F-Droid Repo</button>
+          <button type="button" class="pill" data-qr-mode="web">Browser App</button>
+        </div>
         <div class="qr-box" id="landingQrBox"></div>
-        <div style="font-size:12px;color:var(--muted);"><strong style="color:var(--text);display:block;margin-bottom:2px;">Scan on Your Phone</strong>Downloads signed v258.0 APK (Camera+Mic AR enabled) via jsDelivr CDN.</div>
+        <div style="font-size:12px;color:var(--muted);" id="qrCaption">
+          <strong style="color:var(--text);display:block;margin-bottom:2px;">Scan on Android Camera</strong>
+          Direct HTTPS signed .APK download via jsDelivr Global CDN.
+        </div>
       </aside>
     </section>
+
     <div class="sha-bar">
       <span>PKG: <code>com.kais.tiktofcutout</code></span>
-      <span>VER: <code>258.0.0 (259)</code></span>
-      <span>SIG: <code>v2+v3 Verified</code></span>
-      <span>SHA-256: <code>c195e88628a6a95567306694b0b3203bfe7ce05d25615df8ec455f73180ae376</code></span>
+      <span>BUILD: <code>259 (v258.0.0)</code></span>
+      <span>SIG: <code>APK v2+v3 &amp; F-Droid JAR Verified</code></span>
+      <span>APK SHA-256: <code>4dde431a3223aa7bb083ff461bec747fbdb285abb237977509f3e53661476500</code></span>
     </div>
-    <section class="grid">
-      <div class="card"><span class="tag">Google AI Edge · On-Device ML</span><h2>MediaPipe Neural Cut &amp; 468-pt Face AR</h2><p>Real TFLite ImageSegmenter for hair-level cutouts plus 468-landmark 3D Face Mesh with 52 blendshape triggers (jaw-open beat drops, live AR visor/crown/laser eyes on camera or selfies).</p></div>
-      <div class="card"><span class="tag">Real DSP + Hardware WebCodecs</span><h2>Spectral-Flux Velocity &amp; 720p H.264 MP4</h2><p>Drop any MP3 or Lyria 4 track to detect BPM &amp; beat-drop timestamps, plot waveforms, warp 2.35x→0.32x CapCut velocity ramps, and mux frame-exact H.264 MP4s via mp4-muxer.</p></div>
-      <div class="card"><span class="tag">Full Google Subscription Stack</span><h2>Autonomous 5-Stage Multi-Model Agent</h2><p>One prompt drives Gemini 4 Carbon/Neon/Helium scripts, Nano Banana 3 RGBA cutouts, Gemini 3.8 Flash TTS WAV, Lyria 4 music, Gemini Transcribe 1 voice-to-captions &amp; Omni 1.2 9:16 B-roll.</p></div>
+
+    <!-- Viral Creator Co-Branded Link & TikTok Bio Kit -->
+    <section class="viral-box">
+      <h2 class="section-title">🔥 Creator Viral Link &amp; TikTok Bio-Kit Generator</h2>
+      <p style="margin:0;font-size:13px;color:var(--muted);">Enter your TikTok handle to mint a co-branded bio link &amp; pinned comment. Anyone who taps it sees <strong>"Invited by @you · VIP Pack Unlocked"</strong> and gets automatic TikTok In-App Browser Chrome breakout.</p>
+      <div class="row">
+        <input type="text" class="inp" id="creatorHandleInput" placeholder="@yourhandle" value="@kaizen_drift" />
+        <button type="button" class="btn btn-teal" id="btnGenCreatorLink">Generate Viral Link + QR</button>
+        <button type="button" class="btn btn-dark" id="btnCopyBioKit">Copy TikTok Bio + Pinned Comment</button>
+      </div>
+      <div class="row">
+        <input type="text" class="inp" id="creatorLinkOut" readonly />
+      </div>
+      <div style="margin-top:8px;font-size:12px;color:var(--amber);" id="creatorKitStatus"></div>
     </section>
-    <div class="cmd-box"># Terminal / Termux 1-liner APK download<br />curl -L -o ~/Downloads/TikTof-CutOut-Studio.apk https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v258.0/TikTof-CutOut-Studio.apk</div>
+
+    <!-- Real App Screenshots (Fastlane Store Assets) -->
+    <h2 class="section-title">Live App Preview (Fastlane Store Assets)</h2>
+    <div class="shot-strip">
+      <img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="TikTof Feed" />
+      <img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="CutOut Neural AR & Safe-Zone HUD" />
+      <img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="Timeline DSP Velocity & Hormozi Captions" />
+      <img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" alt="Beat-Cut Slicer Arcade" />
+      <img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" alt="Autonomous Google Multi-Model AI Director" />
+    </div>
+
+    <section class="grid">
+      <div class="card"><span class="tag">Auto-Updating Distribution</span><h3>Obtainium + Signed F-Droid + In-App Updater</h3><p>Never get stranded on an old APK. Subscribers auto-update through Obtainium, F-Droid / Neo Store / Droid-ify signed JAR repo, or our built-in silent <code>latest.json</code> checker.</p></div>
+      <div class="card"><span class="tag">TikTok Conversion Engineering</span><h3>In-App Browser Breakout &amp; Referral Engine</h3><p>Detects <code>musical_ly</code> / <code>BytedanceWebview</code> / Instagram / FB browsers and offers 1-tap Android <code>intent://</code> Chrome breakout so bio-link installs never silently fail.</p></div>
+      <div class="card"><span class="tag">Creator Must-Have Tech</span><h3>MediaPipe AR, DSP Velocity &amp; Gemini 4</h3><p>468-pt Face AR + neural matting, real MP3 beat-drop velocity ramps, hardware WebCodecs 720p H.264 MP4 export, and 5-stage Google AI Director (Gemini 4, Nano Banana 3, 3.8 TTS, Lyria 4).</p></div>
+    </section>
+
+    <div class="cmd-box"># Direct CLI / Termux / ADB install<br />curl -L -o TikTof-CutOut-Studio.apk https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@main/TikTof-CutOut-Studio.apk &amp;&amp; sha256sum TikTof-CutOut-Studio.apk</div>
   </div>
+
   <script src="./web/js/qr_share.js"></script>
   <script>
-    (function(){ var b=document.getElementById("landingQrBox"); if(b&&window.QrShare){ b.innerHTML=window.QrShare.renderSvg("https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v258.0/TikTof-CutOut-Studio.apk",196,"#0b0d10","#ffffff"); }})();
+    (function () {
+      var APK_URL = "https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@main/TikTof-CutOut-Studio.apk";
+      var FDROID_URL = "fdroidrepos://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/fdroid/repo?fingerprint=2E6F10CE4544272A700B5F0826AD6EBB38EC2959C438A941C89FF39EB98DD4B1";
+      var WEB_URL = "https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/web/index.html";
+      var HUB_BASE = "https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/index.html";
+
+      var ua = navigator.userAgent || "";
+      var params = new URLSearchParams(location.search || "");
+      var hashParams = new URLSearchParams((location.hash || "").replace(/^#/, ""));
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua);
+      var isInApp = /musical_ly|trill_|BytedanceWebview|TikTok|Instagram|FBAN|FBAV|Line\/|MicroMessenger|; wv\)/i.test(ua) || params.get("iab") === "tiktok" || hashParams.get("iab") === "tiktok";
+
+      // 1. Smart OS badge
+      var osEl = document.getElementById("osKicker");
+      if (isAndroid) osEl.textContent = "Android Detected · 1-Tap Signed APK + Obtainium + F-Droid";
+      else if (isIOS) osEl.textContent = "iPhone / iPad Detected · Tap Launch Live Studio → Add to Home Screen";
+
+      // 2. TikTok / Social In-App Browser Escape Bar
+      if (isInApp) {
+        var iab = document.getElementById("iabBanner");
+        iab.classList.add("show");
+        var curUrl = location.href;
+        var escBtn = document.getElementById("btnIabEscape");
+        if (isIOS) {
+          escBtn.href = curUrl.replace(/^https?:\/\//i, "x-safari-https://");
+          escBtn.textContent = "↗ Open in Safari";
+        } else {
+          var noScheme = curUrl.replace(/^https?:\/\//i, "");
+          escBtn.href = "intent://" + noScheme + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(curUrl) + ";end";
+          escBtn.textContent = "↗ Open in Chrome";
+        }
+        document.getElementById("btnIabCopy").addEventListener("click", function () {
+          navigator.clipboard && navigator.clipboard.writeText(curUrl);
+          this.textContent = "✓ Copied!";
+        });
+      }
+
+      // 3. Creator Referral (?ref=@handle or #ref=@handle)
+      var ref = (params.get("ref") || hashParams.get("ref") || "").trim().replace(/[^@a-zA-Z0-9._-]/g, "").slice(0, 28);
+      if (ref) {
+        var handle = ref.startsWith("@") ? ref : "@" + ref;
+        var rb = document.getElementById("refBanner");
+        rb.textContent = "🎁 Recommended by " + handle + " · VIP CutOut Pack + +40 Starter XP Unlocked!";
+        rb.classList.add("show");
+        var launchHref = WEB_URL + "#ref=" + encodeURIComponent(handle);
+        document.getElementById("btnLaunchStudio").href = launchHref;
+        document.getElementById("navLiveStudio").href = launchHref;
+      }
+
+      // 4. Multi-mode QR switcher (Direct APK / F-Droid Signed Repo / Browser App)
+      var qrBox = document.getElementById("landingQrBox");
+      var qrCap = document.getElementById("qrCaption");
+      function renderQr(url, title, sub) {
+        if (qrBox && window.QrShare) {
+          try { qrBox.innerHTML = window.QrShare.renderSvg(url, 192, "#0b0d10", "#ffffff"); } catch (e) {}
+        }
+        if (qrCap) qrCap.innerHTML = '<strong style="color:var(--text);display:block;margin-bottom:2px;">' + title + "</strong>" + sub;
+      }
+      var qrModes = {
+        apk: [APK_URL, "Scan on Android Camera", "Direct signed .APK download via jsDelivr Global CDN."],
+        fdroid: [FDROID_URL, "Scan in F-Droid / Neo Store", "Subscribes directly to our signed static F-Droid repo for auto-updates."],
+        web: [WEB_URL, "Scan for Instant Browser App", "Opens full 20-skill studio immediately — works on iPhone & Android."]
+      };
+      renderQr.apply(null, qrModes.apk);
+
+      document.querySelectorAll("[data-qr-mode]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-qr-mode]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          var cfg = qrModes[btn.dataset.qrMode];
+          if (cfg) renderQr.apply(null, cfg);
+        });
+      });
+
+      // 5. Creator Viral Link & TikTok Bio-Kit Generator
+      var hInp = document.getElementById("creatorHandleInput");
+      var linkOut = document.getElementById("creatorLinkOut");
+      var kitSt = document.getElementById("creatorKitStatus");
+      function buildCreatorLink() {
+        var raw = (hInp.value || "@creator").trim().replace(/[^@a-zA-Z0-9._-]/g, "");
+        if (!raw) raw = "@creator";
+        var h = raw.startsWith("@") ? raw : "@" + raw;
+        var url = HUB_BASE + "#ref=" + encodeURIComponent(h);
+        linkOut.value = url;
+        return { handle: h, url: url };
+      }
+      buildCreatorLink();
+
+      document.getElementById("btnGenCreatorLink").addEventListener("click", function () {
+        var r = buildCreatorLink();
+        renderQr(r.url, "Creator QR for " + r.handle, "Put this on screen in your TikTok outro — viewers unlock VIP XP!");
+        kitSt.textContent = "✓ Generated co-branded viral link & outro QR for " + r.handle;
+      });
+      document.getElementById("btnCopyBioKit").addEventListener("click", function () {
+        var r = buildCreatorLink();
+        var kit = "✂️ Free 142 KB TikTok CutOut + Beat-Drop Velocity App (No Watermark):\n" + r.url + "\n\n📌 Pinned Comment:\nApp I used for the neural cutout + beat drop is free (142 KB APK + Browser) — link in bio! #tiktof #cutoutstudio #editingtutorial #fyp";
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(kit).catch(function () {});
+        kitSt.textContent = "✓ Copied TikTok Bio Link + Pinned Comment CTA for " + r.handle + "!";
+      });
+      linkOut.addEventListener("click", function () { this.select(); });
+    })();
   </script>
 </body>
 </html>
