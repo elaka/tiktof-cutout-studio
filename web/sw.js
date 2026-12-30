@@ -23,6 +23,11 @@ const PRECACHE_ASSETS = [
   "./js/ai_studio.js",
   "./js/ai_director.js",
   "./js/arcade_export.js",
+  "./js/sfx_synth.js",
+  "./js/shader_lab.js",
+  "./js/kinetic_text.js",
+  "./js/hook_grader.js",
+  "./js/template_engine.js",
   "./js/updater.js",
   "./js/main.js"
 ];

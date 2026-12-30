@@ -1,10 +1,10 @@
 {
-  "timestamp": 1798667441260,
+  "timestamp": 1798671915681,
   "version": 20002,
   "maxAge": 14,
   "index": {
     "name": "/index-v2.json",
-    "sha256": "d542a802d2aca9666525aea7e75a789d2285da34a1ac8377396a2108d69902fc",
+    "sha256": "18de8bf21d503b5f55ad940a310526aae69494da7d80188ee143e2a3e5886f4a",
     "size": 3705,
     "numPackages": 1
   }

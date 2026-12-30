@@ -7,17 +7,17 @@
       "en-US": "Official F-Droid v2 repository for TikTof \u00d7 CutOut AI Studio."
     },
     "address": "https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/fdroid/repo",
-    "timestamp": 1798667441260
+    "timestamp": 1798671915681
   },
   "packages": {
     "com.kais.tiktofcutout": {
       "metadata": {
-        "added": 1798667441260,
+        "added": 1798671915681,
         "categories": [
           "Multimedia",
           "Graphics"
         ],
-        "lastUpdated": 1798667441260,
+        "lastUpdated": 1798671915681,
         "license": "MIT",
         "name": {
           "en-US": "TikTof \u00d7 CutOut AI Studio"
@@ -32,12 +32,12 @@
         "webSite": "https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/index.html"
       },
       "versions": {
-        "4dde431a3223aa7bb083ff461bec747fbdb285abb237977509f3e53661476500": {
-          "added": 1798667441260,
+        "03a1e28ef0fbe8d0ab154dd5072ef9eae60f48d21657d36d954e4c74502bce24": {
+          "added": 1798671915681,
           "file": {
             "name": "/com.kais.tiktofcutout_259.apk",
-            "sha256": "4dde431a3223aa7bb083ff461bec747fbdb285abb237977509f3e53661476500",
-            "size": 145836
+            "sha256": "03a1e28ef0fbe8d0ab154dd5072ef9eae60f48d21657d36d954e4c74502bce24",
+            "size": 162592
           },
           "manifest": {
             "versionName": "258.0.0",

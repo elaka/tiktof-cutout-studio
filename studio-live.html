@@ -9869,6 +9869,1310 @@ window.NOVELTY_SEEDS_255 = [{"id":1,"name":"Velvet Bounce","beat":"phonk","fx":"
 })();
 
 </script>
+  <script>/* js/sfx_synth.js */
+/* Procedural Web Audio TikTok Transition & Beat-Slam SFX Synthesizer + Real WAV Exporter */
+(function (global) {
+  "use strict";
+
+  const SFX_CATALOG = [
+    { id: "whoosh_riser", name: "Whoosh Riser", dur: 0.9, tag: "Transition" },
+    { id: "sub_808_drop", name: "808 Sub Slam", dur: 0.75, tag: "Beat Drop" },
+    { id: "glitch_zap", name: "Glitch Stutter Zap", dur: 0.45, tag: "Interrupt" },
+    { id: "shutter_slam", name: "Camera Shutter Hit", dur: 0.35, tag: "Cut Punch" },
+    { id: "vinyl_rewind", name: "90s Vinyl Rewind", dur: 0.7, tag: "Microdrama" },
+    { id: "anime_impact", name: "Anime Aura Flash", dur: 0.85, tag: "Freeze Frame" },
+    { id: "cash_ping", name: "Hook Alert Ping", dur: 0.5, tag: "Retention" },
+    { id: "riser_drop_combo", name: "1.4s Riser → Silence → Slam", dur: 1.4, tag: "Viral Combo" }
+  ];
+
+  let liveCtx = null;
+  function getAudioCtx() {
+    if (!liveCtx) {
+      const AC = global.AudioContext || global.webkitAudioContext;
+      if (AC) liveCtx = new AC();
+    }
+    if (liveCtx && liveCtx.state === "suspended") {
+      liveCtx.resume().catch(() => {});
+    }
+    return liveCtx;
+  }
+
+  function makeNoiseBuffer(ctx, dur) {
+    const len = Math.floor(ctx.sampleRate * dur);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < len; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.997 * b0 + white * 0.029;
+      b1 = 0.985 * b1 + white * 0.032;
+      b2 = 0.950 * b2 + white * 0.048;
+      data[i] = (b0 + b1 + b2 + white * 0.18) * 1.4;
+    }
+    return buf;
+  }
+
+  function scheduleSfx(ctx, id, t0) {
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.85, t0);
+    master.connect(ctx.destination);
+
+    if (id === "whoosh_riser") {
+      const src = ctx.createBufferSource();
+      src.buffer = makeNoiseBuffer(ctx, 0.9);
+      const flt = ctx.createBiquadFilter();
+      flt.type = "bandpass";
+      flt.Q.setValueAtTime(3.2, t0);
+      flt.frequency.setValueAtTime(160, t0);
+      flt.frequency.exponentialRampToValueAtTime(4200, t0 + 0.62);
+      flt.frequency.exponentialRampToValueAtTime(280, t0 + 0.88);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.01, t0);
+      g.gain.exponentialRampToValueAtTime(0.95, t0 + 0.60);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.88);
+      src.connect(flt).connect(g).connect(master);
+      src.start(t0); src.stop(t0 + 0.9);
+    } else if (id === "sub_808_drop") {
+      const osc = ctx.createOscillator();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(165, t0);
+      osc.frequency.exponentialRampToValueAtTime(42, t0 + 0.14);
+      osc.frequency.exponentialRampToValueAtTime(32, t0 + 0.72);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(1.0, t0);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.74);
+      osc.connect(g).connect(master);
+      osc.start(t0); osc.stop(t0 + 0.75);
+    } else if (id === "glitch_zap") {
+      for (let i = 0; i < 6; i++) {
+        const osc = ctx.createOscillator();
+        osc.type = i % 2 === 0 ? "sawtooth" : "square";
+        const ti = t0 + i * 0.06;
+        osc.frequency.setValueAtTime(220 + ((i * 397) % 1400), ti);
+        osc.frequency.exponentialRampToValueAtTime(90, ti + 0.05);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.45, ti);
+        g.gain.exponentialRampToValueAtTime(0.001, ti + 0.055);
+        osc.connect(g).connect(master);
+        osc.start(ti); osc.stop(ti + 0.06);
+      }
+    } else if (id === "shutter_slam") {
+      const src = ctx.createBufferSource();
+      src.buffer = makeNoiseBuffer(ctx, 0.12);
+      const hp = ctx.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.setValueAtTime(1800, t0);
+      const g1 = ctx.createGain();
+      g1.gain.setValueAtTime(0.9, t0);
+      g1.gain.exponentialRampToValueAtTime(0.001, t0 + 0.06);
+      src.connect(hp).connect(g1).connect(master);
+      src.start(t0); src.stop(t0 + 0.08);
+      scheduleSfx(ctx, "sub_808_drop", t0 + 0.02);
+    } else if (id === "vinyl_rewind") {
+      const osc = ctx.createOscillator();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(180, t0);
+      osc.frequency.exponentialRampToValueAtTime(1400, t0 + 0.42);
+      osc.frequency.exponentialRampToValueAtTime(120, t0 + 0.68);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.55, t0);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.7);
+      osc.connect(g).connect(master);
+      osc.start(t0); osc.stop(t0 + 0.7);
+    } else if (id === "anime_impact") {
+      const osc = ctx.createOscillator();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(980, t0);
+      osc.frequency.exponentialRampToValueAtTime(55, t0 + 0.32);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.75, t0);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.6);
+      osc.connect(g).connect(master);
+      osc.start(t0); osc.stop(t0 + 0.65);
+      // Shimmer bell
+      const bell = ctx.createOscillator();
+      bell.type = "sine";
+      bell.frequency.setValueAtTime(1760, t0 + 0.04);
+      const gb = ctx.createGain();
+      gb.gain.setValueAtTime(0.32, t0 + 0.04);
+      gb.gain.exponentialRampToValueAtTime(0.001, t0 + 0.8);
+      bell.connect(gb).connect(master);
+      bell.start(t0 + 0.04); bell.stop(t0 + 0.84);
+    } else if (id === "cash_ping") {
+      [1046.5, 1318.5, 1568.0].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        const ti = t0 + idx * 0.055;
+        osc.frequency.setValueAtTime(freq, ti);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.35, ti);
+        g.gain.exponentialRampToValueAtTime(0.001, ti + 0.32);
+        osc.connect(g).connect(master);
+        osc.start(ti); osc.stop(ti + 0.34);
+      });
+    } else {
+      // riser_drop_combo: 0.72s riser -> 0.10s tension silence -> 808 slam
+      scheduleSfx(ctx, "whoosh_riser", t0);
+      scheduleSfx(ctx, "sub_808_drop", t0 + 0.82);
+      scheduleSfx(ctx, "shutter_slam", t0 + 0.82);
+    }
+  }
+
+  function play(id) {
+    const ctx = getAudioCtx();
+    if (!ctx) return false;
+    scheduleSfx(ctx, id || "riser_drop_combo", ctx.currentTime + 0.01);
+    return true;
+  }
+
+  function encodeWav(audioBuffer) {
+    const numChannels = 1;
+    const sampleRate = audioBuffer.sampleRate;
+    const samples = audioBuffer.getChannelData(0);
+    const buf = new ArrayBuffer(44 + samples.length * 2);
+    const view = new DataView(buf);
+    function writeStr(off, s) {
+      for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+    }
+    writeStr(0, "RIFF");
+    view.setUint32(4, 36 + samples.length * 2, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, numChannels, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * numChannels * 2, true);
+    view.setUint16(32, numChannels * 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, "data");
+    view.setUint32(40, samples.length * 2, true);
+    let offset = 44;
+    for (let i = 0; i < samples.length; i++) {
+      const s = Math.max(-1, Math.min(1, samples[i]));
+      view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+      offset += 2;
+    }
+    return new Blob([buf], { type: "audio/wav" });
+  }
+
+  async function renderWavBlob(id) {
+    const item = SFX_CATALOG.find((x) => x.id === id) || SFX_CATALOG[0];
+    const OAC = global.OfflineAudioContext || global.webkitOfflineAudioContext;
+    const sampleRate = 44100;
+    const offCtx = new OAC(1, Math.ceil(sampleRate * (item.dur + 0.15)), sampleRate);
+    scheduleSfx(offCtx, item.id, 0.02);
+    const rendered = await offCtx.startRendering();
+    return encodeWav(rendered);
+  }
+
+  async function downloadWav(id) {
+    const blob = await renderWavBlob(id);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `tiktof-${id || "sfx"}.wav`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+    return blob.size;
+  }
+
+  global.SfxSynth = { SFX_CATALOG, play, renderWavBlob, downloadWav };
+})(window);
+
+</script>
+  <script>/* js/shader_lab.js */
+/* Real WebGL2 / GLSL 8-Shader Viral Transition & FX Lab (with Canvas2D fallback) */
+(function (global) {
+  "use strict";
+
+  const VERT_SRC = `
+    attribute vec2 aPos;
+    varying vec2 vUv;
+    void main() {
+      vUv = aPos * 0.5 + 0.5;
+      vUv.y = 1.0 - vUv.y;
+      gl_Position = vec4(aPos, 0.0, 1.0);
+    }
+  `;
+
+  const SHADERS = [
+    {
+      id: "liquid_wave",
+      name: "Liquid Displacement Wave",
+      tag: "Viral Transition",
+      frag: `
+        precision mediump float;
+        uniform sampler2D uTexA;
+        uniform sampler2D uTexB;
+        uniform float uProgress;
+        uniform float uTime;
+        uniform float uBeat;
+        varying vec2 vUv;
+        void main() {
+          float p = clamp(uProgress, 0.0, 1.0);
+          float amp = sin(p * 3.14159265) * (0.09 + uBeat * 0.05);
+          vec2 wave = vec2(
+            sin(vUv.y * 14.0 + uTime * 4.0) * amp,
+            cos(vUv.x * 12.0 - uTime * 3.5) * amp * 0.7
+          );
+          vec4 ca = vec4(
+            texture2D(uTexA, vUv + wave * 1.15).r,
+            texture2D(uTexA, vUv + wave).g,
+            texture2D(uTexA, vUv + wave * 0.85).b,
+            1.0
+          );
+          vec4 cb = vec4(
+            texture2D(uTexB, vUv - wave * 1.15).r,
+            texture2D(uTexB, vUv - wave).g,
+            texture2D(uTexB, vUv - wave * 0.85).b,
+            1.0
+          );
+          float mask = smoothstep(p - 0.16, p + 0.16, vUv.x + sin(vUv.y * 10.0) * 0.06);
+          gl_FragColor = mix(cb, ca, mask);
+        }
+      `
+    },
+    {
+      id: "whip_pan",
+      name: "Anamorphic Whip Pan",
+      tag: "Fast Cut +36%",
+      frag: `
+        precision mediump float;
+        uniform sampler2D uTexA;
+        uniform sampler2D uTexB;
+        uniform float uProgress;
+        uniform float uBeat;
+        varying vec2 vUv;
+        void main() {
+          float p = clamp(uProgress, 0.0, 1.0);
+          float blur = sin(p * 3.14159265) * (0.06 + uBeat * 0.03);
+          float shift = p;
+          vec4 sum = vec4(0.0);
+          for (int i = -3; i <= 3; i++) {
+            float fi = float(i) * blur * 0.35;
+            float x = fract(vUv.x + shift + fi);
+            vec4 sampleCol = (vUv.x + shift + fi < 1.0)
+              ? texture2D(uTexA, vec2(x, vUv.y))
+              : texture2D(uTexB, vec2(x, vUv.y));
+            sum += sampleCol;
+          }
+          vec4 col = sum / 7.0;
+          col.rgb += vec3(0.28, 0.09, 0.05) * sin(p * 3.14159265) * 0.65;
+          gl_FragColor = vec4(col.rgb, 1.0);
+        }
+      `
+    },
+    {
+      id: "rgb_split",
+      name: "RGB Chromatic Beat Split",
+      tag: "Pattern Interrupt",
+      frag: `
+        precision mediump float;
+        uniform sampler2D uTexA;
+        uniform sampler2D uTexB;
+        uniform float uProgress;
+        uniform float uBeat;
+        varying vec2 vUv;
+        void main() {
+          float p = clamp(uProgress, 0.0, 1.0);
+          float k = (sin(p * 3.14159265) * 0.045) + uBeat * 0.025;
+          vec2 dir = (vUv - 0.5) * k * 2.2;
+          vec4 a = vec4(
+            texture2D(uTexA, vUv + dir).r,
+            texture2D(uTexA, vUv).g,
+            texture2D(uTexA, vUv - dir).b,
+            1.0
+          );
+          vec4 b = vec4(
+            texture2D(uTexB, vUv - dir).r,
+            texture2D(uTexB, vUv).g,
+            texture2D(uTexB, vUv + dir).b,
+            1.0
+          );
+          gl_FragColor = mix(a, b, smoothstep(0.25, 0.75, p));
+        }
+      `
+    },
+    {
+      id: "anime_pop",
+      name: "Anime Halftone Aura",
+      tag: "Freeze Frame",
+      frag: `
+        precision mediump float;
+        uniform sampler2D uTexA;
+        uniform sampler2D uTexB;
+        uniform float uProgress;
+        uniform float uBeat;
+        varying vec2 vUv;
+        void main() {
+          float p = clamp(uProgress, 0.0, 1.0);
+          vec4 base = mix(texture2D(uTexA, vUv), texture2D(uTexB, vUv), smoothstep(0.35, 0.65, p));
+          vec3 poster = floor(base.rgb * 5.0 + 0.5) / 5.0;
+          vec2 eps = vec2(0.004, 0.004);
+          float lumC = dot(base.rgb, vec3(0.299, 0.587, 0.114));
+          float lumX = dot(mix(texture2D(uTexA, vUv + vec2(eps.x, 0.0)), texture2D(uTexB, vUv + vec2(eps.x, 0.0)), smoothstep(0.35, 0.65, p)).rgb, vec3(0.299, 0.587, 0.114));
+          float lumY = dot(mix(texture2D(uTexA, vUv + vec2(0.0, eps.y)), texture2D(uTexB, vUv + vec2(0.0, eps.y)), smoothstep(0.35, 0.65, p)).rgb, vec3(0.299, 0.587, 0.114));
+          float edge = smoothstep(0.06, 0.16, abs(lumC - lumX) + abs(lumC - lumY));
+          float dots = step(0.45, sin(vUv.x * 160.0) * sin(vUv.y * 280.0));
+          vec3 aura = mix(vec3(1.0, 0.35, 0.21), vec3(0.08, 0.85, 0.71), vUv.y);
+          vec3 outCol = mix(poster, poster * (0.86 + 0.14 * dots), 0.35);
+          outCol = mix(outCol, aura, edge * (0.65 + uBeat * 0.35));
+          gl_FragColor = vec4(outCol, 1.0);
+        }
+      `
+    },
+    {
+      id: "zoom_burn",
+      name: "Zoom Burn Beat Flash",
+      tag: "Velocity Drop",
+      frag: `
+        precision mediump float;
+        uniform sampler2D uTexA;
+        uniform sampler2D uTexB;
+        uniform float uProgress;
+        uniform float uBeat;
+        varying vec2 vUv;
+        void main() {
+          float p = clamp(uProgress, 0.0, 1.0);
+          float flash = pow(sin(p * 3.14159265), 2.0);
+          vec2 uvA = (vUv - 0.5) / (1.0 + p * 0.55) + 0.5;
+          vec2 uvB = (vUv - 0.5) * (1.0 + (1.0 - p) * 0.45) + 0.5;
+          vec4 ca = texture2D(uTexA, clamp(uvA, 0.0, 1.0));
+          vec4 cb = texture2D(uTexB, clamp(uvB, 0.0, 1.0));
+          vec3 col = mix(ca.rgb, cb.rgb, smoothstep(0.35, 0.65, p));
+          col += vec3(1.0, 0.52, 0.28) * (flash * 0.68 + uBeat * 0.22);
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
+    },
+    {
+      id: "vhs_glitch",
+      name: "CRT VHS 90s Microdrama",
+      tag: "90s Retro",
+      frag: `
+        precision mediump float;
+        uniform sampler2D uTexA;
+        uniform sampler2D uTexB;
+        uniform float uProgress;
+        uniform float uTime;
+        uniform float uBeat;
+        varying vec2 vUv;
+        void main() {
+          float p = clamp(uProgress, 0.0, 1.0);
+          float band = step(0.88, fract(sin(floor(vUv.y * 28.0) * 91.7 + floor(uTime * 12.0)) * 43758.5453));
+          float tear = band * (0.04 + uBeat * 0.03) * sin(uTime * 40.0);
+          vec2 uv = vec2(fract(vUv.x + tear), vUv.y);
+          vec4 ca = texture2D(uTexA, uv);
+          vec4 cb = texture2D(uTexB, uv);
+          vec3 col = mix(ca.rgb, cb.rgb, smoothstep(0.3, 0.7, p));
+          float scan = 0.90 + 0.10 * sin(vUv.y * 420.0);
+          col *= scan;
+          col.r = mix(col.r, texture2D(uTexB, uv + vec2(0.008, 0.0)).r, 0.35);
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
+    },
+    {
+      id: "thermal_aura",
+      name: "Thermal Neon Silhouette",
+      tag: "Neural CutOut",
+      frag: `
+        precision mediump float;
+        uniform sampler2D uTexA;
+        uniform sampler2D uTexB;
+        uniform float uProgress;
+        uniform float uBeat;
+        varying vec2 vUv;
+        void main() {
+          float p = clamp(uProgress, 0.0, 1.0);
+          vec3 c = mix(texture2D(uTexA, vUv).rgb, texture2D(uTexB, vUv).rgb, p);
+          float l = clamp(dot(c, vec3(0.299, 0.587, 0.114)) + uBeat * 0.12, 0.0, 1.0);
+          vec3 cold = vec3(0.04, 0.06, 0.12);
+          vec3 mid = vec3(0.08, 0.85, 0.71);
+          vec3 hot = vec3(1.0, 0.35, 0.21);
+          vec3 peak = vec3(0.96, 0.73, 0.26);
+          vec3 heat = l < 0.4 ? mix(cold, mid, l / 0.4) : (l < 0.75 ? mix(mid, hot, (l - 0.4) / 0.35) : mix(hot, peak, (l - 0.75) / 0.25));
+          gl_FragColor = vec4(mix(c, heat, 0.72), 1.0);
+        }
+      `
+    },
+    {
+      id: "kaleido_pulse",
+      name: "Kaleidoscope Beat Mirror",
+      tag: "Loop Hypnosis",
+      frag: `
+        precision mediump float;
+        uniform sampler2D uTexA;
+        uniform sampler2D uTexB;
+        uniform float uProgress;
+        uniform float uTime;
+        uniform float uBeat;
+        varying vec2 vUv;
+        void main() {
+          float p = clamp(uProgress, 0.0, 1.0);
+          vec2 d = vUv - 0.5;
+          float r = length(d);
+          float ang = atan(d.y, d.x) + uTime * 0.45 + p * 1.57;
+          float seg = 3.14159265 / 3.0;
+          ang = abs(mod(ang, seg) - seg * 0.5);
+          vec2 kuv = vec2(cos(ang), sin(ang)) * r * (1.0 - uBeat * 0.15) + 0.5;
+          vec4 ca = texture2D(uTexA, clamp(kuv, 0.0, 1.0));
+          vec4 cb = texture2D(uTexB, clamp(kuv, 0.0, 1.0));
+          gl_FragColor = mix(ca, cb, smoothstep(0.25, 0.75, p));
+        }
+      `
+    }
+  ];
+
+  function createDemoCanvas(variant) {
+    const c = document.createElement("canvas");
+    c.width = 480;
+    c.height = 854;
+    const ctx = c.getContext("2d");
+    const g = ctx.createLinearGradient(0, 0, c.width, c.height);
+    if (variant === "A") {
+      g.addColorStop(0, "#101622");
+      g.addColorStop(0.5, "#1f1215");
+      g.addColorStop(1, "#ff5a36");
+    } else {
+      g.addColorStop(0, "#0b1a1c");
+      g.addColorStop(0.5, "#122629");
+      g.addColorStop(1, "#14d9b5");
+    }
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    // Bold geometric editorial silhouette + typography
+    ctx.fillStyle = variant === "A" ? "rgba(255,255,255,0.12)" : "rgba(245,185,66,0.18)";
+    ctx.beginPath();
+    ctx.arc(c.width * 0.5, c.height * 0.42, 145, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Stylized silhouette figure
+    ctx.fillStyle = "#0b0d10";
+    ctx.beginPath();
+    ctx.arc(c.width * 0.5, c.height * 0.34, 52, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(c.width * 0.5, c.height * 0.54, 108, 130, 0, Math.PI, 0, false);
+    ctx.fill();
+
+    ctx.strokeStyle = variant === "A" ? "#14d9b5" : "#ff5a36";
+    ctx.lineWidth = 6;
+    ctx.strokeRect(28, 28, c.width - 56, c.height - 56);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.font = "900 44px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText(variant === "A" ? "BEFORE DROP" : "BEAT IMPACT", c.width / 2, 135);
+    ctx.font = "800 22px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillStyle = variant === "A" ? "#f5b942" : "#0b0d10";
+    ctx.fillText(variant === "A" ? "SCENE A · 132 BPM" : "SCENE B · CUTOUT LOCKED", c.width / 2, c.height - 95);
+    return c;
+  }
+
+  function create(canvas) {
+    const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+    const state = {
+      shaderId: SHADERS[0].id,
+      progress: 0.48,
+      beat: 0.0,
+      time: 0,
+      srcA: createDemoCanvas("A"),
+      srcB: createDemoCanvas("B"),
+      webglReady: Boolean(gl),
+      compiledCount: 0,
+      programs: {}
+    };
+
+    if (!gl) {
+      return {
+        state,
+        setShader(id) { state.shaderId = id; },
+        setProgress(p) { state.progress = p; },
+        setBeat(b) { state.beat = b; },
+        setSources(a, b) { if (a) state.srcA = a; if (b) state.srcB = b; },
+        render(t) {
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.globalAlpha = 1 - state.progress;
+          ctx.drawImage(state.srcA, 0, 0, canvas.width, canvas.height);
+          ctx.globalAlpha = state.progress;
+          ctx.drawImage(state.srcB, 0, 0, canvas.width, canvas.height);
+          ctx.globalAlpha = 1;
+        }
+      };
+    }
+
+    function compile(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        const err = gl.getShaderInfoLog(sh);
+        gl.deleteShader(sh);
+        throw new Error("GLSL compile error: " + err);
+      }
+      return sh;
+    }
+
+    const vs = compile(gl.VERTEX_SHADER, VERT_SRC);
+    for (const s of SHADERS) {
+      const fs = compile(gl.FRAGMENT_SHADER, s.frag);
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        throw new Error("GLSL link error: " + gl.getProgramInfoLog(prog));
+      }
+      state.programs[s.id] = prog;
+      state.compiledCount++;
+    }
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+
+    function makeTex(unit, img) {
+      const tex = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      return tex;
+    }
+
+    const texA = makeTex(0, state.srcA);
+    const texB = makeTex(1, state.srcB);
+
+    function uploadSources() {
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texA);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, state.srcA);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, texB);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, state.srcB);
+    }
+
+    return {
+      state,
+      setShader(id) { if (state.programs[id]) state.shaderId = id; },
+      setProgress(p) { state.progress = Math.max(0, Math.min(1, Number(p))); },
+      setBeat(b) { state.beat = Math.max(0, Math.min(1, Number(b))); },
+      setSources(a, b) {
+        if (a) state.srcA = a;
+        if (b) state.srcB = b;
+        uploadSources();
+      },
+      render(nowMs) {
+        state.time = (nowMs || performance.now()) * 0.001;
+        const prog = state.programs[state.shaderId] || state.programs[SHADERS[0].id];
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.useProgram(prog);
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        const loc = gl.getAttribLocation(prog, "aPos");
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, texA);
+        gl.uniform1i(gl.getUniformLocation(prog, "uTexA"), 0);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, texB);
+        gl.uniform1i(gl.getUniformLocation(prog, "uTexB"), 1);
+
+        gl.uniform1f(gl.getUniformLocation(prog, "uProgress"), state.progress);
+        gl.uniform1f(gl.getUniformLocation(prog, "uTime"), state.time);
+        gl.uniform1f(gl.getUniformLocation(prog, "uBeat"), state.beat);
+
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
+    };
+  }
+
+  function exportGlsl(id) {
+    const found = SHADERS.find((s) => s.id === id) || SHADERS[0];
+    return found.frag.trim();
+  }
+
+  global.ShaderLab = { SHADERS, create, createDemoCanvas, exportGlsl };
+})(window);
+
+</script>
+  <script>/* js/kinetic_text.js */
+/* Seamless-Loop Beat-Synced Kinetic Typography Engine (inspired by tiktok-edit-kit) */
+(function (global) {
+  "use strict";
+
+  const STYLES = {
+    slam_invert: { label: "Slam + Flash Invert", accent: "#ff5a36", flash: true, shake: 14 },
+    hormozi_pop: { label: "Hormozi Bold Pop", accent: "#f5b942", flash: false, shake: 7 },
+    whip_slide: { label: "Whip-Slide Kinetic", accent: "#14d9b5", flash: false, shake: 9 },
+    glitch_flash: { label: "RGB Glitch Slam", accent: "#ff5a36", flash: true, shake: 18 }
+  };
+
+  function create(canvas, opts) {
+    const ctx = canvas.getContext("2d");
+    const cfg = Object.assign({
+      bpm: 132,
+      style: "slam_invert",
+      lines: ["STOP SCROLLING", "WATCH THIS BEAT", "ZERO WATERMARK", "SEAMLESS LOOP"],
+      sound: false
+    }, opts || {});
+
+    let lastBeatIdx = -1;
+    let running = false;
+    let rafId = 0;
+    let startMs = performance.now();
+
+    function drawFrame(nowMs) {
+      const elapsedSec = ((nowMs - startMs) / 1000);
+      const beatSec = 60 / Math.max(60, Math.min(200, Number(cfg.bpm || 132)));
+      const lines = cfg.lines && cfg.lines.length ? cfg.lines : ["BEAT LOCKED"];
+      const totalBeats = lines.length * 2; // 2 beats per phrase for seamless 4/8 bar loop
+      const loopDur = totalBeats * beatSec;
+      const loopT = ((elapsedSec % loopDur) + loopDur) % loopDur;
+      const beatFloat = loopT / beatSec;
+      const phraseIdx = Math.floor(beatFloat / 2) % lines.length;
+      const phraseProg = (beatFloat % 2) / 2; // 0..1 within this phrase
+
+      const st = STYLES[cfg.style] || STYLES.slam_invert;
+      const impact = Math.max(0, 1 - phraseProg * 6.5); // strong impulse on beat landing
+
+      if (phraseIdx !== lastBeatIdx) {
+        lastBeatIdx = phraseIdx;
+        if (cfg.sound && global.SfxSynth) {
+          try { global.SfxSynth.play(phraseIdx === lines.length - 1 ? "sub_808_drop" : "shutter_slam"); } catch (e) {}
+        }
+      }
+
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // Impact flash invert on first 70ms of beat
+      const invert = st.flash && phraseProg < 0.08;
+      ctx.fillStyle = invert ? "#f3f4f6" : "#0b0d10";
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle radial beat pulse glow
+      const rg = ctx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w * 0.72);
+      rg.addColorStop(0, st.accent + (impact > 0.3 ? "55" : "22"));
+      rg.addColorStop(1, "rgba(11,13,16,0)");
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Beat-synced progress seam ring at bottom
+      const barW = (w - 48) * (loopT / loopDur);
+      ctx.fillStyle = "rgba(243,244,246,0.14)";
+      ctx.fillRect(24, h - 22, w - 48, 6);
+      ctx.fillStyle = st.accent;
+      ctx.fillRect(24, h - 22, barW, 6);
+
+      // Camera impact shake + scale slam + whip-out exit
+      const sx = (Math.sin(nowMs * 0.09) * st.shake * impact);
+      const sy = (Math.cos(nowMs * 0.11) * st.shake * impact);
+      const exitX = phraseProg > 0.84 ? ((phraseProg - 0.84) / 0.16) * w * 0.9 : 0;
+      const scale = 1 + impact * 0.22;
+
+      const text = String(lines[phraseIdx] || "").toUpperCase();
+      const words = text.split(/\s+/).filter(Boolean);
+
+      ctx.save();
+      ctx.translate(w / 2 + sx + exitX, h / 2 + sy);
+      ctx.scale(scale, scale);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      const fontSize = Math.max(28, Math.min(54, Math.floor(w / Math.max(7, text.length * 0.52))));
+      ctx.font = `900 ${fontSize}px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif`;
+
+      // RGB glitch offset for glitch_flash
+      if (cfg.style === "glitch_flash" && impact > 0.15) {
+        ctx.fillStyle = "rgba(20,217,181,0.75)";
+        ctx.fillText(text, -6 * impact, 0);
+        ctx.fillStyle = "rgba(255,90,54,0.75)";
+        ctx.fillText(text, 6 * impact, 0);
+      }
+
+      if (words.length >= 2) {
+        const half = Math.ceil(words.length / 2);
+        const topLine = words.slice(0, half).join(" ");
+        const botLine = words.slice(half).join(" ");
+        ctx.fillStyle = invert ? "#0b0d10" : "#ffffff";
+        ctx.fillText(topLine, 0, -fontSize * 0.62);
+        ctx.fillStyle = invert ? "#ff5a36" : st.accent;
+        ctx.fillText(botLine, 0, fontSize * 0.62);
+      } else {
+        ctx.fillStyle = invert ? "#0b0d10" : st.accent;
+        ctx.fillText(text, 0, 0);
+      }
+      ctx.restore();
+
+      // Top HUD pill (loop indicator)
+      ctx.fillStyle = invert ? "rgba(11,13,16,0.75)" : "rgba(243,244,246,0.12)";
+      ctx.fillRect(20, 18, 178, 28);
+      ctx.fillStyle = invert ? "#ffffff" : "#14d9b5";
+      ctx.font = "800 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "left";
+      ctx.fillText(`LOOP ${cfg.bpm} BPM · BAR ${phraseIdx + 1}/${lines.length}`, 30, 36);
+    }
+
+    function tick(now) {
+      if (!running) return;
+      drawFrame(now);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    return {
+      cfg,
+      setConfig(next) { Object.assign(cfg, next || {}); },
+      start() {
+        if (running) return;
+        running = true;
+        startMs = performance.now();
+        lastBeatIdx = -1;
+        rafId = requestAnimationFrame(tick);
+      },
+      stop() {
+        running = false;
+        if (rafId) cancelAnimationFrame(rafId);
+      },
+      renderOnce() { drawFrame(performance.now()); }
+    };
+  }
+
+  global.KineticText = { STYLES, create };
+})(window);
+
+</script>
+  <script>/* js/hook_grader.js */
+/* 2026 3-Second Retention Hook Grader & Pattern-Interrupt Rewriter */
+(function (global) {
+  "use strict";
+
+  const POWER_TRIGGERS = [
+    "stop", "wait", "never", "nobody", "secret", "pov", "why", "how",
+    "mistake", "free", "steal", "watch", "proof", "seconds", "free", "banned", "real"
+  ];
+  const WEAK_OPENERS = ["hey guys", "welcome back", "in this video", "today i want to", "hello everyone", "hi my name"];
+
+  const INTERRUPTS = [
+    {
+      id: "upside_down",
+      name: "0.25s Upside-Down Flash Frame",
+      lift: "+2.8x 3s Hold",
+      template: (topic) => `WAIT — why is this upside down? Because you need to see ${topic} in 3 seconds.`,
+      beats: (topic) => ["UPSIDE DOWN?", "YOU STOPPED.", topic.toUpperCase().slice(0, 22), "STEAL THIS RIG"]
+    },
+    {
+      id: "contrarian_slam",
+      name: "Contrarian Red-Banner Slam",
+      lift: "+36% Opening Retention",
+      template: (topic) => `Stop doing ${topic} the slow way — this 1-tap trick beats paid apps in 3 seconds.`,
+      beats: (topic) => ["STOP DOING THIS", topic.toUpperCase().slice(0, 22), "1-TAP FREE RIG", "WATCH THE DROP"]
+    },
+    {
+      id: "proof_first",
+      name: "Proof-First Result Flash",
+      lift: "+32% Completion Rate",
+      template: (topic) => `I turned 1 raw clip into ${topic} in 3 seconds — here is the exact free code.`,
+      beats: (topic) => ["1 RAW CLIP IN", topic.toUpperCase().slice(0, 22), "3 SECONDS FLAT", "CODE IN BIO"]
+    },
+    {
+      id: "curiosity_gap",
+      name: "Curiosity Void + Beat Silence",
+      lift: "+51% Shares",
+      template: (topic) => `Nobody talks about the hidden rule behind ${topic} — wait for the beat drop.`,
+      beats: (topic) => ["NOBODY TELLS YOU", topic.toUpperCase().slice(0, 22), "WAIT FOR IT...", "BOOM — LOOP IT"]
+    },
+    {
+      id: "reverse_rewind",
+      name: "90s Tape Rewind Hook",
+      lift: "+44% Replays",
+      template: (topic) => `Rewind 3 seconds — how did ${topic} just happen with zero watermark?`,
+      beats: (topic) => ["REWIND 3 SEC", topic.toUpperCase().slice(0, 22), "ZERO WATERMARK", "DROP YOUR CLIP"]
+    },
+    {
+      id: "direct_callout",
+      name: "Hyper-Specific Niche Callout",
+      lift: "+62% Saves",
+      template: (topic) => `If you edit ${topic} on your phone, delete your paid subscription right now.`,
+      beats: (topic) => ["PHONE EDITORS", topic.toUpperCase().slice(0, 22), "CANCEL SUBS", "142 KB STUDIO"]
+    }
+  ];
+
+  function grade(rawHook) {
+    const text = String(rawHook || "").trim();
+    const lower = text.toLowerCase();
+    const words = text.split(/\s+/).filter(Boolean);
+    const wordCount = words.length;
+
+    let velocity = 92;
+    if (wordCount === 0) velocity = 0;
+    else if (wordCount > 16) velocity = Math.max(25, 92 - (wordCount - 16) * 6);
+    else if (wordCount < 4) velocity = 62;
+
+    const hitTriggers = POWER_TRIGGERS.filter((w) => lower.includes(w));
+    const hasWeak = WEAK_OPENERS.some((w) => lower.startsWith(w));
+    const hasNumber = /\d/.test(text);
+    const hasQuestionOrBang = /[?!—]/.test(text);
+
+    const curiosity = Math.min(100, 35 + hitTriggers.length * 18 + (hasQuestionOrBang ? 18 : 0) - (hasWeak ? 35 : 0));
+    const interrupt = Math.min(100, 40 + (hasQuestionOrBang ? 25 : 0) + (lower.includes("wait") || lower.includes("stop") || lower.includes("rewind") ? 28 : 0) - (hasWeak ? 30 : 0));
+    const specificity = Math.min(100, 42 + (hasNumber ? 30 : 0) + (wordCount >= 6 && wordCount <= 14 ? 22 : 0));
+    const readability = Math.min(100, wordCount ? Math.max(35, 100 - Math.max(0, (text.length / wordCount - 5.5) * 14)) : 0);
+
+    const score = Math.max(0, Math.min(99, Math.round(
+      velocity * 0.24 + curiosity * 0.26 + interrupt * 0.24 + specificity * 0.16 + readability * 0.10
+    )));
+
+    const predictedHoldPct = Math.round(48 + (score / 100) * 41); // 48% .. 89%
+    const viewMultiplier = Number((1 + Math.max(0, (predictedHoldPct - 58) / 27) * 1.8).toFixed(2));
+
+    const diagnostics = [];
+    if (hasWeak) diagnostics.push("Kill filler opener ('hey guys' / 'in this video') — loses 40% of viewers in 1.2s.");
+    if (wordCount > 14) diagnostics.push(`Too wordy (${wordCount} words) — trim to <= 12 words so captions land under 2.8s.`);
+    if (!hasNumber) diagnostics.push("Add a concrete number ('3 seconds', '142 KB', '2.8x') to boost proof-first credibility.");
+    if (!hasQuestionOrBang) diagnostics.push("Add a sharp punctuation break (?, !, —) to cue the beat-slam visual cut.");
+    if (diagnostics.length === 0) diagnostics.push("Elite 3-second scroll-stopper: fast word cadence, curiosity gap, and visual beat cue locked.");
+
+    return {
+      score,
+      gradeLetter: score >= 88 ? "S" : score >= 76 ? "A" : score >= 62 ? "B" : "C",
+      predictedHoldPct,
+      viewMultiplier,
+      wordCount,
+      estSeconds: Number((wordCount / 3.8).toFixed(1)),
+      pillars: { velocity, curiosity, interrupt, specificity, readability: Math.round(readability) },
+      diagnostics
+    };
+  }
+
+  function rewrite(topic, interruptId) {
+    const clean = String(topic || "viral TikTok cutouts").trim().replace(/[.!?]+$/, "");
+    const item = INTERRUPTS.find((i) => i.id === interruptId) || INTERRUPTS[0];
+    const rewritten = item.template(clean);
+    return {
+      interrupt: item,
+      rewritten,
+      beats: item.beats(clean),
+      graded: grade(rewritten)
+    };
+  }
+
+  global.HookGrader = { INTERRUPTS, grade, rewrite };
+})(window);
+
+</script>
+  <script>/* js/template_engine.js */
+/* CapCut-Killer Template Code Flywheel (CUT-XXXX) & 9:16 Remix Outro Card Renderer */
+(function (global) {
+  "use strict";
+
+  const PRESET_TEMPLATES = [
+    {
+      code: "CUT-ANIME",
+      name: "Anime Freeze-Frame Aura",
+      category: "Viral Trend",
+      retentionLift: "+2.8x 3s Hold",
+      bpm: 132,
+      shader: "anime_pop",
+      sfx: "anime_impact",
+      patternInterrupt: "0.25s Inverted Flash Frame",
+      velocityCurve: "2.4x → 0.28x Beat Slam",
+      captionStyle: "slam_invert",
+      accent: "#ff5a36",
+      creatorHandle: "@kaizen_drift",
+      uses: 18420,
+      hookLines: ["WAIT FOR THE", "FREEZE FRAME", "ANIME AURA", "DROP IT NOW"]
+    },
+    {
+      code: "CUT-DROP1",
+      name: "Beat-Drop Velocity Slam",
+      category: "CapCut Velocity",
+      retentionLift: "+36% Fast Cuts",
+      bpm: 140,
+      shader: "zoom_burn",
+      sfx: "riser_drop_combo",
+      patternInterrupt: "Riser + 100ms Silence Gap",
+      velocityCurve: "2.6x Ramp → 0.30x Drop",
+      captionStyle: "hormozi_pop",
+      accent: "#14d9b5",
+      creatorHandle: "@velo_cuts",
+      uses: 24910,
+      hookLines: ["STOP SCROLLING", "WATCH THE BEAT", "VELOCITY SLAM", "LOOP IT AGAIN"]
+    },
+    {
+      code: "CUT-HORMO",
+      name: "Hormozi Street Hook",
+      category: "Talking Head",
+      retentionLift: "+32% Completion",
+      bpm: 118,
+      shader: "whip_pan",
+      sfx: "shutter_slam",
+      patternInterrupt: "Proof-First Result Flash",
+      velocityCurve: "1.15x Punch Cut",
+      captionStyle: "hormozi_pop",
+      accent: "#f5b942",
+      creatorHandle: "@story_lab",
+      uses: 31205,
+      hookLines: ["NOBODY TELLS YOU", "THIS 3-SECOND TRICK", "2.8X MORE VIEWS", "TRY CODE CUT-HORMO"]
+    },
+    {
+      code: "CUT-FLIP3",
+      name: "3-Second Upside-Down Flip",
+      category: "Pattern Interrupt",
+      retentionLift: "85% 3s Retention",
+      bpm: 128,
+      shader: "rgb_split",
+      sfx: "glitch_zap",
+      patternInterrupt: "0.3s Upside-Down Frame",
+      velocityCurve: "2.1x → 0.4x Snap",
+      captionStyle: "glitch_flash",
+      accent: "#ff5a36",
+      creatorHandle: "@hook_director",
+      uses: 14880,
+      hookLines: ["WHY IS THIS", "UPSIDE DOWN?!", "BECAUSE YOU", "STOPPED SCROLLING"]
+    },
+    {
+      code: "CUT-MICRO",
+      name: "90s AI Micro-Drama Split",
+      category: "2026 Microdrama",
+      retentionLift: "+51% Shares",
+      bpm: 108,
+      shader: "vhs_glitch",
+      sfx: "vinyl_rewind",
+      patternInterrupt: "Vinyl Rewind Plot Twist",
+      velocityCurve: "0.85x Film Cadence",
+      captionStyle: "whip_slide",
+      accent: "#f5b942",
+      creatorHandle: "@retro90s_ai",
+      uses: 19650,
+      hookLines: ["LONDON 1996", "SHE SAID YES", "UNTIL THE TAPE", "REWOUND BACK"]
+    },
+    {
+      code: "CUT-LIQUD",
+      name: "Liquid Warp Transition",
+      category: "Shader FX",
+      retentionLift: "+44% Replays",
+      bpm: 126,
+      shader: "liquid_wave",
+      sfx: "whoosh_riser",
+      patternInterrupt: "Liquid Lens Melt",
+      velocityCurve: "1.9x Fluid Ease",
+      captionStyle: "whip_slide",
+      accent: "#14d9b5",
+      creatorHandle: "@shader_witch",
+      uses: 11340,
+      hookLines: ["NO CAPCUT PRO", "REAL WEBGL SHADER", "142 KB STUDIO", "STEAL THIS RIG"]
+    },
+    {
+      code: "CUT-CLONE",
+      name: "Thermal Clone Trio",
+      category: "Neural CutOut",
+      retentionLift: "+62% Saves",
+      bpm: 136,
+      shader: "thermal_aura",
+      sfx: "sub_808_drop",
+      patternInterrupt: "Triple CutOut Echo",
+      velocityCurve: "2.35x → 0.32x Echo",
+      captionStyle: "slam_invert",
+      accent: "#ff5a36",
+      creatorHandle: "@cutout_king",
+      uses: 16290,
+      hookLines: ["1 PHOTO IN", "3 CLONES OUT", "NEURAL MATTE", "ZERO WATERMARK"]
+    },
+    {
+      code: "CUT-TOKYO",
+      name: "Kaleido Night Drift",
+      category: "Music Edit",
+      retentionLift: "+48% Loop Rate",
+      bpm: 144,
+      shader: "kaleido_pulse",
+      sfx: "cash_ping",
+      patternInterrupt: "6-Fold Mirror Beat Flash",
+      velocityCurve: "2.5x Strobe Sync",
+      captionStyle: "glitch_flash",
+      accent: "#14d9b5",
+      creatorHandle: "@shibuya_edit",
+      uses: 13900,
+      hookLines: ["POV: 2AM TOKYO", "BEAT-LOCKED", "SEAMLESS LOOP", "DROP YOUR CLIP"]
+    }
+  ];
+
+  function toBase64Url(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function fromBase64Url(b64) {
+    let s = String(b64 || "").replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    const bin = atob(s);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function shortHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36).toUpperCase().padStart(5, "0").slice(0, 5);
+  }
+
+  function getPreset(code) {
+    const norm = String(code || "").trim().toUpperCase();
+    return PRESET_TEMPLATES.find((t) => t.code === norm) || null;
+  }
+
+  function encodeCustomRecipe(cfg) {
+    const clean = {
+      name: String(cfg.name || "Custom Director Rig").slice(0, 40),
+      bpm: Math.max(70, Math.min(200, Number(cfg.bpm || 130))),
+      shader: String(cfg.shader || "liquid_wave"),
+      sfx: String(cfg.sfx || "riser_drop_combo"),
+      captionStyle: String(cfg.captionStyle || "slam_invert"),
+      accent: String(cfg.accent || "#ff5a36"),
+      creatorHandle: String(cfg.creatorHandle || "@creator").startsWith("@")
+        ? String(cfg.creatorHandle || "@creator").slice(0, 26)
+        : "@" + String(cfg.creatorHandle || "creator").slice(0, 25),
+      hookLines: Array.isArray(cfg.hookLines) && cfg.hookLines.length
+        ? cfg.hookLines.slice(0, 6).map((l) => String(l).slice(0, 32))
+        : ["DROP YOUR CLIP", "BEAT LOCKED", "NO WATERMARK", "REMIX THIS RIG"]
+    };
+    const json = JSON.stringify(clean);
+    const code = "CUT-" + shortHash(json);
+    const payload = toBase64Url(json);
+    try {
+      const saved = JSON.parse(localStorage.getItem("tiktof_custom_templates") || "{}");
+      saved[code] = Object.assign({ code, payload }, clean);
+      localStorage.setItem("tiktof_custom_templates", JSON.stringify(saved));
+    } catch (e) {}
+    return Object.assign({ code, payload }, clean);
+  }
+
+  function decodeRecipe(code, payload) {
+    if (payload) {
+      try {
+        const obj = JSON.parse(fromBase64Url(payload));
+        return Object.assign({ code: code || ("CUT-" + shortHash(payload)) }, obj);
+      } catch (e) {}
+    }
+    const preset = getPreset(code);
+    if (preset) return preset;
+    try {
+      const saved = JSON.parse(localStorage.getItem("tiktof_custom_templates") || "{}");
+      const norm = String(code || "").trim().toUpperCase();
+      if (saved[norm]) return saved[norm];
+    } catch (e) {}
+    return PRESET_TEMPLATES[0];
+  }
+
+  function applyToStudio(recipe) {
+    const S = global.StudioState;
+    if (!S || !recipe) return false;
+    S.activeTemplateCode = recipe.code;
+    S.activeTemplate = recipe;
+    if (recipe.bpm) S.bpm = recipe.bpm;
+    if (recipe.hookLines && recipe.hookLines.length) {
+      S.captionText = recipe.hookLines.join(" / ");
+    }
+    if (global.SfxSynth && recipe.sfx) {
+      try { global.SfxSynth.play(recipe.sfx); } catch (e) {}
+    }
+    if (typeof S.toast === "function") {
+      S.toast(`🎬 Loaded ${recipe.code} · ${recipe.name} (${recipe.bpm} BPM)`, 3200);
+    }
+    return true;
+  }
+
+  function renderRemixOutroCard(canvas, opts) {
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width = opts.width || 720;
+    const h = canvas.height = opts.height || 1280;
+    const code = String(opts.code || "CUT-ANIME").toUpperCase();
+    const handle = String(opts.handle || "@elaka");
+    const accent = opts.accent || "#ff5a36";
+    const teal = "#14d9b5";
+    const shareUrl = opts.shareUrl || (location.origin + "/t/" + encodeURIComponent(code));
+    const title = opts.title || "REMIX THIS EXACT EDIT";
+
+    // Dark editorial backdrop with subtle radial spotlight
+    ctx.fillStyle = "#0b0d10";
+    ctx.fillRect(0, 0, w, h);
+    const rad = ctx.createRadialGradient(w * 0.5, h * 0.36, 40, w * 0.5, h * 0.36, w * 0.85);
+    rad.addColorStop(0, accent + "33");
+    rad.addColorStop(0.6, "#14181f22");
+    rad.addColorStop(1, "#0b0d1000");
+    ctx.fillStyle = rad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle film grid lines
+    ctx.strokeStyle = "rgba(243,244,246,0.05)";
+    ctx.lineWidth = 1;
+    for (let x = 60; x < w; x += 60) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    }
+    for (let y = 60; y < h; y += 60) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+
+    // Top pill
+    ctx.fillStyle = "rgba(20,217,181,0.14)";
+    ctx.strokeStyle = teal;
+    ctx.lineWidth = 2;
+    roundRect(ctx, w * 0.16, 120, w * 0.68, 56, 28);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = teal;
+    ctx.font = "800 22px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "center";
+    ctx.fillText("TIKTOF × CUTOUT AI STUDIO", w / 2, 156);
+
+    // Headline
+    ctx.fillStyle = "#f3f4f6";
+    ctx.font = "900 54px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText(title, w / 2, 265);
+
+    ctx.fillStyle = "#9ca3af";
+    ctx.font = "600 26px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText("Drop 1 clip · Auto Beat-Sync · Zero Watermark", w / 2, 315);
+
+    // Giant Template Code Card
+    ctx.fillStyle = "#14181f";
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 4;
+    roundRect(ctx, 76, 370, w - 152, 180, 26);
+    ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = accent;
+    ctx.font = "800 20px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillText("TEMPLATE CODE", w / 2, 422);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 76px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillText(code, w / 2, 510);
+
+    // QR Code Container
+    const qrSize = 330;
+    const qrX = (w - qrSize) / 2;
+    const qrY = 600;
+    ctx.fillStyle = "#ffffff";
+    roundRect(ctx, qrX - 24, qrY - 24, qrSize + 48, qrSize + 48, 28);
+    ctx.fill();
+
+    if (global.QrShare && typeof global.QrShare.encode === "function") {
+      try {
+        const mod = global.QrShare.encode(shareUrl);
+        const n = mod.size;
+        const cell = qrSize / n;
+        ctx.fillStyle = "#0b0d10";
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (mod.isDark(r, c)) {
+              ctx.fillRect(qrX + c * cell, qrY + r * cell, Math.ceil(cell), Math.ceil(cell));
+            }
+          }
+        }
+      } catch (e) {}
+    } else if (global.QrShare && typeof global.QrShare.renderSvg === "function") {
+      // Fallback: draw code pattern indicator synchronously and overlay SVG if needed
+      drawQrFallback(ctx, qrX, qrY, qrSize, shareUrl);
+    }
+
+    // Creator Drop Footer
+    ctx.fillStyle = "#f3f4f6";
+    ctx.font = "800 32px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+    ctx.fillText("Director Drop by " + handle, w / 2, 1055);
+
+    ctx.fillStyle = teal;
+    ctx.font = "700 22px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillText("TAP LINK IN BIO · FREE 142 KB APK & WEB", w / 2, 1105);
+
+    // Bottom progress bar (1s Outro aesthetic)
+    ctx.fillStyle = "rgba(243,244,246,0.14)";
+    roundRect(ctx, 90, 1165, w - 180, 14, 7);
+    ctx.fill();
+    ctx.fillStyle = accent;
+    roundRect(ctx, 90, 1165, (w - 180) * 0.82, 14, 7);
+    ctx.fill();
+  }
+
+  function drawQrFallback(ctx, x, y, size, url) {
+    // Parse SVG rects from QrShare.renderSvg synchronously onto Canvas2D
+    try {
+      const svg = global.QrShare.renderSvg(url, size, "#0b0d10", "#ffffff");
+      const vbMatch = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+      const vb = vbMatch ? Number(vbMatch[1]) : 33;
+      const scale = size / vb;
+      const rectRe = /<rect[^>]*x="([\d.]+)"[^>]*y="([\d.]+)"[^>]*width="([\d.]+)"[^>]*height="([\d.]+)"[^>]*fill="#0b0d10"/g;
+      ctx.fillStyle = "#0b0d10";
+      let m;
+      while ((m = rectRe.exec(svg)) !== null) {
+        ctx.fillRect(x + Number(m[1]) * scale, y + Number(m[2]) * scale, Math.ceil(Number(m[3]) * scale), Math.ceil(Number(m[4]) * scale));
+      }
+      // Also support <path d="M..."> style SVGs
+      const pathMatch = svg.match(/<path[^>]*d="([^"]+)"/);
+      if (pathMatch) {
+        const p2d = new Path2D(pathMatch[1]);
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        ctx.fillStyle = "#0b0d10";
+        ctx.fill(p2d);
+        ctx.restore();
+      }
+    } catch (e) {}
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  // Auto-apply ?t=CODE or #t=CODE when loaded inside Studio
+  function bootFromUrl() {
+    try {
+      const sp = new URLSearchParams(location.search || "");
+      const hp = new URLSearchParams((location.hash || "").replace(/^#/, ""));
+      const code = sp.get("t") || hp.get("t");
+      const payload = sp.get("d") || hp.get("d");
+      if (code && global.StudioState) {
+        const rec = decodeRecipe(code, payload);
+        setTimeout(() => applyToStudio(rec), 450);
+      }
+    } catch (e) {}
+  }
+
+  bootFromUrl();
+
+  global.TemplateEngine = {
+    PRESET_TEMPLATES,
+    getPreset,
+    encodeCustomRecipe,
+    decodeRecipe,
+    applyToStudio,
+    renderRemixOutroCard
+  };
+})(window);
+
+</script>
   <script>/* js/updater.js */
 /* Silent In-App Auto-Updater + Creator Referral (?ref=@handle) VIP Unlock Engine */
 (function () {
