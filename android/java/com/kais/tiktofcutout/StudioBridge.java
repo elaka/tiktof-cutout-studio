@@ -93,7 +93,7 @@ public class StudioBridge {
 
     @JavascriptInterface
     public String getAppInfo() {
-        return "com.kais.tiktofcutout v257.1.0 · Android API " + Build.VERSION.SDK_INT;
+        return "com.kais.tiktofcutout v258.0.0 · Android API " + Build.VERSION.SDK_INT;
     }
 
     private Uri writeMediaBytes(byte[] bytes, String safeName, String safeMime) {

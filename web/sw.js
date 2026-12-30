@@ -1,5 +1,5 @@
-/* TikTof × CutOut AI Studio v257.0 — Offline-First Service Worker */
-const CACHE_NAME = "tiktof-cutout-v257";
+/* TikTof × CutOut AI Studio v258.0 — Offline-First Service Worker */
+const CACHE_NAME = "tiktof-cutout-v258";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -12,12 +12,16 @@ const PRECACHE_ASSETS = [
   "./js/novelty_seeds_255.js",
   "./js/qr_share.js",
   "./js/audio_beat.js",
+  "./js/beat_velocity.js",
+  "./js/neural_vision.js",
+  "./js/mp4_renderer.js",
   "./js/psychology.js",
   "./js/tiktok_growth.js",
   "./js/cutout.js",
   "./js/timeline_fx.js",
   "./js/feed.js",
   "./js/ai_studio.js",
+  "./js/ai_director.js",
   "./js/arcade_export.js",
   "./js/main.js"
 ];
@@ -40,14 +44,10 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-
-  // Never cache live Gemini API calls
   if (url.hostname === "generativelanguage.googleapis.com") {
     event.respondWith(fetch(req));
     return;
   }
-
-  // Same-origin static assets: cache-first with background refresh
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(req).then((cached) => {

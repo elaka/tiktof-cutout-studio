@@ -504,6 +504,8 @@
     playLoadedVoiceover,
     stopVoiceover,
     hasVoiceover: () => Boolean(voiceBuffer),
+    getAudioContext: () => ensureAudio(),
+    getMixInput: () => { ensureAudio(); return compressor; },
     getBpm: () => (PRESETS[S.beatPreset] || PRESETS.phonk).bpm,
     getPresetKeys: () => Object.keys(PRESETS),
     getRecordAudioTrack: () => {

@@ -1,7 +1,9 @@
 package com.kais.tiktofcutout;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.media.AudioManager;
 import android.net.Uri;
@@ -12,6 +14,7 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -21,10 +24,12 @@ import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
     private static final int FILE_CHOOSER_REQ = 4096;
+    private static final int MEDIA_PERM_REQ = 4097;
 
     private WebView webView;
     private StudioBridge bridge;
     private ValueCallback<Uri[]> filePathCallback;
+    private PermissionRequest pendingWebPerm;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -107,6 +112,30 @@ public class MainActivity extends Activity {
                 }
                 return true;
             }
+
+            @Override
+            public void onPermissionRequest(final PermissionRequest request) {
+                runOnUiThread(() -> {
+                    boolean needCam = false, needMic = false;
+                    for (String r : request.getResources()) {
+                        if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r)) needCam = true;
+                        if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) needMic = true;
+                    }
+                    java.util.List<String> missing = new java.util.ArrayList<>();
+                    if (needCam && checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                        missing.add(Manifest.permission.CAMERA);
+                    }
+                    if (needMic && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                        missing.add(Manifest.permission.RECORD_AUDIO);
+                    }
+                    if (missing.isEmpty()) {
+                        request.grant(request.getResources());
+                    } else {
+                        pendingWebPerm = request;
+                        requestPermissions(missing.toArray(new String[0]), MEDIA_PERM_REQ);
+                    }
+                });
+            }
         });
 
         setContentView(webView);
@@ -166,6 +195,23 @@ public class MainActivity extends Activity {
             return;
         }
         super.onActivityResult(requestCode, resultCode, data);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        if (requestCode == MEDIA_PERM_REQ && pendingWebPerm != null) {
+            boolean allGranted = grantResults != null && grantResults.length > 0;
+            if (allGranted) {
+                for (int r : grantResults) {
+                    if (r != PackageManager.PERMISSION_GRANTED) { allGranted = false; break; }
+                }
+            }
+            if (allGranted) pendingWebPerm.grant(pendingWebPerm.getResources());
+            else pendingWebPerm.deny();
+            pendingWebPerm = null;
+            return;
+        }
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
     }
 
     @Override

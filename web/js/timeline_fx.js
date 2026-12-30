@@ -328,19 +328,27 @@
 
   function renderFrame(t) {
     const motion = computeMotion(t);
+    const dropFlash = (window.BeatVelocity && S.velocityOn) ? window.BeatVelocity.getBeatDropFlash(t) : 0;
+    const pulse = (S.audioReactive ? S.beatPulse : 0) + dropFlash * 0.45;
     if (window.CutoutStudio) {
       window.CutoutStudio.composeStageTo(bctx, TL_W, TL_H, t, {
         offsetX: motion.offsetX,
         offsetY: motion.offsetY,
-        scaleMul: motion.scaleMul,
+        scaleMul: motion.scaleMul * (1 + dropFlash * 0.08),
         rotDelta: motion.rotDelta,
-        pulse: S.audioReactive ? S.beatPulse : 0,
+        pulse,
         showSelectionBox: false
       });
     }
     ctx.clearRect(0, 0, TL_W, TL_H);
     ctx.drawImage(bufferCanvas, 0, 0);
     applyFxPipeline(ctx, TL_W, TL_H, t);
+    if (dropFlash > 0.06) {
+      ctx.save();
+      ctx.fillStyle = `rgba(255, 255, 255, ${(dropFlash * 0.24).toFixed(3)})`;
+      ctx.fillRect(0, 0, TL_W, TL_H);
+      ctx.restore();
+    }
     drawKaraokeCaptions(ctx, TL_W, TL_H, t);
     drawCreatorWatermark(ctx, TL_W, TL_H);
   }
@@ -361,14 +369,18 @@
     const beatTrack = document.getElementById("tlBeatTrack");
     if (beatTrack) {
       beatTrack.querySelectorAll(".track-clip").forEach(n => n.remove());
-      const bpm = window.BeatAudio ? window.BeatAudio.getBpm() : 130;
-      const step = 60 / bpm;
-      for (let t = 0; t < S.duration; t += step) {
-        const tick = document.createElement("div");
-        tick.className = "track-clip beat";
-        tick.style.left = (t / S.duration * 100).toFixed(1) + "%";
-        tick.style.width = "1.2%";
-        beatTrack.appendChild(tick);
+      if (window.BeatVelocity && window.BeatVelocity.hasCustomAudio()) {
+        window.BeatVelocity.drawWaveformOverlay();
+      } else {
+        const bpm = window.BeatAudio ? window.BeatAudio.getBpm() : 130;
+        const step = 60 / bpm;
+        for (let t = 0; t < S.duration; t += step) {
+          const tick = document.createElement("div");
+          tick.className = "track-clip beat";
+          tick.style.left = (t / S.duration * 100).toFixed(1) + "%";
+          tick.style.width = "1.2%";
+          beatTrack.appendChild(tick);
+        }
       }
     }
     const layerClip = document.getElementById("tlLayerClip");
@@ -458,9 +470,35 @@
         row.appendChild(b);
       });
       body.appendChild(row);
+
+      const velRow = document.createElement("div");
+      velRow.className = "row-gap";
+      const velOn = window.BeatVelocity && window.BeatVelocity.isVelocityOn();
+      velRow.innerHTML = `
+        <button type="button" class="chip-btn ${velOn ? "primary" : "primary-teal"}" id="btnToggleVelocity">⚡ Velocity ${velOn ? "ON" : "OFF"}</button>
+        <button type="button" class="chip-btn" id="btnImportAudioDsp">🎵 Import MP3</button>
+        <button type="button" class="chip-btn" id="btnSnapDspDrops">Snap Drops</button>
+      `;
+      body.appendChild(velRow);
+      velRow.querySelector("#btnToggleVelocity").addEventListener("click", () => {
+        if (window.BeatVelocity) window.BeatVelocity.toggleVelocityMode();
+        renderDock();
+      });
+      velRow.querySelector("#btnImportAudioDsp").addEventListener("click", () => {
+        window.__audioTarget = "beat";
+        const inp = document.getElementById("globalAudioInput");
+        if (inp) inp.click();
+      });
+      velRow.querySelector("#btnSnapDspDrops").addEventListener("click", () => {
+        if (window.BeatVelocity) window.BeatVelocity.snapCaptionsToBeatDrops();
+      });
+
       const note = document.createElement("div");
       note.className = "mini-note";
-      note.textContent = "Tap or drag any track lane above to scrub the playhead across 0.0–10.0s.";
+      const trackInfo = (window.BeatVelocity && window.BeatVelocity.hasCustomAudio())
+        ? `DSP Track: ${window.BeatVelocity.getCustomAudioName()} · ${window.BeatVelocity.getDetectedBpm()} BPM · ${window.BeatVelocity.getBeatPeaks().length} drops`
+        : "Import any MP3/WAV or enable Velocity for CapCut-style 2.35x→0.32x beat-drop ramps.";
+      note.textContent = trackInfo;
       body.appendChild(note);
     } else if (activeTab === "captions") {
       const styles = [
@@ -665,7 +703,18 @@
     S.speed = speeds[idx];
     document.getElementById("btnTlSpeed").textContent = S.speed.toFixed(1) + "x";
   });
-  document.getElementById("btnTlRecord").addEventListener("click", toggleRecordWebM);
+  document.getElementById("btnTlRecord").addEventListener("click", () => {
+    if (window.Mp4Renderer && window.Mp4Renderer.isSupported()) {
+      const btn = document.getElementById("btnTlRecord");
+      window.Mp4Renderer.renderHdMp4({
+        onProgress(pct, label) {
+          if (btn) btn.textContent = pct >= 1 ? "● HD MP4" : `${Math.round(pct * 100)}%`;
+        }
+      });
+    } else {
+      toggleRecordWebM();
+    }
+  });
   const btnTlShare = document.getElementById("btnTlShareTikTok");
   if (btnTlShare) btnTlShare.addEventListener("click", shareTimelineToTikTok);
   const btnTlReset = document.getElementById("btnTlReset");
@@ -676,13 +725,14 @@
       S.motionPreset = "none";
       S.speed = 1.0;
       S.playhead = 0;
+      if (window.BeatVelocity) window.BeatVelocity.toggleVelocityMode(false);
       document.getElementById("btnTlSpeed").textContent = "1.0x";
       if (window.BeatAudio) window.BeatAudio.playUiClick();
       renderDock();
       renderTracksUI();
       updatePlayheads();
       renderFrame(0);
-      S.toast("Cleared FX, Motion & Speed");
+      S.toast("Cleared FX, Motion & Velocity");
     });
   }
 
@@ -712,7 +762,8 @@
     lastFrame = now;
     if (S.activeView === "timeline") {
       if (S.playing) {
-        S.playhead = (S.playhead + dt * S.speed) % S.duration;
+        const velMul = (window.BeatVelocity && S.velocityOn) ? window.BeatVelocity.getVelocityMultiplier(S.playhead) : 1.0;
+        S.playhead = (S.playhead + dt * S.speed * velMul) % S.duration;
       }
       updatePlayheads();
       renderFrame(S.playhead);

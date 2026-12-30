@@ -4,12 +4,12 @@
   const S = window.StudioState;
 
   const PUBLIC_URLS = {
-    pagesHub: "https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/index.html",
-    pagesWeb: "https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/studio-live.html",
-    apkPages: "https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v257.1/TikTof-CutOut-Studio.apk",
+    pagesHub: "https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/v258.0/index.html",
+    pagesWeb: "https://htmlpreview.github.io/?https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/v258.0/web/index.html",
+    apkPages: "https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v258.0/TikTof-CutOut-Studio.apk",
     apkRaw: "https://raw.githubusercontent.com/elaka/tiktof-cutout-studio/main/TikTof-CutOut-Studio.apk",
-    zipRaw: "https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v257.1/dist/google-ai-studio-bundle.zip",
-    release: "https://github.com/elaka/tiktof-cutout-studio/releases/tag/v257.1",
+    zipRaw: "https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v258.0/dist/google-ai-studio-bundle.zip",
+    release: "https://github.com/elaka/tiktof-cutout-studio/releases/tag/v258.0",
     repo: "https://github.com/elaka/tiktof-cutout-studio"
   };
 

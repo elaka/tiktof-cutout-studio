@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>TikTof × CutOut AI Studio — v257.1</title>
-  <meta name="description" content="Installable PWA & signed Android APK: alpha-matting cutout studio, 12 viral TikTok hook templates, Hormozi/Neon captions, Safe-Zone HUD, direct TikTok share, and full Google Gemini 4 + Nano Banana 3 + 3.8 TTS multi-model AI co-pilot." />
+  <title>TikTof × CutOut AI Studio — v258.0</title>
+  <meta name="description" content="On-device MediaPipe Neural AI Cutout & 468-pt Face AR, DSP Beat-Drop & CapCut Velocity Engine, WebCodecs 720p H.264 MP4 Renderer, Direct TikTok Share, and Autonomous 5-Stage Google AI Director (Gemini 4, Nano Banana 3, 3.8 TTS, Lyria 4, Transcribe 1, Omni 1.2 Flash)." />
   <meta name="theme-color" content="#0b0d10" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" href="icons/icon-192.png" />
@@ -18,16 +18,16 @@
     <div class="banner-brand">
       <div class="brand-mark">TC</div>
       <span class="banner-title">TikTof × CutOut AI Studio</span>
-      <span class="banner-ver">v257.1 · Live + APK</span>
+      <span class="banner-ver">v258.0 · Neural AR + HD MP4</span>
     </div>
     <div class="banner-actions">
       <button type="button" class="dl-link dl-link-qr" data-open-qr>
         <span>📲</span><span class="dl-label-long">QR /</span><span>App</span>
       </button>
-      <a class="dl-link dl-link-zip" href="https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v257.1/dist/google-ai-studio-bundle.zip" target="_blank" rel="noopener">
+      <a class="dl-link dl-link-zip" href="https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v258.0/dist/google-ai-studio-bundle.zip" target="_blank" rel="noopener">
         <span>⬇</span><span class="dl-label-long">AI Studio</span><span>.ZIP</span>
       </a>
-      <a class="dl-link dl-link-apk" href="https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v257.1/TikTof-CutOut-Studio.apk" target="_blank" rel="noopener">
+      <a class="dl-link dl-link-apk" href="https://cdn.jsdelivr.net/gh/elaka/tiktof-cutout-studio@v258.0/TikTof-CutOut-Studio.apk" target="_blank" rel="noopener">
         <span>⬇</span><span class="dl-label-long">Android</span><span>.APK</span>
       </a>
     </div>
@@ -35,29 +35,30 @@
 
   <main class="app-workspace">
     <!-- Wide-desktop side guide -->
-    <aside class="desktop-side-info" aria-label="16 GitHub Skills Quick Launcher">
+    <aside class="desktop-side-info" aria-label="20 GitHub-Engineered Skills Quick Launcher">
       <div>
-        <div class="side-kicker">16 GitHub-Inspired Iterations</div>
+        <div class="side-kicker">20 GitHub-Engineered Skills</div>
         <h1>TikTof × CutOut<br />AI Studio</h1>
       </div>
       <p>
-        Built offline-first as an installable PWA + signed Android APK. Includes alpha matting, 12 viral hook templates, Safe-Zone HUD, direct TikTok share, and full Google Gemini 4 + Nano Banana 3 + 3.8 Flash TTS integration.
+        On-device MediaPipe Neural AI Cutout &amp; 468-pt Face AR, DSP Beat-Drop &amp; CapCut Velocity curves, hardware WebCodecs 720p H.264 MP4 export, Direct TikTok Share, and Autonomous 5-Stage Google AI Director (Gemini 4, Nano Banana 3, 3.8 TTS, Lyria 4, Transcribe 1 &amp; Omni 1.2).
       </p>
       <div class="side-stats">
-        <div class="side-stat"><strong>16</strong><span>Skills</span></div>
-        <div class="side-stat"><strong>MP4</strong><span>Export</span></div>
-        <div class="side-stat"><strong>APK</strong><span>Signed</span></div>
+        <div class="side-stat"><strong>20</strong><span>Skills</span></div>
+        <div class="side-stat"><strong>H.264</strong><span>HD MP4</span></div>
+        <div class="side-stat"><strong>AR</strong><span>468-pt</span></div>
       </div>
       <div class="side-skill-quicklist" id="desktopSkillList"></div>
       <div class="row-gap">
-        <button type="button" class="btn-block btn-surface" id="btnOpenSkillsDesktop">All 16 Skills</button>
-        <button type="button" class="btn-block btn-teal" data-open-qr>📲 QR / Install</button>
+        <button type="button" class="btn-block btn-surface" id="btnOpenSkillsDesktop">All 20 Skills</button>
+        <button type="button" class="btn-block btn-teal" data-open-qr>📲 QR / APK</button>
       </div>
     </aside>
 
     <!-- Mobile 9:16 Phone Shell -->
     <section class="phone-shell" id="phoneShell" aria-label="TikTof CutOut AI Studio App">
       <input type="file" id="globalMediaInput" class="sr-only" accept="image/*,video/*" />
+      <input type="file" id="globalAudioInput" class="sr-only" accept="audio/*,video/*" />
 
       <!-- Compact Psychology HUD: Endowed XP, Flow Streak, Viral Hooks, 255 Seeds & Mystery Capsule -->
       <div class="psy-hud" id="psyHud">
@@ -88,7 +89,7 @@
               <div class="topbar-actions">
                 <button type="button" class="chip-btn" id="btnFeedDanmaku" title="Toggle Floating Comments">DM ON</button>
                 <button type="button" class="chip-btn" id="btnFeedMute" title="Toggle Audio">🔊</button>
-                <button type="button" class="chip-btn" id="btnOpenSkillsTop" title="16 GitHub Skills">16★</button>
+                <button type="button" class="chip-btn" id="btnOpenSkillsTop" title="20 GitHub Skills">20★</button>
               </div>
             </div>
 
@@ -139,12 +140,12 @@
           </div>
         </section>
 
-        <!-- VIEW 2: CUTOUT STUDIO -->
-        <section class="view-panel" id="view-cutout" aria-label="CutOut Matting and Sticker Studio">
+        <!-- VIEW 2: CUTOUT & NEURAL AR STUDIO -->
+        <section class="view-panel" id="view-cutout" aria-label="CutOut Neural Matting and Face AR Studio">
           <div class="studio-topbar" id="cutoutTopbar">
             <div class="topbar-title">
               <span>✂</span>
-              <span>CutOut</span>
+              <span>CutOut AR</span>
             </div>
             <div class="topbar-actions">
               <button type="button" class="chip-btn primary-teal" id="btnCutoutChangeImg" title="Clear previous work and pick a new photo">📷 Change</button>
@@ -162,13 +163,13 @@
                 <div class="sz-rail"><i></i><i></i><i></i><i></i></div>
                 <div class="sz-bottom"><span>Caption &amp; Sound Zone</span></div>
               </div>
-              <div class="stage-hint-pill" id="cutoutHint">Drag layer · Tap Wand to remove BG</div>
+              <div class="stage-hint-pill" id="cutoutHint">Tap 🧠 Neural Cut · 📷 Live AR Cam · Drag Layer</div>
             </div>
           </div>
 
           <div class="cutout-dock">
             <div class="dock-tabs" id="cutoutDockTabs">
-              <button type="button" class="dock-tab active" data-ctab="matte">Matte</button>
+              <button type="button" class="dock-tab active" data-ctab="matte">Neural &amp; AR</button>
               <button type="button" class="dock-tab" data-ctab="sticker">Sticker &amp; BG</button>
               <button type="button" class="dock-tab" data-ctab="layers">Layers</button>
               <button type="button" class="dock-tab" data-ctab="stickers">Packs</button>
@@ -179,8 +180,8 @@
           </div>
         </section>
 
-        <!-- VIEW 3: TIMELINE, FX, CAPTIONS & BEAT -->
-        <section class="view-panel" id="view-timeline" aria-label="Multi-Track Timeline, FX, Captions and Audio Beat">
+        <!-- VIEW 3: TIMELINE, DSP VELOCITY, FX, CAPTIONS & HD MP4 -->
+        <section class="view-panel" id="view-timeline" aria-label="Multi-Track Timeline, DSP Velocity, FX, Captions and HD MP4">
           <div class="tl-preview-wrap">
             <div class="tl-canvas-frame">
               <canvas id="timelineCanvas"></canvas>
@@ -198,11 +199,11 @@
                 <button type="button" class="chip-btn primary" id="btnTlPlay">▶ Play</button>
                 <button type="button" class="chip-btn" id="btnTlSpeed">1.0x</button>
                 <button type="button" class="chip-btn" data-safezone-toggle aria-pressed="false" title="TikTok Safe-Zone HUD">📐</button>
-                <button type="button" class="chip-btn" id="btnTlReset" title="Clear FX and Motion">↺</button>
+                <button type="button" class="chip-btn" id="btnTlReset" title="Clear FX, Motion & Velocity">↺</button>
               </div>
               <div class="tl-timecode" id="tlTimecode">00.0 / 10.0s</div>
               <div class="topbar-actions">
-                <button type="button" class="chip-btn teal primary-teal" id="btnTlRecord">● Export</button>
+                <button type="button" class="chip-btn teal primary-teal" id="btnTlRecord" title="Render deterministic 720p H.264 MP4 via WebCodecs">● HD MP4</button>
                 <button type="button" class="chip-btn primary" id="btnTlShareTikTok" title="Share directly to TikTok with copied caption">📤</button>
               </div>
             </div>
@@ -228,7 +229,7 @@
 
             <div class="dock-tabs" id="tlDockTabs">
               <button type="button" class="dock-tab active" data-tltab="fx">FX Shaders</button>
-              <button type="button" class="dock-tab" data-tltab="motion">Motion</button>
+              <button type="button" class="dock-tab" data-tltab="motion">Velocity &amp; MP3</button>
               <button type="button" class="dock-tab" data-tltab="captions">Karaoke</button>
               <button type="button" class="dock-tab" data-tltab="audio">Beat &amp; SFX</button>
             </div>
@@ -256,17 +257,28 @@
           </div>
         </section>
 
-        <!-- VIEW 5: GOOGLE MULTI-MODEL AI STUDIO -->
-        <section class="view-panel" id="view-ai" aria-label="Google Multi-Model AI Studio Co-Pilot">
+        <!-- VIEW 5: AUTONOMOUS GOOGLE MULTI-MODEL AI DIRECTOR -->
+        <section class="view-panel" id="view-ai" aria-label="Autonomous Google Multi-Model AI Hub">
           <div class="studio-topbar">
             <div class="topbar-title">
               <span>✦</span>
-              <span>Google AI Hub</span>
+              <span>AI Director</span>
             </div>
             <span class="ai-status-tag" id="aiModeBadge">Offline Creative Engine</span>
           </div>
 
           <div class="ai-scroll">
+            <!-- Autonomous 5-Stage Agent Card -->
+            <div class="studio-card" style="border-color:rgba(20,217,181,0.42);">
+              <div class="studio-card-head">
+                <h3>🚀 Autonomous 5-Stage TikTok Agent</h3>
+              </div>
+              <p class="desc">One prompt orchestrates Script + Alpha CutOut + Voiceover + DSP Beat-Drop Velocity + Hormozi Timeline assembly automatically.</p>
+              <input type="text" class="text-input" id="aiDirectorPrompt" value="neon Tokyo sneaker drop cutout edit" placeholder="Describe your viral TikTok concept..." />
+              <button type="button" class="btn-block btn-teal" id="btnAiRunDirector">🚀 Auto-Build Full Viral Edit</button>
+              <div class="ai-output-box" id="aiDirectorLog">Ready — runs Gemini 4, Nano Banana 3, 3.8 TTS &amp; DSP Velocity (with full offline mode when no API key is set).</div>
+            </div>
+
             <div class="studio-card">
               <div class="studio-card-head">
                 <h3>Google Models &amp; Subscription</h3>
@@ -275,7 +287,7 @@
                   <button type="button" class="chip-btn" id="btnAiClearKey">Clear</button>
                 </div>
               </div>
-              <p class="desc">Auto-cascades Gemini 4 Carbon → Neon → Helium → 3.8 Flash → 3.5 Lite, Nano Banana 3 RGBA &amp; Gemini 3.8 Flash TTS. Key stays local on your device.</p>
+              <p class="desc">Auto-cascades Gemini 4 Carbon → Neon → Helium → 3.8 Flash → 3.5 Lite, Nano Banana 3, 3.8 TTS, Lyria 4, Transcribe 1 &amp; Omni 1.2.</p>
               <div class="row-gap">
                 <input type="password" class="text-input" id="aiApiKeyInput" placeholder="AIza... (optional Gemini API key)" />
                 <button type="button" class="chip-btn primary" id="btnAiSaveKey" style="flex:0 0 auto;height:36px;">Save</button>
@@ -306,13 +318,11 @@
               <div class="studio-card-head">
                 <h3>Skill B · Gemini 3.8 Flash TTS Voiceover</h3>
               </div>
-              <p class="desc">Studio-grade RIFF .WAV speech in 130 languages — auto-mixed into Timeline video exports. Falls back to device TTS offline.</p>
-              <div class="row-gap">
-                <select class="select-input" id="aiTtsModeSelect" aria-label="Voiceover Mode">
-                  <option value="duo">2-Speaker Hook Duo (Kore + Puck)</option>
-                  <option value="solo">Solo Hype Narrator (Kore)</option>
-                </select>
-              </div>
+              <p class="desc">Studio RIFF .WAV speech in 130 languages — mixed into Timeline exports. Falls back to device TTS offline.</p>
+              <select class="select-input" id="aiTtsModeSelect" aria-label="Voiceover Mode">
+                <option value="duo">2-Speaker Hook Duo (Kore + Puck)</option>
+                <option value="solo">Solo Hype Narrator (Kore)</option>
+              </select>
               <div class="row-gap">
                 <button type="button" class="btn-block btn-coral" id="btnAiSpeakScript">🔊 Generate &amp; Play VO</button>
                 <button type="button" class="btn-block btn-surface" id="btnAiDownloadWav" style="flex:0 0 84px;" disabled>⬇ .WAV</button>
@@ -322,7 +332,32 @@
 
             <div class="studio-card">
               <div class="studio-card-head">
-                <h3>Skill C · Nano Banana 3 Alpha Sticker</h3>
+                <h3>Skill C · Lyria 4 / 3 Clip Custom Music + DSP</h3>
+              </div>
+              <p class="desc">Generate 48kHz stereo TikTok tracks with Google Lyria 4, auto-detect beat drops via DSP &amp; activate CapCut Velocity.</p>
+              <input type="text" class="text-input" id="aiLyriaPrompt" value="130 BPM dark phonk cowbell TikTok instrumental, heavy kick drop at 2s, no vocals" placeholder="Describe BPM, mood & instruments..." />
+              <div class="row-gap">
+                <button type="button" class="btn-block btn-coral" id="btnAiGenLyria">🎵 Generate Beat + DSP</button>
+                <button type="button" class="btn-block btn-surface" id="btnAiDownloadLyria" style="flex:0 0 84px;" disabled>⬇ .WAV</button>
+              </div>
+              <div class="mini-note" id="aiLyriaStatus">Works live with Lyria 4/3 Clip or offline with DSP Synth.</div>
+            </div>
+
+            <div class="studio-card">
+              <div class="studio-card-head">
+                <h3>Skill D · Gemini Transcribe 1 (Voice → Captions)</h3>
+              </div>
+              <p class="desc">Record your mic or upload any audio clip → 93-language word-level auto-captions straight into Hormozi style.</p>
+              <div class="row-gap">
+                <button type="button" class="btn-block btn-teal" id="btnAiMicTranscribe">🎙 Record Mic → Captions</button>
+                <button type="button" class="btn-block btn-surface" id="btnAiUploadTranscribe" style="flex:0 0 98px;">📂 Audio</button>
+              </div>
+              <div class="mini-note" id="aiTranscribeStatus">Ready for mic or MP3/WAV/M4A clip.</div>
+            </div>
+
+            <div class="studio-card">
+              <div class="studio-card-head">
+                <h3>Skill E · Nano Banana 3 Alpha Sticker</h3>
               </div>
               <select class="select-input" id="aiImageModelSelect" aria-label="Image Model"></select>
               <input type="text" class="text-input" id="aiStickerPrompt" value="cyber samurai cat" placeholder="e.g., flaming skateboard, golden crown..." />
@@ -340,9 +375,20 @@
 
             <div class="studio-card">
               <div class="studio-card-head">
-                <h3>Skill D · Vision Critic &amp; Omni/Lyria Prompts</h3>
+                <h3>Skill F · Gemini Omni 1.2 Flash 9:16 B-Roll</h3>
               </div>
-              <p class="desc">Scores your live frame (0–100) for scroll-stop contrast &amp; TikTok safe zones, plus builds Gemini Omni 1.2 Flash &amp; Lyria 4 prompts.</p>
+              <p class="desc">Generate 5s vertical 720p AI B-roll with native audio via `gemini-omni-1.2-flash` (or launch in Google Flow).</p>
+              <input type="text" class="text-input" id="aiOmniPrompt" value="9:16 vertical neon Tokyo rain street drift, crisp cinematic rim light" placeholder="Describe 9:16 B-roll shot..." />
+              <button type="button" class="btn-block btn-coral" id="btnAiGenOmni">🎬 Generate 9:16 Omni Clip</button>
+              <div id="aiOmniPreview"></div>
+              <div class="mini-note" id="aiOmniStatus">Ready — generates MP4 via Interactions API or opens Google Flow.</div>
+            </div>
+
+            <div class="studio-card">
+              <div class="studio-card-head">
+                <h3>Skill G · Vision Critic &amp; Scroll-Stop Score</h3>
+              </div>
+              <p class="desc">Scores your live frame (0–100) for scroll-stop contrast &amp; TikTok safe zones + builds Omni/Lyria prompts.</p>
               <div class="row-gap">
                 <button type="button" class="btn-block btn-teal" id="btnAiRunCritic">Analyze Live Frame</button>
                 <button type="button" class="btn-block btn-surface" id="btnAiCopyStoryboard" style="flex:0 0 88px;" disabled>Copy</button>
@@ -352,10 +398,10 @@
 
             <div class="studio-card">
               <div class="studio-card-head">
-                <h3>Skills Explorer &amp; Distribution</h3>
+                <h3>20 GitHub Skills &amp; APK QR</h3>
                 <div class="topbar-actions">
                   <button type="button" class="chip-btn primary-teal" data-open-qr>📲 QR</button>
-                  <button type="button" class="chip-btn" id="btnAiSkillsModal">16 Skills</button>
+                  <button type="button" class="chip-btn" id="btnAiSkillsModal">20 Skills</button>
                 </div>
               </div>
               <p class="desc" id="aiDeviceInfo">Runtime check pending...</p>
@@ -384,7 +430,7 @@
         </button>
         <button type="button" class="nav-btn" data-view="ai">
           <span class="nav-ico">✦</span>
-          <span>AI Hub</span>
+          <span>AI Agent</span>
         </button>
       </nav>
 
@@ -403,11 +449,11 @@
         </div>
       </div>
 
-      <!-- 16 GitHub Skills Modal Sheet -->
-      <div class="sheet-backdrop" id="skillsSheet" role="dialog" aria-label="16 GitHub-Inspired Working Skills">
+      <!-- 20 GitHub Skills Modal Sheet -->
+      <div class="sheet-backdrop" id="skillsSheet" role="dialog" aria-label="20 GitHub-Engineered Working Skills">
         <div class="sheet-panel">
           <div class="sheet-head">
-            <span>16 GitHub-Inspired Skills (v257.1)</span>
+            <span>20 GitHub-Engineered Skills (v258.0)</span>
             <button type="button" class="chip-btn" data-close-sheet="skillsSheet">Close</button>
           </div>
           <div class="sheet-body" id="skillsSheetBody"></div>
@@ -440,7 +486,7 @@
       <div class="sheet-backdrop" id="installQrSheet" role="dialog" aria-label="Install PWA and Download APK QR">
         <div class="sheet-panel">
           <div class="sheet-head">
-            <span>📲 Install App &amp; APK QR (v257.0)</span>
+            <span>📲 Install App &amp; APK QR (v258.0)</span>
             <button type="button" class="chip-btn" data-close-sheet="installQrSheet">Close</button>
           </div>
           <div class="sheet-body" id="installQrSheetBody"></div>
@@ -455,12 +501,16 @@
   <script src="js/novelty_seeds_255.js"></script>
   <script src="js/qr_share.js"></script>
   <script src="js/audio_beat.js"></script>
+  <script src="js/beat_velocity.js"></script>
+  <script src="js/neural_vision.js"></script>
+  <script src="js/mp4_renderer.js"></script>
   <script src="js/psychology.js"></script>
   <script src="js/tiktok_growth.js"></script>
   <script src="js/cutout.js"></script>
   <script src="js/timeline_fx.js"></script>
   <script src="js/feed.js"></script>
   <script src="js/ai_studio.js"></script>
+  <script src="js/ai_director.js"></script>
   <script src="js/arcade_export.js"></script>
   <script src="js/main.js"></script>
 </body>

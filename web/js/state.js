@@ -17,7 +17,11 @@
     { id: 13, title: "Safe-Zone HUD & Vision Critic", repo: "DojoCodingLabs/remotion-superpowers", view: "timeline", summary: "Non-exported TikTok UI safe-zone overlay plus multimodal Scroll-Stop Score (0–100) via Gemini Vision or local pixel audit." },
     { id: 14, title: "Viral Hook Vault (12 Templates)", repo: "CreatorsJet/content-creator-skills", view: "timeline", summary: "1-tap TikTok templates pairing timed hook scripts, BPM grooves, FX shaders, caption styles, and copyable hashtags." },
     { id: 15, title: "Hormozi/Neon Captions & BPM Snap", repo: "fahmid-juboraj/reelforge", view: "timeline", summary: "7 kinetic caption styles (incl. Hormozi Pop, Neon Glow, Split Pill), BPM bar quantizer & optional +25 XP creator badge." },
-    { id: 16, title: "Direct-to-TikTok Share & Flow", repo: "syarief02/gemini-flow", view: "cutout", summary: "Android native TikTok Share Intent, Web Share Level 2, auto-copied captions, Omni/Lyria storyboard & scannable QR PWA." }
+    { id: 16, title: "Direct-to-TikTok Share & Flow", repo: "syarief02/gemini-flow", view: "cutout", summary: "Android native TikTok Share Intent, Web Share Level 2, auto-copied captions, Omni/Lyria storyboard & scannable QR PWA." },
+    { id: 17, title: "On-Device Neural AI CutOut", repo: "google-ai-edge/mediapipe", view: "cutout", summary: "Real MediaPipe TFLite ImageSegmenter (GPU/WASM) soft-alpha neural subject cutout with edge-aware offline matting." },
+    { id: 18, title: "468-Point Face AR & Live Cam", repo: "google-ai-edge/mediapipe", view: "cutout", summary: "Real-time 468-landmark 3D Face Mesh & 52 blendshape viral triggers (jaw-open beat drops, live AR visor/crown/laser)." },
+    { id: 19, title: "DSP Beat-Drop & CapCut Velocity", repo: "chrisguttandin/web-audio-beat-detector", view: "timeline", summary: "Real spectral-flux onset & BPM detector on any MP3/Lyria track with live waveform markers and 2.35x→0.32x velocity curves." },
+    { id: 20, title: "WebCodecs HD MP4 & AI Director", repo: "Vanilagy/mp4-muxer", view: "ai", summary: "Hardware 720x1280 H.264 MP4 muxer plus 5-stage autonomous Google AI Director (Gemini 4 + Nano Banana 3 + 3.8 TTS + Lyria 4 + Transcribe 1 + Omni 1.2)." }
   ];
 
   const DEFAULT_CLIPS = [
@@ -179,9 +183,13 @@
     // TikTok Growth & Export state
     safeZoneOn: false,
     watermarkOn: false,
+    velocityOn: false,
+    detectedBpm: 130,
+    beatPeaks: [],
+    customTrackName: "",
     viralPostCaption: "Watch this 1-tap alpha cutout drop on the beat #tiktof #cutoutstudio #fyp #capcut #aistudio",
     lastExportedVideoBlob: null,
-    lastExportedVideoMime: "video/webm",
+    lastExportedVideoMime: "video/mp4",
 
     // Arcade state
     arcadeBest: Number((function () { try { return localStorage.getItem("tiktof_arcade_best") || 0; } catch (e) { return 0; } })()),

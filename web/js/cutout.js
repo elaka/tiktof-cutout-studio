@@ -624,12 +624,29 @@
       const actionRow = document.createElement("div");
       actionRow.className = "row-gap";
       actionRow.innerHTML = `
+        <button type="button" class="chip-btn primary-teal" id="btnNeuralCut" title="MediaPipe Neural AI Subject Matting">🧠 Neural Cut</button>
         <button type="button" class="chip-btn primary" id="btnAutoCut">⚡ Auto Cut</button>
         <button type="button" class="chip-btn" id="btnChromaGreen">Key Green</button>
         <button type="button" class="chip-btn" id="btnMatteUndo">Undo</button>
-        <button type="button" class="chip-btn" id="btnMatteReset">Reset</button>
       `;
       body.appendChild(actionRow);
+
+      const arOn = window.NeuralVision && window.NeuralVision.isArActive();
+      const curAr = window.NeuralVision ? window.NeuralVision.getArPreset() : "visor";
+      const arRow = document.createElement("div");
+      arRow.className = "row-gap";
+      arRow.innerHTML = `
+        <button type="button" class="chip-btn ${arOn ? "primary" : ""}" id="btnLiveArCam">${arOn ? "■ Stop AR Cam" : "📷 Live AR Cam"}</button>
+        ${arOn ? `<button type="button" class="chip-btn primary-teal" id="btnSnapArCam">📸 Capture AR</button>` : `<button type="button" class="chip-btn" id="btnFaceArSnap" title="Lock 468-pt AR sticker onto face">🎭 Face AR</button>`}
+        <select class="select-input" id="selArPreset" style="width:auto;padding:4px 8px;height:30px;">
+          <option value="visor" ${curAr === "visor" ? "selected" : ""}>Visor</option>
+          <option value="crown" ${curAr === "crown" ? "selected" : ""}>Crown</option>
+          <option value="laser" ${curAr === "laser" ? "selected" : ""}>Laser Eyes</option>
+          <option value="halo" ${curAr === "halo" ? "selected" : ""}>Neon Halo</option>
+        </select>
+        <button type="button" class="chip-btn" id="btnMatteReset">Reset</button>
+      `;
+      body.appendChild(arRow);
 
       const tolRow = document.createElement("div");
       tolRow.className = "control-row";
@@ -655,6 +672,30 @@
       `;
       body.appendChild(mediaRow);
 
+      body.querySelector("#btnNeuralCut").addEventListener("click", () => {
+        if (window.NeuralVision) window.NeuralVision.runNeuralSegmentOnSelected();
+      });
+      body.querySelector("#btnLiveArCam").addEventListener("click", async () => {
+        if (!window.NeuralVision) return;
+        await window.NeuralVision.startLiveArCamera();
+        renderDock();
+      });
+      const snapBtn = body.querySelector("#btnSnapArCam");
+      if (snapBtn) {
+        snapBtn.addEventListener("click", () => {
+          if (window.NeuralVision) window.NeuralVision.captureLiveArToCutout();
+          renderDock();
+        });
+      }
+      const faceBtn = body.querySelector("#btnFaceArSnap");
+      if (faceBtn) {
+        faceBtn.addEventListener("click", () => {
+          if (window.NeuralVision) window.NeuralVision.snapArToPhotoLayer();
+        });
+      }
+      body.querySelector("#selArPreset").addEventListener("change", (e) => {
+        if (window.NeuralVision) window.NeuralVision.setArPreset(e.target.value);
+      });
       body.querySelector("#btnAutoCut").addEventListener("click", runAutoCutout);
       body.querySelector("#btnChromaGreen").addEventListener("click", () => runChromaKey([25, 212, 123]));
       body.querySelector("#btnMatteUndo").addEventListener("click", undoMatte);
@@ -677,11 +718,11 @@
       });
       body.querySelector("#btnLoadSampleBot").addEventListener("click", () => {
         replaceWithCanvas(createSampleSubject("bot"), "Cyber Bot");
-        S.toast("Loaded fresh Bot — tap Auto Cut!");
+        S.toast("Loaded fresh Bot — tap Neural Cut or Auto Cut!");
       });
       body.querySelector("#btnLoadSampleShoe").addEventListener("click", () => {
         replaceWithCanvas(createSampleSubject("sneaker"), "Pop Sneaker");
-        S.toast("Loaded fresh Sneaker — tap Auto Cut!");
+        S.toast("Loaded fresh Sneaker — tap Neural Cut or Auto Cut!");
       });
     } else if (activeDockTab === "sticker") {
       const strokeRow = document.createElement("div");
